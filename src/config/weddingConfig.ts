@@ -1,0 +1,462 @@
+/**
+ * CENTRALIZED WEDDING DATA CONFIGURATION
+ * =====================================
+ * Vaishali & Rishabh · Dreamy Mountain & Uttarakhand North Indian Wedding
+ * Jim Corbett National Park · 30th – 31st January 2027
+ *
+ * All text, event timings, coordinates, images, and audio paths are configured here.
+ * Swap custom illustrations and photos into the clearly labeled placeholder slots below.
+ */
+
+export interface EventDetail {
+  id: string;
+  name: string;
+  subTitle: string;
+  hindiTitle: string;
+  date: string;
+  time: string;
+  venueArea: string;
+  dressCode: string;
+  description: string;
+  themeColor: string;
+  icon: string;
+  vibes: string[];
+}
+
+export interface LocalSpot {
+  name: string;
+  category: string;
+  tag: 'PAHADI SPECIAL' | 'SWEET' | 'VEG' | 'CAFE' | 'NATURE' | 'SPIRITUAL';
+  description: string;
+  recommendation: string;
+  distance: string;
+  mapLink: string;
+}
+
+export interface TravelOption {
+  mode: string;
+  icon: string;
+  title: string;
+  route: string;
+  duration: string;
+  description: string;
+  tip: string;
+  actionLabel?: string;
+  actionUrl?: string;
+}
+
+export interface StoryMilestone {
+  id: string;
+  year: string;
+  title: string;
+  location: string;
+  story: string;
+  distanceKm: number;
+  highlight: string;
+  imagePlaceholder?: string;
+}
+
+export interface ScavengerItem {
+  id: string;
+  title: string;
+  hint: string;
+  locationName: string;
+}
+
+export const WEDDING_DATA = {
+  // Couple Information
+  couple: {
+    bride: {
+      firstName: "Vaishali",
+      fullName: "Vaishali Sharma",
+      hindiName: "वैशाली",
+      hometown: "Dehradun, Uttarakhand",
+      hometownTagline: "The valley girl who found her mountain summit",
+      shortBio: "Architect of laughter, chai aficionado & mountain trekker",
+      avatarPlaceholder: "[PLACEHOLDER: Bride Portrait / Avatar]",
+    },
+    groom: {
+      firstName: "Rishabh",
+      fullName: "Rishabh Joshi",
+      hindiName: "ऋषभ",
+      hometown: "Nainital / Almora, Kumaon",
+      hometownTagline: "The Pahadi soul who lost his heart to her smile",
+      shortBio: "Explorer of trails, playlist curator & bonfire storyteller",
+      avatarPlaceholder: "[PLACEHOLDER: Groom Portrait / Avatar]",
+    },
+    hashtag: "#VaishaliGotRishabhed",
+    friendsThemeTitle: "The One in the Mountains",
+  },
+
+  // Dates & Venue
+  eventDate: {
+    startDate: "2027-01-30",
+    endDate: "2027-01-31",
+    displayDates: "30th – 31st January 2027",
+    hindiDates: "३० – ३१ जनवरी २०२७",
+    daysCount: 2,
+    isoTimestamp: "2027-01-30T11:00:00+05:30",
+  },
+
+  venue: {
+    name: "Virasat Resort",
+    resortSubname: "Jim Corbett National Park",
+    address: "Kaladungi Road, Gebua Khas, Madanpur, Uttarakhand 244715",
+    city: "Ramnagar / Jim Corbett",
+    state: "Uttarakhand",
+    pincode: "244715",
+    country: "India",
+    coordinates: {
+      latitude: 29.3900,
+      longitude: 79.1300,
+    },
+    googleMapsUrl: "https://maps.google.com/?q=Virasat+Resort+Jim+Corbett+Kaladungi+Road+Uttarakhand",
+    embedMapQuery: "Virasat Resort, Kaladungi Road, Gebua Khas, Madanpur, Uttarakhand 244715",
+    aestheticNotes: "Misty Kumaon foothills, fragrant sal forests, Himalayan pine breeze & riverstone courtyards",
+  },
+
+  // Media Placeholders (Easily swap with real URLs or local asset paths)
+  mediaPlaceholders: {
+    heroMountainIllustration: null as string | null, // e.g. "/images/hero-jharokha-mountain.png"
+    heroMountainIllustrationLabel: "[PLACEHOLDER: Vaishali & Rishabh Hero Mountain Illustration inside Floral Jharokha]",
+    
+    couplePortraitAttire: null as string | null, // e.g. "/images/couple-pahadi-attire.png"
+    couplePortraitAttireLabel: "[PLACEHOLDER: Vaishali & Rishabh in North Indian Wedding Attire]",
+    
+    mascotPetIllustration: null as string | null, // e.g. "/images/mountain-mascot-pet.png"
+    mascotPetIllustrationLabel: "[PLACEHOLDER: Mountain Mascot / Family Pet (Gaddi Dog / Mountain Cat) Illustration]",
+    
+    closingSunsetMandap: null as string | null, // e.g. "/images/closing-sunset-mandap.png"
+    closingSunsetMandapLabel: "[PLACEHOLDER: Closing Sunset Mandap Illustration in the Kumaon Hills]",
+
+    backgroundMusicUrl: "" as string, // Fallback synthesized flute/santoor audio runs automatically if blank!
+  },
+
+  // Guest Secret Date Reveal & Gamification
+  secretDateReveal: {
+    correctDateGuesses: ["30", "31", "30-31", "30 jan", "31 jan", "30 january", "jan 30", "january 30", "30th jan", "30th january"],
+    teaserQuestion: "Think you know our big date? Give it a wild guess first:",
+    scratchPrompt: "Scratch the metallic foil below with your finger or cursor to unveil the secret date & timings!",
+    revealCaption: "Just married (almost) ✨ Pahadi & Royal style",
+    ceremonyTimingsSnippet: "Jan 30: Haldi & Sangeet · Jan 31: Baraat & Pheras",
+  },
+
+  // Calendar Links & ICS generation configuration
+  calendarDetails: {
+    title: "Vaishali & Rishabh's Himalayan Wedding Celebration",
+    description: "Join us in the misty hills of Jim Corbett for two days of laughter, pheras, bonfire sangeet, and mountain feasting! Virasat Resort, Uttarakhand.",
+    location: "Virasat Resort, Kaladungi Road, Gebua Khas, Madanpur, Uttarakhand 244715",
+    start: [2027, 1, 30, 11, 0], // YYYY, M, D, H, M
+    end: [2027, 1, 31, 23, 59],
+    reminders: [
+      { trigger: "-P7D", description: "Vaishali & Rishabh's wedding is 1 week away! Pack your warm shawls & dancing shoes." },
+      { trigger: "-PT3H", description: "Celebrations begin in 3 hours at Virasat Resort, Jim Corbett!" },
+    ],
+  },
+
+  // Mascot Easter Egg
+  mascotEasterEgg: {
+    name: "Sheru the Pahadi Mountain Hound",
+    teaser: "Whatever you do, don't tap this twice 😏",
+    dialogues: [
+      "Bhow! You tapped twice! Rishabh promised me extra tandoori paneer tikka!",
+      "Vaishali says: Don't forget your warm shawls, Corbett nights get chilly!",
+      "VIP Pass unlocked: Front row access to the Sangeet dance floor! 💃🕺",
+      "Pahadi Chai is brewing at 6:00 AM sharp by the pine trees! ☕",
+    ],
+  },
+
+  // Multi-Event Schedule
+  itinerary: [
+    {
+      id: "day-1-haldi",
+      dayNumber: "Day 01",
+      dayDate: "Saturday, 30th January 2027",
+      name: "Sunlit Haldi & Floral Mehendi",
+      subTitle: "The one with yellow hues & henna blooms",
+      hindiTitle: "धूप खिली हल्दी एवं मेहँदी",
+      date: "30 Jan 2027",
+      time: "11:00 AM onwards",
+      venueArea: "Sunlit Courtyard & Pine Canopy",
+      dressCode: "Pastel Haldi Yellows, Butter Marigolds & Rose Pinks",
+      description: "An open-air mountain morning filled with genda phool showers, organic turmeric paste, dholak beats, live bangles & fresh Kumaoni finger snacks.",
+      themeColor: "from-amber-100 via-rose-50 to-orange-100 border-amber-200",
+      icon: "Sun",
+      vibes: ["Marigold Garlands", "Fresh Henna", "Pahadi Dholak", "Nimbu Shikanji"],
+    },
+    {
+      id: "day-1-sangeet",
+      dayNumber: "Day 01",
+      dayDate: "Saturday, 30th January 2027",
+      name: "Sangeet & Pine Bonfire Night",
+      subTitle: "The one with family dance-offs & crisp mountain cocktails",
+      hindiTitle: "संगीत एवं अलाव संध्या",
+      date: "30 Jan 2027",
+      time: "07:00 PM onwards",
+      venueArea: "Sal Grove Amphitheatre & Bonfire Lawn",
+      dressCode: "Evening Glamour, Velvet Kurtas, Kashmiri Shawls & Sparkles",
+      description: "Under a blanket of Himalayan stars, warm up by roaring bonfires with acoustic melodies, spirited family performances, signature winter cocktails, and midnight chaat.",
+      themeColor: "from-purple-900/10 via-rose-100/30 to-amber-100/40 border-rose-300",
+      icon: "Music",
+      vibes: ["Bonfire Warmth", "Starry Night", "Dance Battles", "Hot Mulled Cider"],
+    },
+    {
+      id: "day-2-baraat",
+      dayNumber: "Day 02",
+      dayDate: "Sunday, 31st January 2027",
+      name: "Royal Baraat & Jaimala by the Sal Trees",
+      subTitle: "The one where Rishabh arrives in royal Pahadi flair",
+      hindiTitle: "शाही बारात एवं जयमाला",
+      date: "31 Jan 2027",
+      time: "04:30 PM onwards",
+      venueArea: "Resort Grand Promenade & Water Pavilion",
+      dressCode: "Regal Pastels, Traditional Safas & Chanderi Silks",
+      description: "The groom's procession with royal brass band, traditional Ransingha horns, colorful safas, followed by a romantic sunset jaimala framed by ancient sal trees.",
+      themeColor: "from-rose-100 via-pink-50 to-amber-100 border-rose-200",
+      icon: "Crown",
+      vibes: ["Ransingha Horns", "Rose Petal Showers", "Sunset Jaimala", "Royal Turbans"],
+    },
+    {
+      id: "day-2-pheras",
+      dayNumber: "Day 02",
+      dayDate: "Sunday, 31st January 2027",
+      name: "Sacred Pheras & Kumaoni Royal Feast",
+      subTitle: "The one where forever begins",
+      hindiTitle: "पवित्र सात फेरे एवं प्रीतिभोज",
+      date: "31 Jan 2027",
+      time: "07:00 PM onwards",
+      venueArea: "Carved Jharokha Mandap Lawn",
+      dressCode: "Traditional Indian Elegance & Royal Silks",
+      description: "Seven vows around the sacred fire with Vedic chants, traditional Aipan sacred geometry, followed by an authentic Kumaoni feast featuring hot Bal Mithai and mountain delicacies.",
+      themeColor: "from-amber-100 via-rose-100 to-red-50 border-amber-300",
+      icon: "Heart",
+      vibes: ["Vedic Chants", "Aipan Rangoli", "Seven Vows", "Kumaoni Feast"],
+    },
+  ],
+
+  // Uttarakhand & Jim Corbett Explorer
+  explorer: {
+    kumaonTaste: [
+      {
+        name: "Authentic Kumaoni Thali",
+        category: "Traditional Pahadi Cuisine",
+        tag: "PAHADI SPECIAL",
+        description: "Bhatt ki Churkani (black soybean curry), Aloo ke Gutke with jumbo mountain red chillies, and Madua (finger millet) rotis with fragrant pahadi ghee.",
+        recommendation: "Must pair with fresh Hemp seed (Bhaang) chutney for authentic zesty flavor!",
+        distance: "Available at Resort & Ramnagar Thali hubs",
+        mapLink: "https://maps.google.com/?q=Ramnagar+Uttarakhand+Kumaoni+Food",
+      },
+      {
+        name: "Bal Mithai & Singori",
+        category: "Iconic Mountain Sweets",
+        tag: "SWEET",
+        description: "Dark roasted fudge made from condensed khoya coated with sugar white balls (Bal Mithai), and condensed milk wrapped in aromatic Malu leaves (Singori).",
+        recommendation: "Pick up from Khim Singh Mohan Singh branch near Ramnagar or Kaladhungi.",
+        distance: "12 km from Resort",
+        mapLink: "https://maps.google.com/?q=Bal+Mithai+Ramnagar+Uttarakhand",
+      },
+      {
+        name: "Riverside Forest Cafes",
+        category: "Scenic Sips",
+        tag: "CAFE",
+        description: "Rustic wooden deck cafes perched beside the murmuring Kosi River serving ginger cinnamon mountain tea, wood-fired pizzas, and hot momos.",
+        recommendation: "Ideal for a slow afternoon pitstop with sal forest views.",
+        distance: "8–15 km along Kosi river stretch",
+        mapLink: "https://maps.google.com/?q=Kosi+River+Cafe+Ramnagar",
+      },
+    ],
+    detours: [
+      {
+        name: "Jim Corbett Jungle Safari",
+        category: "Wildlife Adventure",
+        tag: "NATURE",
+        description: "World-renowned tiger reserve with open-top 4x4 Gypsy safaris through Bijrani, Jhirna, or Dhela zones flanked by towering sal and bamboo groves.",
+        recommendation: "Book Gypsy permits online via Corbett Official Portal well in advance for morning slots.",
+        distance: "15–20 mins to safari gates",
+        mapLink: "https://maps.google.com/?q=Corbett+Tiger+Reserve+Ramnagar",
+      },
+      {
+        name: "Corbett Falls & Heritage Museum",
+        category: "Scenic Nature & History",
+        tag: "NATURE",
+        description: "A serene 66-foot waterfall tucked in dense teak forests near Kaladhungi, alongside Jim Corbett's historic winter cottage.",
+        recommendation: "Perfect short morning trek; bring walking sneakers.",
+        distance: "18 km along Kaladungi Road",
+        mapLink: "https://maps.google.com/?q=Corbett+Waterfalls+Kaladungi",
+      },
+      {
+        name: "Nainital & Sattal Lake Day Trip",
+        category: "Himalayan Hill Station",
+        tag: "NATURE",
+        description: "Take the winding mountain drive up to the emerald Naini lake, high-altitude zoo, and the untouched bird-watching quiet lakes of Sattal & Bhimtal.",
+        recommendation: "Scenic ~1.5 to 2 hours drive from Virasat Resort; stunning photo vistas.",
+        distance: "62 km uphill drive",
+        mapLink: "https://maps.google.com/?q=Nainital+Uttarakhand",
+      },
+    ],
+    temples: [
+      {
+        name: "Maa Garjiya Devi Temple",
+        category: "Sacred Shakti Peeth",
+        tag: "SPIRITUAL",
+        description: "A revered temple famously perched on a colossal natural rock in the middle of the Kosi River, connected by a scenic footbridge.",
+        recommendation: "Visit in early morning light. Witty Couple Note: 'We offered coconuts here so neither of us forgets the anniversary!'",
+        distance: "16 km from Virasat Resort",
+        mapLink: "https://maps.google.com/?q=Garjiya+Devi+Temple+Ramnagar",
+      },
+      {
+        name: "Shri Hanuman Dham",
+        category: "Architectural Sanctuary",
+        tag: "SPIRITUAL",
+        description: "An expansive sandstone temple complex on the banks of Kosi River reflecting timeless North Indian temple craftsmanship.",
+        recommendation: "Peaceful gardens with giant brass bells and tranquil riverbank ghats.",
+        distance: "11 km from Resort",
+        mapLink: "https://maps.google.com/?q=Hanuman+Dham+Ramnagar",
+      },
+    ],
+    travelHub: [
+      {
+        mode: "By Road",
+        icon: "Car",
+        title: "Scenic Highway & Foothill Drive",
+        route: "Delhi NCR → Hapur Bypass → Moradabad Bypass → Kashipur → Ramnagar → Kaladungi Road",
+        duration: "5 to 5.5 hours (~240 km)",
+        description: "Smooth 4-lane expressway till Moradabad, transitioning into verdant rural and forested foothill stretches. Plenty of popular dhabas along the way.",
+        tip: "Stop at Shiva Tourist Dhaba near Gajraula for piping hot parathas and sweet tea!",
+        actionLabel: "Open Google Maps Route",
+        actionUrl: "https://maps.google.com/?q=Delhi+to+Virasat+Resort+Jim+Corbett",
+      },
+      {
+        mode: "By Train",
+        icon: "Train",
+        title: "Direct Trains to Ramnagar / Kathgodam",
+        route: "Delhi / Old Delhi (DLI) → Ramnagar (RMR) or Kathgodam (KGM)",
+        duration: "5 to 6 hours",
+        description: "The Ranikhet Express (15013) and Corbett Park Link Express connect directly to Ramnagar Station. Alternatively, Shatabdi Express to Kathgodam followed by a 1-hour scenic cab.",
+        tip: "Resort pickup cabs can be coordinated with our hospitality desk.",
+        actionLabel: "Search IRCTC Trains",
+        actionUrl: "https://www.irctc.co.in",
+      },
+      {
+        mode: "By Air",
+        icon: "Plane",
+        title: "Pantnagar Airport or Delhi IGI",
+        route: "Pantnagar Airport (PGH) or Indira Gandhi Intl Airport Delhi (DEL)",
+        duration: "Pantnagar: ~80 km (2 hrs cab) · Delhi: ~255 km (5.5 hrs)",
+        description: "Pantnagar Airport offers scheduled regional flights from Delhi and Dehradun. International and outstation guests can land at Delhi (DEL) and take our arranged group cabs.",
+        tip: "Coordinate your flight timings with our travel team for shared group transfers.",
+        actionLabel: "Coordinate Flight Transfer",
+        actionUrl: "#rsvp",
+      },
+    ],
+  },
+
+  // Fun Stats Counters
+  weddingStats: [
+    { label: "Kilometers to Kumaon Foothills", value: 240, suffix: " km", icon: "Mountain" },
+    { label: "Steaming Cups of Pahadi Chai", value: 1250, suffix: "+", icon: "Coffee" },
+    { label: "Sangeet Dance Rehearsals", value: 52, suffix: " sessions", icon: "Sparkles" },
+    { label: "Plates of Bal Mithai & Chaat", value: 880, suffix: " servings", icon: "Utensils" },
+  ],
+
+  // Interactive Story Journey Milestones
+  journeyMilestones: [
+    {
+      id: "m-1",
+      year: "2021",
+      title: "Where the Sparks Flew",
+      location: "Delhi Cafe",
+      story: "A chance conversation over roasted coffee beans turned into a four-hour marathon about Himalayan treks and indie music.",
+      distanceKm: 0,
+      highlight: "First laughter exchanged",
+    },
+    {
+      id: "m-2",
+      year: "2023",
+      title: "The Kumaon Pine Trail Hike",
+      location: "Binsar, Almora",
+      story: "Traversing high ridges amidst whistling deodars, Rishabh realized Vaishali was the only person who could out-walk him on mountain switchbacks.",
+      distanceKm: 160,
+      highlight: "Shared thermos of Adrak chai",
+    },
+    {
+      id: "m-3",
+      year: "2025",
+      title: "Under a Sky of Mountain Stars",
+      location: "Mussoorie Ridge",
+      story: "With lantern glow and snow peaks on the horizon, he asked the question. She said yes before he could even finish the sentence.",
+      distanceKm: 210,
+      highlight: "The ring & tears of joy",
+    },
+    {
+      id: "m-4",
+      year: "Jan 2027",
+      title: "Forever Begins at Corbett",
+      location: "Virasat Resort, Uttarakhand",
+      story: "Surrounded by ancient sal trees, beloved family, and dearest friends, two paths merge into one lifelong journey.",
+      distanceKm: 240,
+      highlight: "The Wedding Celebration",
+    },
+  ],
+
+  // Hidden Scavenger Hunt (5 glowing brass diyas / pine cones across sections)
+  scavengerHunt: {
+    badgeTitle: "VIP Baraat & Bonfire Front-Row Pass",
+    badgeRewardMessage: "Congratulations! You discovered all 5 sacred Kumaon symbols! Show this to Rishabh or Vaishali for an exclusive sweet box & front-row dance privileges!",
+    items: [
+      { id: "diya-hero", title: "Resort Sun Diya", locationName: "Hero Mountain Arch", hint: "Glowing in the jharokha breeze" },
+      { id: "diya-story", title: "Pine Trail Pinecone", locationName: "Two Paths Section", hint: "Hidden where two journeys meet" },
+      { id: "diya-schedule", title: "Sangeet Spark Diya", locationName: "The Celebration Section", hint: "Illuminating the bonfire night card" },
+      { id: "diya-explorer", title: "Corbett Sal Diya", locationName: "Mountain Getaway Guide", hint: "Guarding the taste of Kumaon" },
+      { id: "diya-footer", title: "Mandap Sunset Diya", locationName: "Closing End Credits", hint: "Shining bright beneath the sunset mandap" },
+    ],
+  },
+
+  // Curated Guestbook Wishes
+  initialWishes: [
+    {
+      id: "w-1",
+      name: "Chachi & Chacha Ji",
+      relation: "Family",
+      message: "May your lives be as strong and beautiful as the Himalayas. Lots of blessings and love for both of you!",
+      timestamp: "Just now",
+      isRoast: false,
+    },
+    {
+      id: "w-2",
+      name: "Rohan & The College Gang",
+      relation: "Groom's Crew",
+      message: "Rishabh, finally someone who can manage your terrible driving and endless hiking playlists! Vaishali, you are a saint.",
+      timestamp: "10 mins ago",
+      isRoast: true,
+    },
+    {
+      id: "w-3",
+      name: "Simran K.",
+      relation: "Bride's Best Friend",
+      message: "Vaishali you are going to be the most breathtaking Pahadi bride ever. Packing 3 extra shawls and my high heels!",
+      timestamp: "1 hour ago",
+      isRoast: false,
+    },
+    {
+      id: "w-4",
+      name: "Kabir M.",
+      relation: "School Friend",
+      message: "Warning to the resort: Rishabh's baraat dance moves have been banned in three municipal corporations. Proceed with caution!",
+      timestamp: "3 hours ago",
+      isRoast: true,
+    },
+  ],
+
+  // Movie-Style End Credits
+  endCredits: {
+    starring: "You, our favourite people in the world",
+    directedBy: "Our wonderful parents & families",
+    filmedOnLocation: "Virasat Resort, Jim Corbett National Park, Uttarakhand",
+    weatherForecast: "Crisp mountain breeze, warm bonfire glow & zero fog",
+    writtenAndProducedBy: "Vaishali & Rishabh",
+    specialThanks: "The Kumaon mountains, endless cups of tea, and everyone who traveled to be with us",
+  },
+};
+
+export type WeddingConfigType = typeof WEDDING_DATA;

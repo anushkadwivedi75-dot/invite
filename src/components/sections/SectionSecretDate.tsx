@@ -1,0 +1,286 @@
+import React, { useRef, useState, useEffect } from 'react';
+import confetti from 'canvas-confetti';
+import { WEDDING_DATA } from '@/config/weddingConfig';
+import { MediaPlaceholder } from '@/components/motifs/MediaPlaceholder';
+import { Sparkles, Calendar, Clock, Lock, CheckCircle2 } from 'lucide-react';
+import { audioEngine } from '@/utils/audioEngine';
+
+interface SectionSecretDateProps {
+  onDateUnlocked?: () => void;
+}
+
+export const SectionSecretDate: React.FC<SectionSecretDateProps> = ({ onDateUnlocked }) => {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [isRevealed, setIsRevealed] = useState<boolean>(false);
+  const [guessInput, setGuessInput] = useState<string>('');
+  const [guessFeedback, setGuessFeedback] = useState<string | null>(null);
+  const [scratchProgress, setScratchProgress] = useState<number>(0);
+  const isDrawing = useRef<boolean>(false);
+
+  const { secretDateReveal, eventDate, mediaPlaceholders } = WEDDING_DATA;
+
+  // Initialize Canvas Scratch Surface
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || isRevealed) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    // Set high DPI canvas resolution
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * 2;
+    canvas.height = rect.height * 2;
+    ctx.scale(2, 2);
+
+    // Create glamorous pastel metallic rose-gold & butter-gold foil gradient
+    const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+    grad.addColorStop(0, '#F7D6E0');
+    grad.addColorStop(0.3, '#FDE6A8');
+    grad.addColorStop(0.5, '#F5C75B');
+    grad.addColorStop(0.8, '#EBA8BE');
+    grad.addColorStop(1, '#E09F3E');
+
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, rect.width, rect.height);
+
+    // Delicate decorative crosshatch pattern
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
+    ctx.lineWidth = 1;
+    for (let i = 0; i < rect.width + rect.height; i += 20) {
+      ctx.beginPath();
+      ctx.moveTo(i, 0);
+      ctx.lineTo(0, i);
+      ctx.stroke();
+    }
+
+    // Text on foil surface
+    ctx.fillStyle = '#2A1E22';
+    ctx.font = 'bold 15px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('✨ SCRATCH WITH FINGER OR CURSOR ✨', rect.width / 2, rect.height / 2 - 12);
+
+    ctx.font = 'italic 12px "Playfair Display", serif';
+    ctx.fillStyle = '#736368';
+    ctx.fillText('To unveil the wedding date & timings', rect.width / 2, rect.height / 2 + 14);
+  }, [isRevealed]);
+
+  const handleScratch = (clientX: number, clientY: number) => {
+    const canvas = canvasRef.current;
+    if (!canvas || isRevealed) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const rect = canvas.getBoundingClientRect();
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
+
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.beginPath();
+    ctx.arc(x, y, 28, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Check scratch progress periodically
+    checkProgress();
+  };
+
+  const checkProgress = () => {
+    const canvas = canvasRef.current;
+    if (!canvas || isRevealed) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const sample = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const totalPixels = sample.data.length / 4;
+    let clearPixels = 0;
+
+    // Sample every 16th pixel for performance
+    for (let i = 3; i < sample.data.length; i += 64) {
+      if (sample.data[i] === 0) {
+        clearPixels++;
+      }
+    }
+
+    const ratio = clearPixels / (totalPixels / 16);
+    const percent = Math.min(100, Math.round(ratio * 100));
+    setScratchProgress(percent);
+
+    if (percent > 45) {
+      triggerFullReveal();
+    }
+  };
+
+  const triggerFullReveal = () => {
+    if (isRevealed) return;
+    setIsRevealed(true);
+    audioEngine.playCelebrationChime();
+
+    // Confetti shower
+    confetti({
+      particleCount: 80,
+      spread: 80,
+      origin: { y: 0.6 },
+      colors: ['#F7D6E0', '#FDE6A8', '#E09F3E', '#B83B64', '#5C7457'],
+    });
+
+    if (onDateUnlocked) onDateUnlocked();
+  };
+
+  const handleGuessSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleanGuess = guessInput.trim().toLowerCase();
+    const isCorrect = secretDateReveal.correctDateGuesses.some((val) => cleanGuess.includes(val));
+
+    if (isCorrect) {
+      setGuessFeedback("Spot on! You really know us! Unlocking the card now! 🎉");
+      setTimeout(() => {
+        triggerFullReveal();
+      }, 700);
+    } else {
+      const funResponses = [
+        "So close! (Or are you? 😏) Scratch the card to see the real deal!",
+        "Nice try! But Rishabh and Vaishali chose a cooler date. Scratch to find out!",
+        "Hmm, not quite! Our astrologer and hotel manager had other plans! Give the foil a scratch ✧",
+      ];
+      setGuessFeedback(funResponses[Math.floor(Math.random() * funResponses.length)]);
+    }
+  };
+
+  return (
+    <section id="date-reveal" className="py-20 md:py-28 px-4 bg-gradient-to-b from-cream-100 via-blush-50/50 to-cream-100">
+      <div className="max-w-4xl mx-auto text-center">
+        {/* Section Header */}
+        <p className="text-xs md:text-sm font-sans font-bold tracking-[0.25em] text-marigold-600 uppercase mb-2">
+          02 / A LITTLE SURPRISE
+        </p>
+
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-charcoal tracking-tight">
+          The One with the Secret Date
+        </h2>
+
+        <p className="text-sm md:text-base font-serif italic text-charcoal-soft mt-3 max-w-lg mx-auto">
+          "Some dates are written in the stars; ours was confirmed amidst mountain breezes."
+        </p>
+
+        {/* Step 1: Guess Input Box */}
+        {!isRevealed && (
+          <div className="mt-8 max-w-md mx-auto p-4 rounded-2xl bg-white/80 backdrop-blur-sm border border-blush-200 shadow-sm">
+            <p className="text-xs font-sans font-semibold text-charcoal mb-2.5 flex items-center justify-center gap-1.5">
+              <Lock className="w-3.5 h-3.5 text-blush-500" />
+              <span>{secretDateReveal.teaserQuestion}</span>
+            </p>
+
+            <form onSubmit={handleGuessSubmit} className="flex gap-2">
+              <input
+                type="text"
+                value={guessInput}
+                onChange={(e) => setGuessInput(e.target.value)}
+                placeholder="e.g. 30 Jan or New Year"
+                className="flex-1 px-4 py-2 text-xs md:text-sm rounded-xl border border-blush-300 focus:outline-none focus:ring-2 focus:ring-blush-400 bg-cream-50"
+              />
+              <button
+                type="submit"
+                className="px-4 py-2 rounded-xl bg-blush-500 hover:bg-blush-600 text-white font-sans text-xs font-semibold tracking-wide transition-colors"
+              >
+                Lock it in
+              </button>
+            </form>
+
+            {guessFeedback && (
+              <p className="text-xs text-blush-600 mt-2.5 font-medium animate-fadeIn">
+                {guessFeedback}
+              </p>
+            )}
+          </div>
+        )}
+
+        {/* Step 2: Interactive Scratch Card / Revealed Card */}
+        <div className="relative mt-10 max-w-xl mx-auto rounded-3xl p-2 bg-gradient-to-tr from-marigold-300 via-blush-200 to-cream-50 shadow-2xl border border-blush-200">
+          <div className="relative rounded-2xl overflow-hidden bg-cream-50 p-6 md:p-8 min-h-[340px] flex flex-col items-center justify-center">
+            
+            {/* The Hidden Underneath Content (Always present, revealed as foil is erased) */}
+            <div className="w-full text-center">
+              <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-blush-100 border border-blush-300 text-xs font-bold text-blush-700 tracking-wider uppercase mb-3">
+                <CheckCircle2 className="w-3.5 h-3.5 text-kumaon-pine" />
+                <span>OFFICIAL DATES UNLOCKED</span>
+              </div>
+
+              <h3 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-charcoal">
+                {eventDate.displayDates}
+              </h3>
+
+              <p className="text-base md:text-lg font-devanagari text-blush-600 font-semibold mt-1">
+                {eventDate.hindiDates}
+              </p>
+
+              {/* Ceremony Timings */}
+              <div className="mt-5 p-4 rounded-xl bg-cream-100 border border-blush-200 max-w-md mx-auto text-left flex flex-col gap-2">
+                <div className="flex items-center gap-2 text-xs md:text-sm font-sans font-medium text-charcoal">
+                  <Calendar className="w-4 h-4 text-marigold-600 shrink-0" />
+                  <span>Day 1 (30 Jan): Haldi & Sunlit Sangeet</span>
+                </div>
+                <div className="flex items-center gap-2 text-xs md:text-sm font-sans font-medium text-charcoal">
+                  <Clock className="w-4 h-4 text-blush-500 shrink-0" />
+                  <span>Day 2 (31 Jan): Royal Baraat, Jaimala & Pheras</span>
+                </div>
+              </div>
+
+              {/* Couple Portrait Slot */}
+              <div className="mt-6 max-w-sm mx-auto">
+                <MediaPlaceholder
+                  label={mediaPlaceholders.couplePortraitAttireLabel}
+                  sublabel={secretDateReveal.revealCaption}
+                  aspectRatio="aspect-[4/3]"
+                  imageUrl={mediaPlaceholders.couplePortraitAttire}
+                  alt="Vaishali and Rishabh Wedding Attire"
+                />
+              </div>
+
+              <p className="text-xs font-serif italic text-charcoal-muted mt-4">
+                "{secretDateReveal.revealCaption}"
+              </p>
+            </div>
+
+            {/* Canvas Scratch Foil Layer (Overlays content until scratched or tapped) */}
+            {!isRevealed && (
+              <canvas
+                ref={canvasRef}
+                onMouseDown={() => (isDrawing.current = true)}
+                onMouseUp={() => (isDrawing.current = false)}
+                onMouseLeave={() => (isDrawing.current = false)}
+                onMouseMove={(e) => {
+                  if (isDrawing.current) handleScratch(e.clientX, e.clientY);
+                }}
+                onTouchStart={() => (isDrawing.current = true)}
+                onTouchEnd={() => (isDrawing.current = false)}
+                onTouchMove={(e) => {
+                  if (e.touches[0]) {
+                    handleScratch(e.touches[0].clientX, e.touches[0].clientY);
+                  }
+                }}
+                className="absolute inset-0 w-full h-full cursor-pointer touch-none z-20 rounded-2xl"
+              />
+            )}
+          </div>
+        </div>
+
+        {/* Scratch progress and Quick Reveal Button */}
+        {!isRevealed && (
+          <div className="mt-4 flex flex-col items-center gap-2">
+            <span className="text-xs text-charcoal-muted font-sans">
+              Scratched: {scratchProgress}% (Scrape &gt;45% to reveal)
+            </span>
+            <button
+              onClick={triggerFullReveal}
+              className="text-xs font-sans font-semibold text-blush-600 hover:text-blush-700 underline underline-offset-4 decoration-blush-300 hover:decoration-blush-500 transition-colors"
+            >
+              Tap to reveal instead ✧
+            </button>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+};

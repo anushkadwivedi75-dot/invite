@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    color: #2A1E22;
+    background-color: #FFF9F5;
+  }
+
+  ::selection {
+    background-color: #F7D6E0;
+    color: #B83B64;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF9F5;
+}
+::-webkit-scrollbar-thumb {
+  background: #EBA8BE;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B83B64;
+}
+
+/* Subtle Textured Paper Grain */
+.bg-paper-texture {
+  background-color: #FFF9F5;
+  background-image: radial-gradient(#E8D8C4 0.75px, transparent 0.75px), radial-gradient(#F7D6E0 0.75px, #FFF9F5 0.75px);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
+}
+
+/* Metallic Gold Foil Effect */
+.bg-gold-foil {
+  background: linear-gradient(135deg, #FDE6A8 0%, #F5C75B 30%, #FFF3D6 50%, #E09F3E 75%, #FDE6A8 100%);
+  background-size: 200% 200%;
+}
+
+/* Metallic Rose Gold Foil */
+.bg-rose-foil {
+  background: linear-gradient(135deg, #F7D6E0 0%, #EBA8BE 25%, #FFF0F5 50%, #B83B64 75%, #F7D6E0 100%);
+  background-size: 200% 200%;
+}
+
+/* Soft Glows */
+.glow-diya {
+  filter: drop-shadow(0 0 10px rgba(245, 199, 91, 0.8)) drop-shadow(0 0 20px rgba(224, 159, 62, 0.5));
+}
+
+.glow-rose {
+  filter: drop-shadow(0 0 12px rgba(235, 168, 190, 0.6));
+}
+
+/* Drifting Mist Animation */
+@keyframes mistDrift {
+  0% {
+    transform: translateX(-5%) translateY(0);
+  }
+  50% {
+    transform: translateX(5%) translateY(-6px);
+  }
+  100% {
+    transform: translateX(-5%) translateY(0);
+  }
+}
+
+.animate-mist {
+  animation: mistDrift 18s ease-in-out infinite;
+}
+
+/* Floating Flower Petal Keyframe */
+@keyframes petalFall {
+  0% {
+    transform: translateY(-20px) rotate(0deg) translateX(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg) translateX(40px);
+    opacity: 0;
+  }
+}
+
+.petal-particle {
+  position: absolute;
+  pointer-events: none;
+  animation: petalFall linear infinite;
+}
+
+/* Aipan Decorative Line pattern */
+.aipan-pattern-border {
+  border-image: repeating-linear-gradient(
+    45deg,
+    #B83B64,
+    #B83B64 8px,
+    transparent 8px,
+    transparent 16px,
+    #E09F3E 16px,
+    #E09F3E 24px,
+    transparent 24px,
+    transparent 32px
+  ) 10;
+}
