@@ -50,8 +50,10 @@ export default {
         serif: ['"Cormorant Garamond"', 'Playfair Display', 'Georgia', 'serif'],
         display: ['"Playfair Display"', '"Cormorant Garamond"', 'serif'],
         sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-        devanagari: ['"Rozha One"', '"Tiro Devanagari Hindi"', 'serif'],
-        hindi: ['"Tiro Devanagari Hindi"', '"Rozha One"', 'serif'],
+        script: ['"Pinyon Script"', '"Great Vibes"', 'cursive'],
+        cinzel: ['"Cinzel Decorative"', 'serif'],
+        devanagari: ['"Tiro Devanagari Hindi"', '"Noto Serif Devanagari"', 'serif'],
+        hindi: ['"Tiro Devanagari Hindi"', '"Noto Serif Devanagari"', 'serif'],
       },
       animation: {
         'spin-slow': 'spin 20s linear infinite',

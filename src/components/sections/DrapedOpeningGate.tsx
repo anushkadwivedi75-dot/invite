@@ -96,13 +96,11 @@ export const DrapedOpeningGate: React.FC<DrapedOpeningGateProps> = ({ onUnfold }
               {couple.bride.hindiName} संग {couple.groom.hindiName}
             </div>
 
-            {/* Venue & Mountain Tag */}
-            <div className="flex items-center justify-center gap-2 text-xs md:text-sm font-sans font-medium text-kumaon-pine tracking-wider uppercase mb-6">
-              <span>JIM CORBETT</span>
-              <span className="text-marigold-500 font-bold">·</span>
-              <span>UTTARAKHAND</span>
-              <span className="text-marigold-500 font-bold">·</span>
-              <span>{eventDate.displayDates.split(' ')[2]}</span>
+            {/* Elegant Celebration Tagline (No spoilers for date/location) */}
+            <div className="flex items-center justify-center gap-2 text-xs md:text-sm font-serif italic text-blush-700 tracking-wider mb-6">
+              <span>A Celebration of Love</span>
+              <span className="text-marigold-500 font-bold not-italic font-sans">·</span>
+              <span>With Our Dearest Family & Friends</span>
             </div>
 
             {/* Floral garland divider */}
@@ -121,10 +119,6 @@ export const DrapedOpeningGate: React.FC<DrapedOpeningGateProps> = ({ onUnfold }
               <span>Tap to unfold your invitation</span>
               <span className="text-lg">✧</span>
             </button>
-
-            <p className="text-[11px] text-charcoal-muted mt-4 font-sans italic">
-              Includes gentle mountain melodies & interactive surprises
-            </p>
           </div>
         </motion.div>
       )}

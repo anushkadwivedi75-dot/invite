@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { WEDDING_DATA } from '@/config/weddingConfig';
 import { getGoogleCalendarUrl, downloadIcsFile } from '@/utils/calendar';
-import { Calendar, Download, Sparkles, Clock } from 'lucide-react';
+import { Calendar, Download } from 'lucide-react';
+import { GlideIn, GlideStagger, GlideChild } from '@/components/animations/GlideIn';
 
 export const SectionCountdown: React.FC = () => {
   const [timeLeft, setTimeLeft] = useState<{
@@ -47,59 +47,64 @@ export const SectionCountdown: React.FC = () => {
     <section className="py-16 md:py-20 px-4 bg-cream-50/70 border-y border-blush-200/60">
       <div className="max-w-4xl mx-auto text-center">
         {/* F.R.I.E.N.D.S. Style Header */}
-        <p className="text-xs md:text-sm font-sans font-bold tracking-[0.25em] text-blush-600 uppercase mb-2">
-          THE COUNTDOWN
-        </p>
+        <GlideIn direction="up" distance={30}>
+          <p className="text-xs md:text-sm font-sans font-bold tracking-[0.25em] text-blush-600 uppercase mb-2">
+            THE COUNTDOWN
+          </p>
 
-        <h3 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-charcoal tracking-tight">
-          Could we BE any more excited?
-        </h3>
+          <h3 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-charcoal tracking-tight">
+            Could we BE any more excited?
+          </h3>
 
-        <p className="text-xs md:text-sm font-sans text-charcoal-muted mt-2">
-          Counting down every sunrise until we celebrate in the Kumaon hills
-        </p>
+          <p className="text-xs md:text-sm font-sans text-charcoal-muted mt-2">
+            Counting down every sunrise until we celebrate in the Kumaon hills
+          </p>
+        </GlideIn>
 
-        {/* Real-time Countdown Tiles */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl mx-auto my-8">
+        {/* Real-time Countdown Tiles with Staggered Glide */}
+        <GlideStagger staggerDelay={0.12} className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl mx-auto my-8">
           {timeBlocks.map((block, idx) => (
-            <div
-              key={idx}
-              className="p-5 md:p-6 rounded-2xl bg-white/90 border border-marigold-200/80 shadow-sm flex flex-col items-center justify-center transition-transform hover:-translate-y-1 hover:shadow-md"
-            >
-              <span className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-charcoal tabular-nums">
-                {String(block.value).padStart(2, '0')}
-              </span>
-              <span className="text-[10px] md:text-xs font-sans font-semibold tracking-widest text-marigold-600 uppercase mt-1">
-                {block.label}
-              </span>
-            </div>
+            <GlideChild key={idx} direction="up" distance={35}>
+              <div
+                className="p-5 md:p-6 rounded-2xl bg-white/90 border border-marigold-200/80 shadow-sm flex flex-col items-center justify-center transition-transform hover:-translate-y-1 hover:shadow-md"
+              >
+                <span className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-charcoal tabular-nums">
+                  {String(block.value).padStart(2, '0')}
+                </span>
+                <span className="text-[10px] md:text-xs font-sans font-semibold tracking-widest text-marigold-600 uppercase mt-1">
+                  {block.label}
+                </span>
+              </div>
+            </GlideChild>
           ))}
-        </div>
+        </GlideStagger>
 
         {/* Smart Calendar Actions */}
-        <div className="flex flex-wrap items-center justify-center gap-4 mt-6">
-          <a
-            href={getGoogleCalendarUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-blush-500 hover:bg-blush-600 text-white font-sans text-xs md:text-sm font-semibold tracking-wide shadow-md hover:shadow-lg transition-all"
-          >
-            <Calendar className="w-4 h-4" />
-            <span>Add to Google Calendar</span>
-          </a>
+        <GlideIn direction="up" distance={25} delay={0.4}>
+          <div className="flex flex-wrap items-center justify-center gap-4 mt-6">
+            <a
+              href={getGoogleCalendarUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-blush-500 hover:bg-blush-600 text-white font-sans text-xs md:text-sm font-semibold tracking-wide shadow-md hover:shadow-lg transition-all"
+            >
+              <Calendar className="w-4 h-4" />
+              <span>Add to Google Calendar</span>
+            </a>
 
-          <button
-            onClick={downloadIcsFile}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-cream-100 text-charcoal border border-marigold-300 font-sans text-xs md:text-sm font-semibold tracking-wide shadow-sm hover:shadow transition-all"
-          >
-            <Download className="w-4 h-4 text-marigold-600" />
-            <span>Download .ics (+ 2 Reminders)</span>
-          </button>
-        </div>
+            <button
+              onClick={downloadIcsFile}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-cream-100 text-charcoal border border-marigold-300 font-sans text-xs md:text-sm font-semibold tracking-wide shadow-sm hover:shadow transition-all"
+            >
+              <Download className="w-4 h-4 text-marigold-600" />
+              <span>Download .ics (+ 2 Reminders)</span>
+            </button>
+          </div>
 
-        <p className="text-[11px] text-charcoal-muted mt-3 font-sans">
-          Includes automated alerts: 1 week prior (to pack shawls) & 3 hours prior to kickoff!
-        </p>
+          <p className="text-[11px] text-charcoal-muted mt-3 font-sans">
+            Includes automated alerts: 1 week prior (to pack shawls) & 3 hours prior to kickoff!
+          </p>
+        </GlideIn>
       </div>
     </section>
   );

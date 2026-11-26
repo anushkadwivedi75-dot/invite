@@ -1,7 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { ScavengerHuntProvider } from '@/context/ScavengerHuntContext';
-import { DrapedOpeningGate } from '@/components/sections/DrapedOpeningGate';
-import { HeroSection } from '@/components/sections/HeroSection';
+import { AnimatedScenicHero } from '@/components/sections/AnimatedScenicHero';
 import { SectionTwoPaths } from '@/components/sections/SectionTwoPaths';
 import { SectionSecretDate } from '@/components/sections/SectionSecretDate';
 import { SectionCountdown } from '@/components/sections/SectionCountdown';
@@ -17,17 +16,14 @@ import { SectionClosingCredits } from '@/components/sections/SectionClosingCredi
 import { FloatingAudioPill } from '@/components/FloatingAudioPill';
 import { FloatingPetals } from '@/components/motifs/FloralGarlands';
 import { ScavengerHuntModal } from '@/components/interactive/ScavengerHuntModal';
+import { ScrollProgressBar } from '@/components/animations/GlideIn';
 
 export const App: React.FC = () => {
-  const [hasUnfolded, setHasUnfolded] = useState<boolean>(false);
-
   return (
     <ScavengerHuntProvider>
       <div className="min-h-screen bg-cream-100 text-charcoal font-sans relative selection:bg-blush-200 selection:text-blush-700">
-        {/* Pre-Entry Draped Curtain / Envelope Gate */}
-        {!hasUnfolded && (
-          <DrapedOpeningGate onUnfold={() => setHasUnfolded(true)} />
-        )}
+        {/* Scroll Progress Indicator */}
+        <ScrollProgressBar />
 
         {/* Floating audio control */}
         <FloatingAudioPill />
@@ -40,8 +36,8 @@ export const App: React.FC = () => {
 
         {/* Main Wedding Invitation Experience */}
         <main className="relative">
-          {/* Hero Section with Jharokha & Rotating Seal */}
-          <HeroSection />
+          {/* Animated Scenic Intro Hero Section (Full Viewport 100vw x 100vh) */}
+          <AnimatedScenicHero />
 
           {/* 01 / Two Paths Meet in the Mountains */}
           <SectionTwoPaths />
