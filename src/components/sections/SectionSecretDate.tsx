@@ -65,7 +65,7 @@ export const SectionSecretDate: React.FC<SectionSecretDateProps> = ({ onDateUnlo
 
     ctx.font = 'italic 12px "Playfair Display", serif';
     ctx.fillStyle = '#736368';
-    ctx.fillText('To unveil the wedding date & timings', rect.width / 2, rect.height / 2 + 14);
+    ctx.fillText('Scratch just 5% to unveil the wedding date & timings', rect.width / 2, rect.height / 2 + 14);
   }, [isRevealed]);
 
   const handleScratch = (clientX: number, clientY: number, isStarting = false) => {
@@ -82,16 +82,16 @@ export const SectionSecretDate: React.FC<SectionSecretDateProps> = ({ onDateUnlo
     ctx.globalCompositeOperation = 'destination-out';
 
     if (isStarting || !lastPoint.current) {
-      // Draw smooth wide initial circle
+      // Draw smooth wide initial circle for effortless scratching
       ctx.beginPath();
-      ctx.arc(x, y, 36, 0, Math.PI * 2);
+      ctx.arc(x, y, 48, 0, Math.PI * 2);
       ctx.fill();
     } else {
-      // Continuous interpolated stroke between points for buttery swift scratching
+      // Continuous wide interpolated stroke between points for buttery swift scratching
       ctx.beginPath();
       ctx.moveTo(lastPoint.current.x, lastPoint.current.y);
       ctx.lineTo(x, y);
-      ctx.lineWidth = 72; // Wide, swift scratch radius
+      ctx.lineWidth = 96; // Generous, effortless scratch radius
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
       ctx.stroke();
@@ -124,8 +124,8 @@ export const SectionSecretDate: React.FC<SectionSecretDateProps> = ({ onDateUnlo
     const percent = Math.min(100, Math.round(ratio * 100));
     setScratchProgress(percent);
 
-    // Effortless swift reveal threshold at 25%
-    if (percent > 25) {
+    // Swift, effortless reveal threshold at 5% scratching
+    if (percent >= 5) {
       triggerFullReveal();
     }
   };
@@ -266,41 +266,34 @@ export const SectionSecretDate: React.FC<SectionSecretDateProps> = ({ onDateUnlo
                 </p>
               </div>
 
-              {/* Canvas Scratch Foil Layer (Swift & Ultra-smooth Scratching) */}
+              {/* Canvas Scratch Foil Layer (Ultra-smooth & Effortless Pointer Events) */}
               {!isRevealed && (
                 <canvas
                   ref={canvasRef}
-                  onMouseDown={(e) => {
+                  onPointerDown={(e) => {
                     isDrawing.current = true;
+                    try {
+                      e.currentTarget.setPointerCapture(e.pointerId);
+                    } catch {}
                     handleScratch(e.clientX, e.clientY, true);
                   }}
-                  onMouseUp={() => {
+                  onPointerUp={(e) => {
+                    isDrawing.current = false;
+                    lastPoint.current = null;
+                    try {
+                      e.currentTarget.releasePointerCapture(e.pointerId);
+                    } catch {}
+                  }}
+                  onPointerCancel={() => {
                     isDrawing.current = false;
                     lastPoint.current = null;
                   }}
-                  onMouseLeave={() => {
-                    isDrawing.current = false;
-                    lastPoint.current = null;
-                  }}
-                  onMouseMove={(e) => {
-                    if (isDrawing.current) handleScratch(e.clientX, e.clientY);
-                  }}
-                  onTouchStart={(e) => {
-                    isDrawing.current = true;
-                    if (e.touches[0]) {
-                      handleScratch(e.touches[0].clientX, e.touches[0].clientY, true);
+                  onPointerMove={(e) => {
+                    if (isDrawing.current) {
+                      handleScratch(e.clientX, e.clientY);
                     }
                   }}
-                  onTouchEnd={() => {
-                    isDrawing.current = false;
-                    lastPoint.current = null;
-                  }}
-                  onTouchMove={(e) => {
-                    if (e.touches[0]) {
-                      handleScratch(e.touches[0].clientX, e.touches[0].clientY);
-                    }
-                  }}
-                  className="absolute inset-0 w-full h-full cursor-pointer touch-none z-20 rounded-2xl"
+                  className="absolute inset-0 w-full h-full cursor-pointer touch-none z-20 rounded-2xl select-none"
                 />
               )}
             </div>
@@ -312,7 +305,7 @@ export const SectionSecretDate: React.FC<SectionSecretDateProps> = ({ onDateUnlo
           <GlideIn direction="up" distance={20} delay={0.4}>
             <div className="mt-4 flex flex-col items-center gap-2">
               <span className="text-xs text-charcoal-muted font-sans">
-                Scratched: {scratchProgress}% (Scrape to reveal date)
+                Scratched: {scratchProgress}% (Scratch just 5% to reveal date)
               </span>
               <button
                 onClick={triggerFullReveal}
