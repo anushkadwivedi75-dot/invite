@@ -29,16 +29,8 @@ export const HeroSection: React.FC = () => {
 
       {/* Header Eyebrow & Couple Display */}
       <div className="relative z-10 max-w-4xl mx-auto text-center px-4">
-        <GlideIn direction="down" distance={30} delay={0.1}>
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream-50/90 border border-blush-200 shadow-sm text-xs md:text-sm font-sans font-semibold text-blush-600 tracking-widest uppercase mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-marigold-500" />
-            <span>पहाड़ों की वादियों में · The Himalayan Celebration</span>
-            <Sparkles className="w-3.5 h-3.5 text-marigold-500" />
-          </div>
-        </GlideIn>
-
         {/* F.R.I.E.N.D.S. Style Subheader */}
-        <GlideIn direction="up" distance={25} delay={0.2}>
+        <GlideIn direction="up" distance={25} delay={0.15}>
           <p className="text-xs md:text-sm font-sans font-bold tracking-[0.2em] text-marigold-600 uppercase mb-2">
             {couple.friendsThemeTitle}
           </p>
@@ -75,6 +67,14 @@ export const HeroSection: React.FC = () => {
                 {couple.bride.hindiFullName || couple.bride.hindiName}
               </p>
 
+              {/* Daughter of Satish Shukla & Ranju Shukla */}
+              <p className="mt-2.5 text-xs sm:text-[13px] font-sans text-charcoal-soft leading-relaxed">
+                <span className="font-serif italic font-semibold text-blush-600 text-sm sm:text-base">Daughter of </span>
+                <span className="font-medium text-charcoal">Smt. Ranju Shukla</span>
+                <span className="text-blush-500 font-serif italic mx-1">&</span>
+                <span className="font-medium text-charcoal">Shri Satish Shukla</span>
+              </p>
+
               <div className="mt-3.5 pt-3.5 border-t border-blush-200/60 flex items-center justify-center md:justify-start gap-1.5 text-xs font-medium text-kumaon-pine">
                 <Compass className="w-3.5 h-3.5 text-marigold-500 shrink-0" />
                 <span>{couple.bride.hometown}</span>
@@ -97,6 +97,14 @@ export const HeroSection: React.FC = () => {
               </h2>
               <p className="text-sm font-devanagari text-marigold-700 font-semibold mt-1">
                 {couple.groom.hindiFullName || couple.groom.hindiName}
+              </p>
+
+              {/* Son of Sudhir Agarwal & Ruchi Agarwal */}
+              <p className="mt-2.5 text-xs sm:text-[13px] font-sans text-charcoal-soft leading-relaxed">
+                <span className="font-serif italic font-semibold text-marigold-700 text-sm sm:text-base">Son of </span>
+                <span className="font-medium text-charcoal">Smt. Ruchi Agarwal</span>
+                <span className="text-marigold-600 font-serif italic mx-1">&</span>
+                <span className="font-medium text-charcoal">Shri Sudhir Agarwal</span>
               </p>
 
               <div className="mt-3.5 pt-3.5 border-t border-marigold-200/60 flex items-center justify-center md:justify-start gap-1.5 text-xs font-medium text-kumaon-pine">

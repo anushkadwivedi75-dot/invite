@@ -151,7 +151,7 @@ export const MandapLiveArtwork: React.FC = () => {
       <div className="absolute inset-0 pointer-events-none z-20">
         {/* Butterfly 1 */}
         <div
-          className="absolute top-[6.7%] left-[33.3%] w-[6.2%]"
+          className="absolute top-[4.5%] left-[34%] w-[6.5%]"
           style={{ animation: 'mandapButterfly1 6.5s ease-in-out infinite' }}
         >
           <img
@@ -164,7 +164,7 @@ export const MandapLiveArtwork: React.FC = () => {
 
         {/* Butterfly 2 */}
         <div
-          className="absolute top-[10.0%] left-[70.4%] w-[9.2%]"
+          className="absolute top-[6.5%] left-[70%] w-[9.2%]"
           style={{ animation: 'mandapButterfly2 7.2s ease-in-out infinite' }}
         >
           <img
@@ -177,7 +177,7 @@ export const MandapLiveArtwork: React.FC = () => {
 
         {/* Butterfly 3 */}
         <div
-          className="absolute top-[8.7%] left-[15.6%] w-[9.2%]"
+          className="absolute top-[7.5%] left-[16%] w-[9.2%]"
           style={{ animation: 'mandapButterfly3 8.0s ease-in-out infinite' }}
         >
           <img
@@ -190,7 +190,7 @@ export const MandapLiveArtwork: React.FC = () => {
 
         {/* Butterfly 4 */}
         <div
-          className="absolute top-[18.9%] left-[12.3%] w-[9.2%]"
+          className="absolute top-[12.5%] left-[13%] w-[9.2%]"
           style={{ animation: 'mandapButterfly4 7.6s ease-in-out infinite' }}
         >
           <img
@@ -202,44 +202,53 @@ export const MandapLiveArtwork: React.FC = () => {
         </div>
       </div>
 
-      {/* LAYER 3: 100% Continuous Mandap Architecture, Pines & Lotus Pond (Zero Cutoffs) */}
-      <div className="absolute inset-0 pointer-events-none z-30">
-        <img
-          src="/live-illustration/assets/layer_scenery.png"
-          alt="Mandap, Pine Foliage & Lotus Pond"
-          className="w-full h-full object-contain object-bottom"
-        />
-      </div>
-
-      {/* LAYER 4: Pink Roof Blossoms (Gentle Rustle) */}
+      {/* SCALED ARTWORK ELEMENTS: Scaled from bottom center so green foliage & trees fit card boundaries */}
       <div
-        className="absolute inset-0 pointer-events-none z-40"
+        className="absolute inset-0 pointer-events-none"
         style={{
-          transformOrigin: '50% 50%',
-          animation: 'mandapBlossom 5.6s ease-in-out infinite'
+          transform: 'scale(1.22)',
+          transformOrigin: 'center bottom',
         }}
       >
-        <img
-          src="/live-illustration/assets/layer_roof_blossoms.png"
-          alt="Roof Blossoms"
-          className="w-full h-full object-contain object-bottom"
-        />
-      </div>
+        {/* LAYER 3: 100% Continuous Mandap Architecture, Pines & Lotus Pond (Zero Cutoffs) */}
+        <div className="absolute inset-0 pointer-events-none z-30">
+          <img
+            src="/live-illustration/assets/layer_scenery.png"
+            alt="Mandap, Pine Foliage & Lotus Pond"
+            className="w-full h-full object-contain object-bottom"
+          />
+        </div>
 
-      {/* LAYER 5: Dancing Bride & Groom (Romantic Living Sway inside the Arch) */}
-      <div className="absolute inset-0 pointer-events-none z-50">
+        {/* LAYER 4: Pink Roof Blossoms (Gentle Rustle) */}
         <div
-          className="absolute bottom-0 left-[32.6%] w-[34.1%] h-[33.3%]"
+          className="absolute inset-0 pointer-events-none z-40"
           style={{
-            transformOrigin: 'center bottom',
-            animation: 'mandapCoupleBreathe 4.8s ease-in-out infinite alternate'
+            transformOrigin: '50% 50%',
+            animation: 'mandapBlossom 5.6s ease-in-out infinite'
           }}
         >
           <img
-            src="/live-illustration/assets/layer_couple.png"
-            alt="Dancing Bride & Groom"
-            className="w-full h-full object-contain object-bottom drop-shadow-sm"
+            src="/live-illustration/assets/layer_roof_blossoms.png"
+            alt="Roof Blossoms"
+            className="w-full h-full object-contain object-bottom"
           />
+        </div>
+
+        {/* LAYER 5: Dancing Bride & Groom (Romantic Living Sway inside the Arch) */}
+        <div className="absolute inset-0 pointer-events-none z-50">
+          <div
+            className="absolute bottom-0 left-[32.6%] w-[34.1%] h-[33.3%]"
+            style={{
+              transformOrigin: 'center bottom',
+              animation: 'mandapCoupleBreathe 4.8s ease-in-out infinite alternate'
+            }}
+          >
+            <img
+              src="/live-illustration/assets/layer_couple.png"
+              alt="Dancing Bride & Groom"
+              className="w-full h-full object-contain object-bottom drop-shadow-sm"
+            />
+          </div>
         </div>
       </div>
 

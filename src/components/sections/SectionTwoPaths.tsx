@@ -87,6 +87,10 @@ export const SectionTwoPaths: React.FC = () => {
               <p className="text-xs font-devanagari text-blush-600 font-semibold mt-0.5">
                 {couple.bride.hindiName}
               </p>
+              <p className="text-xs sm:text-[13px] font-sans text-charcoal mt-1.5">
+                <span className="font-serif italic font-semibold text-blush-600 text-sm">Daughter of </span>
+                <span className="font-medium text-charcoal">Smt. Ranju Shukla & Shri Satish Shukla</span>
+              </p>
 
               <div className="mt-4 pt-4 border-t border-blush-200/60 flex items-center gap-2 text-xs font-medium text-kumaon-pine">
                 <Compass className="w-4 h-4 text-marigold-500" />
@@ -121,6 +125,10 @@ export const SectionTwoPaths: React.FC = () => {
               </h3>
               <p className="text-xs font-devanagari text-marigold-700 font-semibold mt-0.5">
                 {couple.groom.hindiName}
+              </p>
+              <p className="text-xs sm:text-[13px] font-sans text-charcoal mt-1.5">
+                <span className="font-serif italic font-semibold text-marigold-700 text-sm">Son of </span>
+                <span className="font-medium text-charcoal">Smt. Ruchi Agarwal & Shri Sudhir Agarwal</span>
               </p>
 
               <div className="mt-4 pt-4 border-t border-marigold-200/60 flex items-center gap-2 text-xs font-medium text-kumaon-pine">
