@@ -132,10 +132,7 @@ export const MandapLiveArtwork: React.FC = () => {
   return (
     <div
       ref={containerRef}
-      className="relative w-full max-w-[420px] sm:max-w-[460px] aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl border border-blush-200/80 bg-[#F8F0DB] select-none mx-auto"
-      style={{
-        boxShadow: '0 16px 48px -12px rgba(78, 52, 46, 0.16)'
-      }}
+      className="relative w-full aspect-square select-none mx-auto overflow-hidden bg-[#F8F0DB]"
     >
       {/* LAYER 0: Seamless 3:4 Watercolor Paper Background */}
       <img
@@ -232,7 +229,7 @@ export const MandapLiveArtwork: React.FC = () => {
       {/* LAYER 5: Dancing Bride & Groom (Romantic Living Sway inside the Arch) */}
       <div className="absolute inset-0 pointer-events-none z-50">
         <div
-          className="absolute bottom-0 left-[32.6%] w-[34.1%] h-[25.0%]"
+          className="absolute bottom-0 left-[32.6%] w-[34.1%] h-[33.3%]"
           style={{
             transformOrigin: 'center bottom',
             animation: 'mandapCoupleBreathe 4.8s ease-in-out infinite alternate'

@@ -158,38 +158,38 @@ export const AnimatedScenicHero: React.FC<AnimatedScenicHeroProps> = ({ onExplor
         transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
         className="relative z-30 max-w-3xl w-[92%] sm:w-[86%] md:w-[75%] mx-auto text-center px-4 flex flex-col items-center justify-start pointer-events-auto -translate-y-2 sm:-translate-y-4 md:-translate-y-6"
       >
-        {/* 1. Radhe Radhe Top Greetings (Shifted Upward) */}
-        <div className="flex flex-col items-center mb-1 sm:mb-2">
+        {/* 1. Radhe Radhe Top Greetings (Refined proportions to give prominent space to royal logo) */}
+        <div className="flex flex-col items-center mb-1">
           {/* Devanagari राधे राधे */}
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-devanagari font-bold text-charcoal tracking-[0.22em] drop-shadow-[0_1px_2px_rgba(255,255,255,0.9)]">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-devanagari font-bold text-charcoal tracking-[0.22em] drop-shadow-[0_1px_2px_rgba(255,255,255,0.9)]">
             राधे राधे
           </h2>
           {/* English RADHE RADHE */}
-          <p className="text-[10px] sm:text-[11px] font-sans font-bold tracking-[0.35em] text-marigold-800 uppercase drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)] mt-0.5">
+          <p className="text-[9px] sm:text-[10px] font-sans font-bold tracking-[0.32em] text-marigold-800 uppercase drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)] mt-0.5">
             RADHE RADHE
           </p>
           {/* TOGETHER WITH OUR FAMILIES */}
-          <p className="text-[10px] sm:text-xs font-sans font-bold tracking-[0.28em] text-charcoal-soft uppercase drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)] mt-2 sm:mt-2.5">
+          <p className="text-[9px] sm:text-[10px] font-sans font-bold tracking-[0.25em] text-charcoal-soft uppercase drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)] mt-1.5 sm:mt-2">
             TOGETHER WITH OUR FAMILIES
           </p>
           {/* The one where we begin forever. */}
-          <p className="font-serif italic text-sm sm:text-base md:text-lg text-charcoal-soft drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)] mt-1">
+          <p className="font-serif italic text-xs sm:text-sm md:text-base text-charcoal-soft drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)] mt-0.5 sm:mt-1">
             The one where we begin forever.
           </p>
         </div>
 
-        {/* 2. Royal Monogram Crest (VR for Vaishali & Rishabh) */}
+        {/* 2. Royal RV Peacock Pavilion Crest - Prominent & Highly Visible */}
         <motion.div
           initial={{ scale: 0.85, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 1.0, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="w-13 h-13 sm:w-15 sm:h-15 rounded-full border border-marigold-400/80 p-0.5 sm:p-1 flex items-center justify-center my-2 sm:my-2.5 shadow-xs bg-white/40 backdrop-blur-[1px]"
+          className="w-36 h-36 sm:w-44 sm:h-44 md:w-48 md:h-48 my-1 sm:my-2 flex items-center justify-center select-none hover:scale-105 transition-transform duration-300"
         >
-          <div className="w-full h-full rounded-full border border-marigold-500/90 flex items-center justify-center">
-            <span className="font-serif italic font-bold text-blush-600 text-sm sm:text-base md:text-lg tracking-wider">
-              VR
-            </span>
-          </div>
+          <img
+            src="/images/rv-royal-logo.png"
+            alt="Vaishali & Rishabh Royal RV Monogram"
+            className="w-full h-full object-contain filter drop-shadow-[0_4px_16px_rgba(224,159,62,0.45)]"
+          />
         </motion.div>
 
         {/* 3. Couple Names: VAISHALI & RISHABH (Typed out character-by-character from left to right)

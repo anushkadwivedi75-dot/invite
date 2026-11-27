@@ -108,27 +108,27 @@ export const HeroSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Centerpiece: Floral Jharokha Arch with Rotating Seal */}
-      <div className="relative z-10 max-w-2xl w-full mx-auto px-4 my-8 md:my-10">
-        {/* Rotating Himalayan Seal (Positioned to overlap top-right corner) */}
-        <div className="absolute -top-10 -right-2 md:-right-8 z-30">
+      {/* Centerpiece: Stylish Curved Jharokha Arch with Rotating Seal */}
+      <div className="relative z-10 max-w-[440px] sm:max-w-[480px] w-full mx-auto px-4 my-8 md:my-10">
+        {/* Prominent Royal RV Monogram Seal at Top-Right Corner */}
+        <div className="absolute -top-12 -right-4 sm:-right-8 md:-right-10 z-30 pointer-events-none">
           <GlideIn direction="left" distance={40} delay={0.65}>
-            <RotatingSeal size={120} />
+            <RotatingSeal size={155} />
           </GlideIn>
         </div>
 
         <GlideIn direction="scale" distance={40} delay={0.35} duration={0.95}>
           <JharokhaArch className="w-full">
-            {/* Live Animated Mandap Watercolor Artwork */}
+            {/* Live Animated Mandap Watercolor Artwork (Fits snugly with just a little border) */}
             <MandapLiveArtwork />
-
-            {/* Aesthetic Tagline beneath arch */}
-            <div className="text-center mt-5 px-4">
-              <p className="text-xs md:text-sm font-serif italic text-charcoal-soft max-w-md mx-auto">
-                "{venue.aestheticNotes}"
-              </p>
-            </div>
           </JharokhaArch>
+
+          {/* Aesthetic Tagline beneath arch */}
+          <div className="text-center mt-4 px-4">
+            <p className="text-xs md:text-sm font-serif italic text-charcoal-soft max-w-md mx-auto">
+              "{venue.aestheticNotes}"
+            </p>
+          </div>
         </GlideIn>
       </div>
 

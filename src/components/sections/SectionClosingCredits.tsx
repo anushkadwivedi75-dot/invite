@@ -45,14 +45,14 @@ export const SectionClosingCredits: React.FC = () => {
       <div className="absolute inset-0 pointer-events-none opacity-20 bg-[radial-gradient(#FDE6A8_1px,transparent_1px)] [background-size:28px_28px]" />
 
       <div className="max-w-4xl mx-auto text-center relative z-10">
-        {/* Monogram Seal */}
+        {/* Royal Monogram Seal - Prominently Displayed */}
         <GlideIn direction="scale" distance={30}>
-          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-marigold-400 p-1 flex items-center justify-center mx-auto mb-6 shadow-xl bg-white/10 backdrop-blur-md">
-            <div className="w-full h-full rounded-full border border-marigold-300 flex items-center justify-center">
-              <span className="font-serif italic font-bold text-marigold-300 text-lg sm:text-2xl tracking-wider">
-                VR
-              </span>
-            </div>
+          <div className="w-36 h-36 sm:w-44 sm:h-44 md:w-52 md:h-52 mx-auto mb-6 sm:mb-8 flex items-center justify-center filter drop-shadow-[0_6px_24px_rgba(224,159,62,0.5)] hover:scale-105 transition-transform duration-300">
+            <img
+              src="/images/rv-royal-logo.png"
+              alt="Vaishali & Rishabh Royal RV Monogram"
+              className="w-full h-full object-contain"
+            />
           </div>
         </GlideIn>
 

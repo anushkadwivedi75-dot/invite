@@ -56,7 +56,7 @@ export const BoardingPassGenerator: React.FC = () => {
     ctx.font = 'bold 13px "Plus Jakarta Sans", sans-serif';
     ctx.letterSpacing = '2px';
     ctx.fillText('HIMALAYAN WEDDING AIRWAY · SPECIAL CHARTER', 30, 38);
-    ctx.fillText('FLIGHT VR-2027', 390, 38);
+    ctx.fillText('FLIGHT RV-2027', 390, 38);
 
     // Header strip stub
     ctx.fillStyle = '#E09F3E';
@@ -135,7 +135,7 @@ export const BoardingPassGenerator: React.FC = () => {
     ctx.fillStyle = '#2A1E22';
     ctx.font = 'bold 13px "Plus Jakarta Sans", sans-serif';
     ctx.fillText('VIP-01', 530, 172);
-    ctx.fillText('VR-2027', 600, 172);
+    ctx.fillText('RV-2027', 600, 172);
 
     // Little mountain emblem on stub
     ctx.fillStyle = '#E09F3E';

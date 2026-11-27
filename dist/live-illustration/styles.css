@@ -49,25 +49,25 @@ html, body {
   overflow: hidden;
 }
 
-/* Main Artwork Stage (Strict 3:4 Aspect Ratio, Negative Space Cropped) */
+/* Main Artwork Stage (Strict 1:1 Aspect Ratio, Negative Space Cropped) */
 .artwork-stage {
   position: relative;
-  height: 88vh;
-  aspect-ratio: 3 / 4;
-  max-width: calc(88vh * 3 / 4);
+  height: 80vh;
+  aspect-ratio: 1 / 1;
+  max-width: 80vh;
   margin: 0 auto;
   overflow: hidden;
   box-shadow: 0 16px 48px -12px rgba(78, 52, 46, 0.16);
-  border-radius: 16px;
+  border-radius: 24px;
   perspective: 1000px;
   transform-style: preserve-3d;
 }
 
-@media (max-aspect-ratio: 3/4) {
+@media (max-aspect-ratio: 1/1) {
   .artwork-stage {
-    width: 92vw;
-    height: calc(92vw * 4 / 3);
-    max-height: 88vh;
+    width: 90vw;
+    height: 90vw;
+    max-height: 80vh;
   }
 }
 
@@ -258,7 +258,7 @@ html, body {
   bottom: 0;
   left: 32.6%;
   width: 34.1%;
-  height: 25.0%;
+  height: 33.3%;
   transform-origin: center bottom;
   animation: coupleBreathing 4.8s var(--ease-organic) infinite alternate;
   will-change: transform;

@@ -60,7 +60,7 @@ export const ScavengerHuntModal: React.FC = () => {
                 <div className="mt-6 p-5 rounded-2xl bg-gradient-to-br from-blush-100 via-marigold-50 to-amber-100 border-2 border-dashed border-marigold-400 text-left shadow-inner">
                   <div className="flex justify-between items-center text-xs font-sans font-bold text-blush-700 uppercase">
                     <span>VIP FRONT-ROW BADGE</span>
-                    <span>#VR-2027</span>
+                    <span>#RV-2027</span>
                   </div>
                   <div className="mt-3 text-lg font-serif font-bold text-charcoal">
                     Vaishali Shukla & Rishabh Agrawal Baraat Pass
