@@ -122,8 +122,8 @@ export const WeddingPhotoFrame: React.FC = () => {
 
     // Couple Names & Venue Footer
     ctx.fillStyle = '#B83B64';
-    ctx.font = 'bold 26px "Playfair Display", serif';
-    ctx.fillText('Vaishali & Rishabh', size / 2, 524);
+    ctx.font = 'bold 22px "Playfair Display", serif';
+    ctx.fillText('Vaishali Shukla & Rishabh Agrawal', size / 2, 524);
 
     ctx.fillStyle = '#2A1E22';
     ctx.font = '12px "Plus Jakarta Sans", sans-serif';
@@ -146,7 +146,7 @@ export const WeddingPhotoFrame: React.FC = () => {
     });
 
     const link = document.createElement('a');
-    link.download = 'Vaishali-Rishabh-Wedding-Keepsake-Frame.png';
+    link.download = 'Vaishali-Shukla-Rishabh-Agrawal-Wedding-Keepsake-Frame.png';
     link.href = canvas.toDataURL('image/png');
     link.click();
   };

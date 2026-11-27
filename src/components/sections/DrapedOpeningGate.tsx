@@ -85,10 +85,10 @@ export const DrapedOpeningGate: React.FC<DrapedOpeningGateProps> = ({ onUnfold }
             </p>
 
             {/* Couple Title */}
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-charcoal tracking-tight leading-tight">
-              {couple.bride.firstName}
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-charcoal tracking-tight leading-tight">
+              {couple.bride.fullName}
               <span className="text-2xl md:text-3xl text-blush-500 font-serif italic mx-2">&</span>
-              {couple.groom.firstName}
+              {couple.groom.fullName}
             </h1>
 
             {/* Devanagari Name Script */}

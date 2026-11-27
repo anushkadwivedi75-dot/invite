@@ -17,6 +17,7 @@ export const SectionSecretDate: React.FC<SectionSecretDateProps> = ({ onDateUnlo
   const [guessFeedback, setGuessFeedback] = useState<string | null>(null);
   const [scratchProgress, setScratchProgress] = useState<number>(0);
   const isDrawing = useRef<boolean>(false);
+  const lastPoint = useRef<{ x: number; y: number } | null>(null);
 
   const { secretDateReveal, eventDate, mediaPlaceholders } = WEDDING_DATA;
 
@@ -67,7 +68,7 @@ export const SectionSecretDate: React.FC<SectionSecretDateProps> = ({ onDateUnlo
     ctx.fillText('To unveil the wedding date & timings', rect.width / 2, rect.height / 2 + 14);
   }, [isRevealed]);
 
-  const handleScratch = (clientX: number, clientY: number) => {
+  const handleScratch = (clientX: number, clientY: number, isStarting = false) => {
     const canvas = canvasRef.current;
     if (!canvas || isRevealed) return;
 
@@ -79,9 +80,24 @@ export const SectionSecretDate: React.FC<SectionSecretDateProps> = ({ onDateUnlo
     const y = clientY - rect.top;
 
     ctx.globalCompositeOperation = 'destination-out';
-    ctx.beginPath();
-    ctx.arc(x, y, 28, 0, Math.PI * 2);
-    ctx.fill();
+
+    if (isStarting || !lastPoint.current) {
+      // Draw smooth wide initial circle
+      ctx.beginPath();
+      ctx.arc(x, y, 36, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      // Continuous interpolated stroke between points for buttery swift scratching
+      ctx.beginPath();
+      ctx.moveTo(lastPoint.current.x, lastPoint.current.y);
+      ctx.lineTo(x, y);
+      ctx.lineWidth = 72; // Wide, swift scratch radius
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+    }
+
+    lastPoint.current = { x, y };
 
     // Check scratch progress periodically
     checkProgress();
@@ -97,7 +113,7 @@ export const SectionSecretDate: React.FC<SectionSecretDateProps> = ({ onDateUnlo
     const totalPixels = sample.data.length / 4;
     let clearPixels = 0;
 
-    // Sample every 16th pixel for performance
+    // Fast sampling
     for (let i = 3; i < sample.data.length; i += 64) {
       if (sample.data[i] === 0) {
         clearPixels++;
@@ -108,7 +124,8 @@ export const SectionSecretDate: React.FC<SectionSecretDateProps> = ({ onDateUnlo
     const percent = Math.min(100, Math.round(ratio * 100));
     setScratchProgress(percent);
 
-    if (percent > 45) {
+    // Effortless swift reveal threshold at 25%
+    if (percent > 25) {
       triggerFullReveal();
     }
   };
@@ -142,7 +159,7 @@ export const SectionSecretDate: React.FC<SectionSecretDateProps> = ({ onDateUnlo
     } else {
       const funResponses = [
         "So close! (Or are you? 😏) Scratch the card to see the real deal!",
-        "Nice try! But Rishabh and Vaishali chose a cooler date. Scratch to find out!",
+        "Nice try! But Rishabh Agrawal and Vaishali Shukla chose a cooler date. Scratch to find out!",
         "Hmm, not quite! Our astrologer and hotel manager had other plans! Give the foil a scratch ✧",
       ];
       setGuessFeedback(funResponses[Math.floor(Math.random() * funResponses.length)]);
@@ -205,7 +222,7 @@ export const SectionSecretDate: React.FC<SectionSecretDateProps> = ({ onDateUnlo
         <GlideIn direction="scale" distance={40} delay={0.3} duration={0.95}>
           <div className="relative mt-10 max-w-xl mx-auto rounded-3xl p-2 bg-gradient-to-tr from-marigold-300 via-blush-200 to-cream-50 shadow-2xl border border-blush-200">
             <div className="relative rounded-2xl overflow-hidden bg-cream-50 p-6 md:p-8 min-h-[340px] flex flex-col items-center justify-center">
-              
+
               {/* The Hidden Underneath Content */}
               <div className="w-full text-center">
                 <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-blush-100 border border-blush-300 text-xs font-bold text-blush-700 tracking-wider uppercase mb-3">
@@ -225,11 +242,11 @@ export const SectionSecretDate: React.FC<SectionSecretDateProps> = ({ onDateUnlo
                 <div className="mt-5 p-4 rounded-xl bg-cream-100 border border-blush-200 max-w-md mx-auto text-left flex flex-col gap-2">
                   <div className="flex items-center gap-2 text-xs md:text-sm font-sans font-medium text-charcoal">
                     <Calendar className="w-4 h-4 text-marigold-600 shrink-0" />
-                    <span>Day 1 (30 Jan): Haldi & Sunlit Sangeet</span>
+                    <span>Day 1 (30 Jan): Mehendi & Sangeet Night</span>
                   </div>
                   <div className="flex items-center gap-2 text-xs md:text-sm font-sans font-medium text-charcoal">
                     <Clock className="w-4 h-4 text-blush-500 shrink-0" />
-                    <span>Day 2 (31 Jan): Royal Baraat, Jaimala & Pheras</span>
+                    <span>Day 2 (31 Jan): Haldi, Wedding Ceremony & Pheras</span>
                   </div>
                 </div>
 
@@ -249,18 +266,35 @@ export const SectionSecretDate: React.FC<SectionSecretDateProps> = ({ onDateUnlo
                 </p>
               </div>
 
-              {/* Canvas Scratch Foil Layer */}
+              {/* Canvas Scratch Foil Layer (Swift & Ultra-smooth Scratching) */}
               {!isRevealed && (
                 <canvas
                   ref={canvasRef}
-                  onMouseDown={() => (isDrawing.current = true)}
-                  onMouseUp={() => (isDrawing.current = false)}
-                  onMouseLeave={() => (isDrawing.current = false)}
+                  onMouseDown={(e) => {
+                    isDrawing.current = true;
+                    handleScratch(e.clientX, e.clientY, true);
+                  }}
+                  onMouseUp={() => {
+                    isDrawing.current = false;
+                    lastPoint.current = null;
+                  }}
+                  onMouseLeave={() => {
+                    isDrawing.current = false;
+                    lastPoint.current = null;
+                  }}
                   onMouseMove={(e) => {
                     if (isDrawing.current) handleScratch(e.clientX, e.clientY);
                   }}
-                  onTouchStart={() => (isDrawing.current = true)}
-                  onTouchEnd={() => (isDrawing.current = false)}
+                  onTouchStart={(e) => {
+                    isDrawing.current = true;
+                    if (e.touches[0]) {
+                      handleScratch(e.touches[0].clientX, e.touches[0].clientY, true);
+                    }
+                  }}
+                  onTouchEnd={() => {
+                    isDrawing.current = false;
+                    lastPoint.current = null;
+                  }}
                   onTouchMove={(e) => {
                     if (e.touches[0]) {
                       handleScratch(e.touches[0].clientX, e.touches[0].clientY);
@@ -278,13 +312,13 @@ export const SectionSecretDate: React.FC<SectionSecretDateProps> = ({ onDateUnlo
           <GlideIn direction="up" distance={20} delay={0.4}>
             <div className="mt-4 flex flex-col items-center gap-2">
               <span className="text-xs text-charcoal-muted font-sans">
-                Scratched: {scratchProgress}% (Scrape &gt;45% to reveal)
+                Scratched: {scratchProgress}% (Scrape to reveal date)
               </span>
               <button
                 onClick={triggerFullReveal}
                 className="text-xs font-sans font-semibold text-blush-600 hover:text-blush-700 underline underline-offset-4 decoration-blush-300 hover:decoration-blush-500 transition-colors"
               >
-                Tap to reveal instead ✧
+                Tap to reveal instantly ✧
               </button>
             </div>
           </GlideIn>

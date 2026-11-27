@@ -9,4 +9,9 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
+  server: {
+    open: true, // Automatically pops open the browser window on npm run dev
+    port: 5173,
+    host: true,
+  },
 });

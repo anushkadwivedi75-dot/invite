@@ -68,8 +68,10 @@ export const WEDDING_DATA = {
   couple: {
     bride: {
       firstName: "Vaishali",
-      fullName: "Vaishali Sharma",
+      lastName: "Shukla",
+      fullName: "Vaishali Shukla",
       hindiName: "वैशाली",
+      hindiFullName: "वैशाली शुक्ला",
       hometown: "Dehradun, Uttarakhand",
       hometownTagline: "The valley girl who found her mountain summit",
       shortBio: "Architect of laughter, chai aficionado & mountain trekker",
@@ -77,8 +79,10 @@ export const WEDDING_DATA = {
     },
     groom: {
       firstName: "Rishabh",
-      fullName: "Rishabh Joshi",
+      lastName: "Agrawal",
+      fullName: "Rishabh Agrawal",
       hindiName: "ऋषभ",
+      hindiFullName: "ऋषभ अग्रवाल",
       hometown: "Nainital / Almora, Kumaon",
       hometownTagline: "The Pahadi soul who lost his heart to her smile",
       shortBio: "Explorer of trails, playlist curator & bonfire storyteller",
@@ -143,13 +147,13 @@ export const WEDDING_DATA = {
 
   // Calendar Links & ICS generation configuration
   calendarDetails: {
-    title: "Vaishali & Rishabh's Himalayan Wedding Celebration",
+    title: "Vaishali Shukla & Rishabh Agrawal's Himalayan Wedding Celebration",
     description: "Join us in the misty hills of Jim Corbett for two days of laughter, pheras, bonfire sangeet, and mountain feasting! Virasat Resort, Uttarakhand.",
     location: "Virasat Resort, Kaladungi Road, Gebua Khas, Madanpur, Uttarakhand 244715",
     start: [2027, 1, 30, 11, 0], // YYYY, M, D, H, M
     end: [2027, 1, 31, 23, 59],
     reminders: [
-      { trigger: "-P7D", description: "Vaishali & Rishabh's wedding is 1 week away! Pack your warm shawls & dancing shoes." },
+      { trigger: "-P7D", description: "Vaishali Shukla & Rishabh Agrawal's wedding is 1 week away! Pack your warm shawls & dancing shoes." },
       { trigger: "-PT3H", description: "Celebrations begin in 3 hours at Virasat Resort, Jim Corbett!" },
     ],
   },
@@ -166,30 +170,31 @@ export const WEDDING_DATA = {
     ],
   },
 
-  // Multi-Event Schedule
+  // Multi-Event Schedule (5 Ceremonies in requested chronological order)
   itinerary: [
     {
-      id: "day-1-haldi",
+      id: "day-1-mehendi",
       dayNumber: "Day 01",
       dayDate: "Saturday, 30th January 2027",
-      name: "Sunlit Haldi & Floral Mehendi",
-      subTitle: "The one with yellow hues & henna blooms",
-      hindiTitle: "धूप खिली हल्दी एवं मेहँदी",
+      name: "Mehendi",
+      subTitle: "Intricate Henna, Folk Melodies & Sunlit Mountain Courtyard",
+      hindiTitle: "मेहंदी उत्सव",
       date: "30 Jan 2027",
       time: "11:00 AM onwards",
       venueArea: "Sunlit Courtyard & Pine Canopy",
-      dressCode: "Pastel Haldi Yellows, Butter Marigolds & Rose Pinks",
-      description: "An open-air mountain morning filled with genda phool showers, organic turmeric paste, dholak beats, live bangles & fresh Kumaoni finger snacks.",
-      themeColor: "from-amber-100 via-rose-50 to-orange-100 border-amber-200",
-      icon: "Sun",
-      vibes: ["Marigold Garlands", "Fresh Henna", "Pahadi Dholak", "Nimbu Shikanji"],
+      dressCode: "Breezy Pastels, Floral Prints & Shades of Green",
+      description: "An intimate, music-filled mountain afternoon with fragrant organic henna, live folk dholak beats, traditional bangles, and fresh Kumaoni finger snacks.",
+      themeColor: "from-emerald-100 via-teal-50 to-amber-100 border-emerald-300",
+      icon: "Flower2",
+      vibes: ["Organic Henna", "Pahadi Dholak", "Chaat Counter", "Nimbu Shikanji"],
+      watercolorGraphicUrl: null as string | null,
     },
     {
       id: "day-1-sangeet",
       dayNumber: "Day 01",
       dayDate: "Saturday, 30th January 2027",
-      name: "Sangeet & Pine Bonfire Night",
-      subTitle: "The one with family dance-offs & crisp mountain cocktails",
+      name: "Sangeet Night",
+      subTitle: "Bonfire Glow, Family Dance-Offs & Starlit Beats",
       hindiTitle: "संगीत एवं अलाव संध्या",
       date: "30 Jan 2027",
       time: "07:00 PM onwards",
@@ -199,38 +204,58 @@ export const WEDDING_DATA = {
       themeColor: "from-purple-900/10 via-rose-100/30 to-amber-100/40 border-rose-300",
       icon: "Music",
       vibes: ["Bonfire Warmth", "Starry Night", "Dance Battles", "Hot Mulled Cider"],
+      watercolorGraphicUrl: null as string | null,
     },
     {
-      id: "day-2-baraat",
+      id: "day-2-haldi",
       dayNumber: "Day 02",
       dayDate: "Sunday, 31st January 2027",
-      name: "Royal Baraat & Jaimala by the Sal Trees",
-      subTitle: "The one where Rishabh arrives in royal Pahadi flair",
+      name: "Haldi",
+      subTitle: "Sunshine Turmeric, Flower Showers & Playful Beats",
+      hindiTitle: "हल्दी रस्म",
+      date: "31 Jan 2027",
+      time: "10:30 AM onwards",
+      venueArea: "Riverstone Poolside Courtyard",
+      dressCode: "Sunshine Yellows, Mustard Kurta Pajamas & White Chikan",
+      description: "A joyful morning bathed in warm mountain sunlight, blessed with wild organic turmeric, showers of golden marigold petals, and energetic dholak rhythms.",
+      themeColor: "from-amber-100 via-yellow-50 to-orange-100 border-amber-300",
+      icon: "Sun",
+      vibes: ["Golden Marigolds", "Turmeric Glow", "Water Balloons", "Sweet Bal Mithai"],
+      watercolorGraphicUrl: null as string | null,
+    },
+    {
+      id: "day-2-wedding",
+      dayNumber: "Day 02",
+      dayDate: "Sunday, 31st January 2027",
+      name: "Wedding Ceremony",
+      subTitle: "Royal Baraat Procession & Sunset Jaimala by the Sal Trees",
       hindiTitle: "शाही बारात एवं जयमाला",
       date: "31 Jan 2027",
       time: "04:30 PM onwards",
       venueArea: "Resort Grand Promenade & Water Pavilion",
       dressCode: "Regal Pastels, Traditional Safas & Chanderi Silks",
-      description: "The groom's procession with royal brass band, traditional Ransingha horns, colorful safas, followed by a romantic sunset jaimala framed by ancient sal trees.",
-      themeColor: "from-rose-100 via-pink-50 to-amber-100 border-rose-200",
+      description: "The groom's procession with traditional Ransingha horns, colorful safas, followed by a romantic sunset jaimala framed by ancient sal trees.",
+      themeColor: "from-rose-100 via-pink-50 to-amber-100 border-rose-300",
       icon: "Crown",
       vibes: ["Ransingha Horns", "Rose Petal Showers", "Sunset Jaimala", "Royal Turbans"],
+      watercolorGraphicUrl: null as string | null,
     },
     {
       id: "day-2-pheras",
       dayNumber: "Day 02",
       dayDate: "Sunday, 31st January 2027",
-      name: "Sacred Pheras & Kumaoni Royal Feast",
-      subTitle: "The one where forever begins",
+      name: "Pheras",
+      subTitle: "Sacred Seven Vows under Himalayan Twilight & Royal Feast",
       hindiTitle: "पवित्र सात फेरे एवं प्रीतिभोज",
       date: "31 Jan 2027",
-      time: "07:00 PM onwards",
+      time: "07:30 PM onwards",
       venueArea: "Carved Jharokha Mandap Lawn",
       dressCode: "Traditional Indian Elegance & Royal Silks",
-      description: "Seven vows around the sacred fire with Vedic chants, traditional Aipan sacred geometry, followed by an authentic Kumaoni feast featuring hot Bal Mithai and mountain delicacies.",
+      description: "Seven sacred vows around the holy agni with Vedic chants, traditional Aipan sacred geometry, followed by an authentic Kumaoni royal feast.",
       themeColor: "from-amber-100 via-rose-100 to-red-50 border-amber-300",
       icon: "Heart",
       vibes: ["Vedic Chants", "Aipan Rangoli", "Seven Vows", "Kumaoni Feast"],
+      watercolorGraphicUrl: null as string | null,
     },
   ],
 
@@ -412,41 +437,15 @@ export const WEDDING_DATA = {
     ],
   },
 
-  // Curated Guestbook Wishes
-  initialWishes: [
-    {
-      id: "w-1",
-      name: "Chachi & Chacha Ji",
-      relation: "Family",
-      message: "May your lives be as strong and beautiful as the Himalayas. Lots of blessings and love for both of you!",
-      timestamp: "Just now",
-      isRoast: false,
-    },
-    {
-      id: "w-2",
-      name: "Rohan & The College Gang",
-      relation: "Groom's Crew",
-      message: "Rishabh, finally someone who can manage your terrible driving and endless hiking playlists! Vaishali, you are a saint.",
-      timestamp: "10 mins ago",
-      isRoast: true,
-    },
-    {
-      id: "w-3",
-      name: "Simran K.",
-      relation: "Bride's Best Friend",
-      message: "Vaishali you are going to be the most breathtaking Pahadi bride ever. Packing 3 extra shawls and my high heels!",
-      timestamp: "1 hour ago",
-      isRoast: false,
-    },
-    {
-      id: "w-4",
-      name: "Kabir M.",
-      relation: "School Friend",
-      message: "Warning to the resort: Rishabh's baraat dance moves have been banned in three municipal corporations. Proceed with caution!",
-      timestamp: "3 hours ago",
-      isRoast: true,
-    },
-  ],
+  // Curated Guestbook Wishes (Empty initially - live user postings appear immediately)
+  initialWishes: [] as Array<{
+    id: string;
+    name: string;
+    relation: string;
+    message: string;
+    timestamp: string;
+    isRoast: boolean;
+  }>,
 
   // Movie-Style End Credits
   endCredits: {
@@ -454,7 +453,7 @@ export const WEDDING_DATA = {
     directedBy: "Our wonderful parents & families",
     filmedOnLocation: "Virasat Resort, Jim Corbett National Park, Uttarakhand",
     weatherForecast: "Crisp mountain breeze, warm bonfire glow & zero fog",
-    writtenAndProducedBy: "Vaishali & Rishabh",
+    writtenAndProducedBy: "Vaishali Shukla & Rishabh Agrawal",
     specialThanks: "The Kumaon mountains, endless cups of tea, and everyone who traveled to be with us",
   },
 };

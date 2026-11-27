@@ -32,7 +32,7 @@ export function downloadIcsFile(): void {
   const icsContent = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Vaishali and Rishabh//Himalayan Wedding 2027//EN",
+    "PRODID:-//Vaishali Shukla and Rishabh Agrawal//Himalayan Wedding 2027//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",
@@ -48,7 +48,7 @@ export function downloadIcsFile(): void {
     "BEGIN:VALARM",
     "TRIGGER:-P7D",
     "ACTION:DISPLAY",
-    "DESCRIPTION:Vaishali & Rishabh's Himalayan Wedding is in 1 week! Pack your warm shawls & outfits.",
+    "DESCRIPTION:Vaishali Shukla & Rishabh Agrawal's Himalayan Wedding is in 1 week! Pack your warm shawls & outfits.",
     "END:VALARM",
     // 3-hour prior reminder
     "BEGIN:VALARM",
@@ -64,7 +64,7 @@ export function downloadIcsFile(): void {
   const url = window.URL.createObjectURL(blob);
   const anchor = document.createElement("a");
   anchor.href = url;
-  anchor.download = "Vaishali-Rishabh-Wedding-Corbett-2027.ics";
+  anchor.download = "Vaishali-Shukla-Rishabh-Agrawal-Wedding-Corbett-2027.ics";
   document.body.appendChild(anchor);
   anchor.click();
   document.body.removeChild(anchor);

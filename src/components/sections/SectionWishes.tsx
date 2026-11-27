@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import confetti from 'canvas-confetti';
 import { WEDDING_DATA } from '@/config/weddingConfig';
-import { Send, Heart, Flame } from 'lucide-react';
+import { Send, Heart, Flame, MessageCircle, Sparkles } from 'lucide-react';
 import { audioEngine } from '@/utils/audioEngine';
-import { GlideIn, GlideStagger, GlideChild } from '@/components/animations/GlideIn';
+import { GlideIn } from '@/components/animations/GlideIn';
 
 interface Wish {
   id: string;
@@ -15,34 +15,34 @@ interface Wish {
 }
 
 export const SectionWishes: React.FC = () => {
-  const [wishes, setWishes] = useState<Wish[]>(WEDDING_DATA.initialWishes);
+  const { couple } = WEDDING_DATA;
+  
+  // Load solely from localStorage so no static placeholder messages clutter the wall
+  const [wishes, setWishes] = useState<Wish[]>(() => {
+    try {
+      const saved = localStorage.getItem('vr_wedding_wishes');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
   const [name, setName] = useState<string>('');
   const [relation, setRelation] = useState<string>('Friend');
   const [message, setMessage] = useState<string>('');
   const [isRoast, setIsRoast] = useState<boolean>(false);
   const [justPosted, setJustPosted] = useState<boolean>(false);
 
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem("vr_wedding_wishes");
-      if (saved) {
-        setWishes([...JSON.parse(saved), ...WEDDING_DATA.initialWishes]);
-      }
-    } catch {
-      // ignore
-    }
-  }, []);
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !message.trim()) return;
 
     const newWish: Wish = {
-      id: `w-${Date.now()}`,
+      id: `wish-${Date.now()}`,
       name: name.trim(),
       relation,
       message: message.trim(),
-      timestamp: "Just now",
+      timestamp: 'Just now',
       isRoast,
     };
 
@@ -51,20 +51,20 @@ export const SectionWishes: React.FC = () => {
     audioEngine.playDiyaChime();
 
     try {
-      const userOnly = updated.filter((w) => !WEDDING_DATA.initialWishes.some((iw) => iw.id === w.id));
-      localStorage.setItem("vr_wedding_wishes", JSON.stringify(userOnly));
+      localStorage.setItem('vr_wedding_wishes', JSON.stringify(updated));
     } catch {
       // ignore
     }
 
     confetti({
-      particleCount: 35,
+      particleCount: 40,
       spread: 60,
       origin: { y: 0.7 },
       colors: isRoast ? ['#E09F3E', '#B83B64', '#F5C75B'] : ['#F7D6E0', '#FDE6A8', '#B83B64'],
     });
 
     setMessage('');
+    setName('');
     setJustPosted(true);
     setTimeout(() => setJustPosted(false), 3000);
   };
@@ -75,63 +75,63 @@ export const SectionWishes: React.FC = () => {
         {/* Header */}
         <div className="text-center mb-12">
           <GlideIn direction="up" distance={30}>
-            <p className="text-xs md:text-sm font-sans font-bold tracking-[0.25em] text-blush-600 uppercase mb-2">
-              08 / BLESSINGS & ROASTS
-            </p>
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-blush-200 shadow-xs text-xs font-sans font-semibold text-blush-600 tracking-widest uppercase mb-4">
+              <Sparkles className="w-3.5 h-3.5 text-marigold-500" />
+              <span>॥ शुभकामना एवं हास्य · Blessings & Loving Roasts ॥</span>
+              <Sparkles className="w-3.5 h-3.5 text-marigold-500" />
+            </div>
 
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-charcoal tracking-tight">
-              Advice? Blessings? Roasts?
+              Bless Them or Roast Them Lovingly
             </h2>
 
             <p className="text-sm md:text-base font-serif italic text-charcoal-soft mt-3 max-w-lg mx-auto">
-              "Leave a sweet memory, sage marriage advice, or roast us lovingly before we step into forever."
+              "Every great love story deserves heartfelt blessings and a few laughs from their closest people."
             </p>
           </GlideIn>
         </div>
 
-        {/* Input Form Card with Glide Entrance */}
-        <GlideIn direction="up" distance={40} delay={0.15}>
-          <div className="p-6 md:p-8 rounded-3xl bg-white border border-blush-200 shadow-md mb-12">
+        {/* Input Form Box */}
+        <GlideIn direction="scale" distance={35} delay={0.15}>
+          <div className="mb-14 p-6 sm:p-8 rounded-3xl bg-white border-2 border-blush-300 shadow-xl max-w-2xl mx-auto">
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-sans font-bold text-charcoal mb-1">
-                    Your Name:
+                  <label className="block text-xs font-sans font-bold uppercase tracking-wider text-charcoal mb-1.5">
+                    Your Name *
                   </label>
                   <input
                     type="text"
                     required
-                    placeholder="e.g. Aayush & Rhea"
+                    placeholder="e.g. Simran or Rohan"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full px-3 py-2 text-xs md:text-sm rounded-xl border border-blush-300 bg-cream-50 focus:outline-none focus:ring-2 focus:ring-blush-400"
+                    className="w-full px-4 py-2.5 text-xs md:text-sm rounded-xl border border-blush-300 bg-cream-50 focus:outline-none focus:ring-2 focus:ring-blush-400"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-sans font-bold text-charcoal mb-1">
-                    Relationship to Couple:
+                  <label className="block text-xs font-sans font-bold uppercase tracking-wider text-charcoal mb-1.5">
+                    Your Gang / Relation
                   </label>
                   <select
                     value={relation}
                     onChange={(e) => setRelation(e.target.value)}
-                    className="w-full px-3 py-2 text-xs md:text-sm rounded-xl border border-blush-300 bg-cream-50 focus:outline-none focus:ring-2 focus:ring-blush-400"
+                    className="w-full px-4 py-2.5 text-xs md:text-sm rounded-xl border border-blush-300 bg-cream-50 focus:outline-none focus:ring-2 focus:ring-blush-400"
                   >
-                    <option value="Bride's Bestie">Bride's Bestie</option>
+                    <option value="Bride's Gang">Bride's Gang</option>
                     <option value="Groom's Crew">Groom's Crew</option>
-                    <option value="Family / Relative">Family / Relative</option>
-                    <option value="School / College Buddy">School / College Buddy</option>
-                    <option value="Colleague">Colleague</option>
+                    <option value="Family">Family / Relatives</option>
+                    <option value="College / School Friend">College / School Friend</option>
                     <option value="Well-Wisher">Well-Wisher</option>
                   </select>
                 </div>
               </div>
 
-              {/* Message Area with 280-char limit */}
               <div>
-                <div className="flex justify-between items-center mb-1">
-                  <label className="text-xs font-sans font-bold text-charcoal">
-                    Your Wish or Roast:
+                <div className="flex justify-between items-center mb-1.5">
+                  <label className="text-xs font-sans font-bold uppercase tracking-wider text-charcoal">
+                    {isRoast ? "Your Loving Roast" : "Your Heartfelt Blessing"} *
                   </label>
                   <span className={`text-[11px] font-sans ${message.length > 260 ? 'text-rose-600 font-bold' : 'text-charcoal-muted'}`}>
                     {280 - message.length} characters left
@@ -141,7 +141,11 @@ export const SectionWishes: React.FC = () => {
                   rows={3}
                   required
                   maxLength={280}
-                  placeholder={isRoast ? "Drop your funniest, most loving roast for Vaishali & Rishabh here!" : "Share your heartfelt blessings & wishes for their new mountain chapter..."}
+                  placeholder={
+                    isRoast
+                      ? `Drop your funniest, most loving roast for ${couple.bride.fullName} & ${couple.groom.fullName} here!`
+                      : `Share your heartfelt blessings & wishes for ${couple.bride.fullName} & ${couple.groom.fullName}...`
+                  }
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   className="w-full px-4 py-2.5 text-xs md:text-sm rounded-xl border border-blush-300 bg-cream-50 focus:outline-none focus:ring-2 focus:ring-blush-400"
@@ -155,11 +159,11 @@ export const SectionWishes: React.FC = () => {
                     type="checkbox"
                     checked={isRoast}
                     onChange={(e) => setIsRoast(e.target.checked)}
-                    className="rounded text-blush-500 focus:ring-blush-400 w-4 h-4"
+                    className="rounded text-blush-500 focus:ring-blush-400 w-4 h-4 cursor-pointer"
                   />
                   <span className="text-xs font-sans font-semibold text-charcoal flex items-center gap-1">
                     <Flame className="w-3.5 h-3.5 text-amber-500" />
-                    <span>Roast Rishabh & Vaishali lovingly 😄</span>
+                    <span>Roast lovingly 😄</span>
                   </span>
                 </label>
 
@@ -168,61 +172,84 @@ export const SectionWishes: React.FC = () => {
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-blush-500 hover:bg-blush-600 text-white font-sans text-xs font-semibold shadow-md transition-all cursor-pointer"
                 >
                   <Send className="w-3.5 h-3.5" />
-                  <span>Post on Wishes Wall</span>
+                  <span>Post on the Wall</span>
                 </button>
               </div>
 
               {justPosted && (
-                <p className="text-xs text-emerald-600 font-semibold text-center mt-2 animate-fadeIn">
-                  ✦ Your note is live on the wall! Thank you! 🌸
+                <p className="text-center text-xs font-semibold text-emerald-700 animate-fadeIn pt-2">
+                  ✨ Your message is live on the wall below!
                 </p>
               )}
             </form>
           </div>
         </GlideIn>
 
-        {/* Wishes Display Wall (Grid of Cards with Staggered Glide) */}
-        <GlideStagger staggerDelay={0.1} className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {wishes.map((wish) => (
-            <GlideChild key={wish.id} direction="up" distance={30}>
-              <div
-                className={`p-5 rounded-2xl border transition-all h-full ${
-                  wish.isRoast
-                    ? 'bg-gradient-to-br from-amber-50 to-orange-50/60 border-amber-300'
-                    : 'bg-white/90 border-blush-200'
-                } shadow-sm hover:shadow-md`}
-              >
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <div className="flex items-center gap-2">
-                    <h4 className="text-sm font-serif font-bold text-charcoal">
-                      {wish.name}
-                    </h4>
-                    <span className="text-[10px] font-sans px-2 py-0.5 rounded-full bg-cream-200 text-charcoal-muted">
-                      {wish.relation}
-                    </span>
+        {/* Wishes Wall Feed */}
+        <div>
+          <div className="flex items-center justify-between mb-6">
+            <h3 className="text-lg font-serif font-bold text-charcoal flex items-center gap-2">
+              <MessageCircle className="w-4 h-4 text-blush-500" />
+              <span>Wishes & Roasts Wall</span>
+              <span className="text-xs font-sans font-normal text-charcoal-muted">
+                ({wishes.length})
+              </span>
+            </h3>
+          </div>
+
+          {wishes.length === 0 ? (
+            <div className="text-center py-12 px-4 rounded-3xl bg-white/70 border-2 border-dashed border-blush-200 text-charcoal-muted max-w-lg mx-auto">
+              <div className="w-12 h-12 rounded-full bg-blush-100 text-blush-500 flex items-center justify-center mx-auto mb-3">
+                <Heart className="w-6 h-6" />
+              </div>
+              <p className="text-sm font-serif font-bold text-charcoal">
+                The wall is waiting for your words!
+              </p>
+              <p className="text-xs font-sans text-charcoal-muted mt-1">
+                Be the very first to post a blessing or loving roast for {couple.bride.firstName} & {couple.groom.firstName} above ✨
+              </p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {wishes.map((w) => (
+                <div
+                  key={w.id}
+                  className={`p-5 rounded-2xl border transition-all duration-300 shadow-sm ${
+                    w.isRoast
+                      ? 'bg-gradient-to-br from-amber-50 to-orange-50/50 border-amber-300'
+                      : 'bg-white border-blush-200'
+                  }`}
+                >
+                  <div className="flex items-start justify-between mb-2">
+                    <div>
+                      <h4 className="text-sm font-sans font-bold text-charcoal flex items-center gap-1.5">
+                        {w.isRoast ? (
+                          <Flame className="w-3.5 h-3.5 text-amber-500" />
+                        ) : (
+                          <Heart className="w-3.5 h-3.5 text-blush-500 fill-blush-200" />
+                        )}
+                        <span>{w.name}</span>
+                      </h4>
+                      <span className="text-[10px] text-charcoal-muted font-sans font-medium uppercase tracking-wider">
+                        {w.relation} · {w.timestamp}
+                      </span>
+                    </div>
+
+                    {w.isRoast && (
+                      <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-sans font-bold">
+                        LOVING ROAST 🔥
+                      </span>
+                    )}
                   </div>
 
-                  {wish.isRoast ? (
-                    <span className="inline-flex items-center gap-0.5 text-[10px] font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full border border-amber-200">
-                      <Flame className="w-2.5 h-2.5 text-amber-600" />
-                      Roast
-                    </span>
-                  ) : (
-                    <Heart className="w-3.5 h-3.5 text-blush-400 fill-blush-200" />
-                  )}
+                  <p className="text-xs sm:text-sm font-serif italic text-charcoal-soft leading-relaxed mt-2">
+                    "{w.message}"
+                  </p>
                 </div>
-
-                <p className="text-xs text-charcoal-soft font-sans leading-relaxed">
-                  "{wish.message}"
-                </p>
-
-                <div className="text-[10px] text-charcoal-muted font-sans mt-3 text-right">
-                  {wish.timestamp}
-                </div>
-              </div>
-            </GlideChild>
-          ))}
-        </GlideStagger>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );

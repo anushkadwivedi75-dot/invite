@@ -1,0 +1,545 @@
+/* ==========================================================================
+   VAISHALI & RISHABH · MANDAP LIVE WATERCOLOR ANIMATION STYLESHEET
+   High-DPI Responsive Layer Architecture (HTML5 + CSS3 + Canvas)
+   ========================================================================== */
+
+:root {
+  --paper-cream: #F8F0DB;
+  --paper-vignette: #EFE4CE;
+  --rani-rose: #B83B64;
+  --marigold-gold: #E09F3E;
+  --deep-charcoal: #2A1E22;
+  --kumaon-pine: #3D4F3B;
+  --lotus-pink: #EAA1B8;
+  --ease-organic: cubic-bezier(0.445, 0.05, 0.55, 0.95);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--paper-cream);
+  font-family: 'Montserrat', sans-serif;
+  color: var(--deep-charcoal);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* --------------------------------------------------------------------------
+   FULLSCREEN AMBIENT WRAPPER
+   Extends watercolor paper texture naturally on wider desktop displays
+   -------------------------------------------------------------------------- */
+.ambient-wrapper {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--paper-cream);
+  background-image: 
+    radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, 0.5) 0%, rgba(246, 239, 224, 0.9) 70%),
+    url('./assets/layer0_paper_bg.png');
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   MAIN ARTWORK STAGE (Strict 9:16 Aspect Ratio)
+   Centered on screen, never cropped, perfectly scaled to viewport
+   -------------------------------------------------------------------------- */
+.artwork-stage {
+  position: relative;
+  height: 100vh;
+  aspect-ratio: 9 / 16;
+  max-width: 100vw;
+  overflow: hidden;
+  box-shadow: 0 10px 40px -10px rgba(78, 52, 46, 0.12);
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+@media (max-aspect-ratio: 9/16) {
+  .artwork-stage {
+    width: 100vw;
+    height: auto;
+    aspect-ratio: 9 / 16;
+  }
+}
+
+/* Base layer positioning rule */
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.layer-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   LAYER 0: Textured Cream Paper Background (z-index: 0)
+   -------------------------------------------------------------------------- */
+.layer-0-bg {
+  z-index: 0;
+}
+
+/* --------------------------------------------------------------------------
+   LAYER 1: Drifting White Petals Canvas (z-index: 10)
+   -------------------------------------------------------------------------- */
+.layer-1-petals {
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   LAYER 2: 4 Pink Watercolor Butterflies (z-index: 20)
+   -------------------------------------------------------------------------- */
+.layer-2-butterflies {
+  z-index: 20;
+}
+
+.butterfly-wrap {
+  position: absolute;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.butterfly-body {
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.butterfly-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 2px 4px rgba(184, 59, 100, 0.15));
+}
+
+/* 1. Top-center-left small butterfly (top: 4.5%, left: 29.9%) */
+.butterfly-1 {
+  top: 4.5%;
+  left: 29.9%;
+  width: 5.9%;
+  animation: butterflyFloat1 6.5s var(--ease-organic) infinite;
+}
+.butterfly-1 .butterfly-body {
+  animation: wingFlapBurst1 1.4s ease-in-out infinite alternate;
+}
+
+/* 2. Upper-left butterfly (top: 13.0%, left: 6.5%) */
+.butterfly-2 {
+  top: 13.0%;
+  left: 6.5%;
+  width: 8.9%;
+  animation: butterflyFloat2 7.2s var(--ease-organic) infinite;
+}
+.butterfly-2 .butterfly-body {
+  animation: wingFlapBurst2 1.8s ease-in-out infinite alternate;
+}
+
+/* 3. Mid-upper-left butterfly (top: 31.5%, left: 15.6%) */
+.butterfly-3 {
+  top: 31.5%;
+  left: 15.6%;
+  width: 8.9%;
+  animation: butterflyFloat3 8.0s var(--ease-organic) infinite;
+}
+.butterfly-3 .butterfly-body {
+  animation: wingFlapBurst3 1.6s ease-in-out infinite alternate;
+}
+
+/* 4. Lower-mid-left butterfly (top: 39.1%, left: 12.3%) */
+.butterfly-4 {
+  top: 39.1%;
+  left: 12.3%;
+  width: 8.9%;
+  animation: butterflyFloat4 7.6s var(--ease-organic) infinite;
+}
+.butterfly-4 .butterfly-body {
+  animation: wingFlapBurst4 2.1s ease-in-out infinite alternate;
+}
+
+/* Butterfly Figure-8 Hover Keyframes */
+@keyframes butterflyFloat1 {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+  25%  { transform: translate3d(6px, -10px, 0) rotate(4deg); }
+  50%  { transform: translate3d(-5px, -16px, 0) rotate(-3deg); }
+  75%  { transform: translate3d(8px, -5px, 0) rotate(5deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+
+@keyframes butterflyFloat2 {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+  25%  { transform: translate3d(-8px, -12px, 0) rotate(-5deg); }
+  50%  { transform: translate3d(7px, -20px, 0) rotate(4deg); }
+  75%  { transform: translate3d(-4px, -8px, 0) rotate(-2deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+
+@keyframes butterflyFloat3 {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+  30%  { transform: translate3d(9px, -14px, 0) rotate(6deg); }
+  60%  { transform: translate3d(-6px, -18px, 0) rotate(-4deg); }
+  85%  { transform: translate3d(4px, -6px, 0) rotate(2deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+
+@keyframes butterflyFloat4 {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+  25%  { transform: translate3d(-6px, -10px, 0) rotate(-4deg); }
+  55%  { transform: translate3d(10px, -16px, 0) rotate(5deg); }
+  80%  { transform: translate3d(-4px, -5px, 0) rotate(-2deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+
+/* Wing Flap Keyframes with Dynamic Rest Glides */
+@keyframes wingFlapBurst1 {
+  0%, 15%, 85%, 100% { transform: scaleX(1); }
+  30%, 50%, 70%      { transform: scaleX(0.42); }
+  40%, 60%           { transform: scaleX(0.95); }
+}
+
+@keyframes wingFlapBurst2 {
+  0%, 20%, 80%, 100% { transform: scaleX(1); }
+  35%, 55%, 75%      { transform: scaleX(0.45); }
+  45%, 65%           { transform: scaleX(0.92); }
+}
+
+@keyframes wingFlapBurst3 {
+  0%, 25%, 85%, 100% { transform: scaleX(1); }
+  40%, 60%, 75%      { transform: scaleX(0.48); }
+  50%, 70%           { transform: scaleX(0.96); }
+}
+
+@keyframes wingFlapBurst4 {
+  0%, 18%, 82%, 100% { transform: scaleX(1); }
+  32%, 52%, 68%      { transform: scaleX(0.40); }
+  42%, 60%           { transform: scaleX(0.90); }
+}
+
+/* --------------------------------------------------------------------------
+   LAYER 3: Left & Right Pine Foliage (z-index: 30)
+   -------------------------------------------------------------------------- */
+.layer-3-foliage {
+  z-index: 30;
+}
+
+.foliage-left {
+  position: absolute;
+  left: -0.5%;
+  bottom: 0;
+  width: 23.7%;
+  height: 33.33%;
+  transform-origin: bottom center;
+  animation: pineSwayLeft 7.5s var(--ease-organic) infinite;
+  will-change: transform;
+}
+
+.foliage-right {
+  position: absolute;
+  right: -0.5%;
+  bottom: 0;
+  width: 23.7%;
+  height: 33.33%;
+  transform-origin: bottom center;
+  animation: pineSwayRight 8.2s var(--ease-organic) infinite;
+  will-change: transform;
+}
+
+.foliage-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  display: block;
+}
+
+@keyframes pineSwayLeft {
+  0%, 100% { transform: rotate(-1.2deg); }
+  50%      { transform: rotate(1.4deg); }
+}
+
+@keyframes pineSwayRight {
+  0%, 100% { transform: rotate(1.5deg); }
+  50%      { transform: rotate(-1.1deg); }
+}
+
+/* --------------------------------------------------------------------------
+   LAYER 4: Ornate Rajasthani Marble Mandap / Pavilion (z-index: 40)
+   -------------------------------------------------------------------------- */
+.layer-4-mandap {
+  z-index: 40;
+}
+
+.mandap-structure {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 66.67%;
+  height: 40.42%;
+  transform-origin: bottom center;
+}
+
+.mandap-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  display: block;
+}
+
+/* Pink Blossom Clusters on Roof Eaves & Dome */
+.roof-blossoms {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 30% 20%;
+  animation: blossomRustle 5.6s var(--ease-organic) infinite;
+  will-change: transform;
+  filter: url(#blossomBreeze);
+}
+
+.blossoms-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  display: block;
+}
+
+@keyframes blossomRustle {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50%      { transform: scale(1.018) rotate(0.65deg); }
+}
+
+/* --------------------------------------------------------------------------
+   LAYER 5: Dancing Bride & Groom (z-index: 50)
+   -------------------------------------------------------------------------- */
+.layer-5-couple {
+  z-index: 50;
+}
+
+.couple-portrait {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34.07%;
+  height: 18.75%;
+  transform-origin: center bottom;
+  animation: coupleBreathing 4.8s var(--ease-organic) infinite alternate;
+  will-change: transform;
+}
+
+.couple-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  display: block;
+  /* Red translucent dupatta wave ripple */
+  filter: url(#fabricRipple) drop-shadow(0 2px 6px rgba(166, 38, 28, 0.12));
+}
+
+@keyframes coupleBreathing {
+  0% {
+    transform: translateX(-50%) translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-2.2px) rotate(0.45deg);
+  }
+  100% {
+    transform: translateX(-50%) translateY(0.5px) rotate(-0.25deg);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   LAYER 6: Foreground Lotus Pond, Lily Pads & Stone Balustrade (z-index: 60)
+   -------------------------------------------------------------------------- */
+.layer-6-foreground {
+  z-index: 60;
+  bottom: 0;
+  height: 15.83%;
+  top: auto;
+  transform-origin: bottom center;
+  animation: lotusWaterBob 4.2s var(--ease-organic) infinite alternate;
+  will-change: transform;
+}
+
+.foreground-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom center;
+  display: block;
+}
+
+@keyframes lotusWaterBob {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(-2.5px);
+  }
+}
+
+/* Organic Lighting Glow */
+.organic-lighting-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.25) 0%, transparent 60%);
+  mix-blend-mode: soft-light;
+}
+
+/* --------------------------------------------------------------------------
+   OVERLAY UI PILL & CONTROLS
+   -------------------------------------------------------------------------- */
+.ui-header {
+  position: absolute;
+  top: 18px;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 100;
+  pointer-events: auto;
+}
+
+.title-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 18px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(224, 159, 62, 0.35);
+  border-radius: 9999px;
+  box-shadow: 0 4px 16px -2px rgba(60, 40, 20, 0.08);
+}
+
+.gold-sparkle {
+  color: var(--marigold-gold);
+  font-size: 13px;
+  animation: sparkleSpin 8s linear infinite;
+}
+
+@keyframes sparkleSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.names-text {
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--deep-charcoal);
+}
+
+.bullet {
+  color: var(--marigold-gold);
+  font-weight: bold;
+}
+
+.caption-text {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--rani-rose);
+}
+
+.controls-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(184, 59, 100, 0.25);
+  border-radius: 9999px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--deep-charcoal);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.pill-btn:hover {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: var(--rani-rose);
+  transform: translateY(-1px);
+}
+
+.pill-btn.active .btn-dot {
+  background-color: #10B981;
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.8);
+}
+
+.btn-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #EF4444;
+  transition: background-color 0.3s;
+}
+
+/* --------------------------------------------------------------------------
+   BOTTOM AESTHETIC FOOTER
+   -------------------------------------------------------------------------- */
+.ui-footer {
+  position: absolute;
+  bottom: 14px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.pahadi-quote {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  color: rgba(61, 79, 59, 0.85);
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
+}
+
+/* Motion Paused State */
+body.motion-paused * {
+  animation-play-state: paused !important;
+}

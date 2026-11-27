@@ -63,7 +63,7 @@ export const ScavengerHuntModal: React.FC = () => {
                     <span>#VR-2027</span>
                   </div>
                   <div className="mt-3 text-lg font-serif font-bold text-charcoal">
-                    Vaishali & Rishabh Baraat Pass
+                    Vaishali Shukla & Rishabh Agrawal Baraat Pass
                   </div>
                   <div className="text-xs text-charcoal-muted mt-1 font-sans">
                     Valid for: Front-Row Bonfire Seating & Extra Bal Mithai!

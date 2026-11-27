@@ -91,7 +91,16 @@ export const ScavengerHuntProvider: React.FC<{ children: React.ReactNode }> = ({
 export const useScavengerHunt = () => {
   const context = useContext(ScavengerHuntContext);
   if (!context) {
-    throw new Error("useScavengerHunt must be used within a ScavengerHuntProvider");
+    // Safe graceful fallback so components never crash even if provider is absent
+    return {
+      foundItems: [],
+      totalItems: 5,
+      isUnlocked: false,
+      collectItem: () => {},
+      showModal: false,
+      setShowModal: () => {},
+      latestFoundName: null,
+    };
   }
   return context;
 };

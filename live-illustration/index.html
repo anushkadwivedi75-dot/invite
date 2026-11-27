@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vaishali & Rishabh · Wedding Mandap Live Illustration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <!-- GSAP for smooth choreography -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+<body>
+  <!-- Fullscreen Ambient Wrapper -->
+  <div class="ambient-wrapper">
+    <!-- SVG Filters for Fabric Wind Ripple -->
+    <svg class="svg-filters" aria-hidden="true" style="position: absolute; width: 0; height: 0; overflow: hidden;">
+      <defs>
+        <filter id="fabricRipple" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.015 0.04" numOctaves="2" result="noise" seed="4">
+            <animate attributeName="baseFrequency" values="0.012 0.035; 0.02 0.055; 0.012 0.035" dur="7s" repeatCount="indefinite" />
+          </feTurbulence>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="blossomBreeze" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.02 0.03" numOctaves="1" result="noise2" seed="7">
+            <animate attributeName="baseFrequency" values="0.018 0.025; 0.025 0.04; 0.018 0.025" dur="5s" repeatCount="indefinite" />
+          </feTurbulence>
+          <feDisplacementMap in="SourceGraphic" in2="noise2" scale="2.5" xChannelSelector="R" yChannelSelector="B" />
+        </filter>
+      </defs>
+    </svg>
+
+    <!-- Main Responsive Stage (9:16 Aspect Ratio Centered) -->
+    <main class="artwork-stage" id="artworkStage">
+      <!-- LAYER 0: Textured Cream Paper Background -->
+      <div class="layer layer-0-bg" id="layer0Bg">
+        <img src="./assets/layer0_paper_bg.png" alt="Watercolor Paper Texture" class="layer-img full-bleed" />
+      </div>
+
+      <!-- LAYER 1: Drifting White Petals & Leaves (Canvas Particle System) -->
+      <canvas id="petalCanvas" class="layer layer-1-petals"></canvas>
+
+      <!-- LAYER 2: 4 Pink Watercolor Butterflies -->
+      <div class="layer layer-2-butterflies" id="layerButterflies">
+        <!-- Butterfly 1: Top-center-left small butterfly (top: 4.5%, left: 29.9%) -->
+        <div class="butterfly-wrap butterfly-1" data-bidx="1">
+          <div class="butterfly-body">
+            <img src="./assets/butterfly_1.png" alt="Pink Butterfly 1" class="butterfly-img" />
+          </div>
+        </div>
+
+        <!-- Butterfly 2: Upper-left butterfly (top: 13.0%, left: 6.5%) -->
+        <div class="butterfly-wrap butterfly-2" data-bidx="2">
+          <div class="butterfly-body">
+            <img src="./assets/butterfly_2.png" alt="Pink Butterfly 2" class="butterfly-img" />
+          </div>
+        </div>
+
+        <!-- Butterfly 3: Mid-upper-left butterfly (top: 31.5%, left: 15.6%) -->
+        <div class="butterfly-wrap butterfly-3" data-bidx="3">
+          <div class="butterfly-body">
+            <img src="./assets/butterfly_3.png" alt="Pink Butterfly 3" class="butterfly-img" />
+          </div>
+        </div>
+
+        <!-- Butterfly 4: Lower-mid-left butterfly (top: 39.1%, left: 12.3%) -->
+        <div class="butterfly-wrap butterfly-4" data-bidx="4">
+          <div class="butterfly-body">
+            <img src="./assets/butterfly_4.png" alt="Pink Butterfly 4" class="butterfly-img" />
+          </div>
+        </div>
+      </div>
+
+      <!-- LAYER 3: Left & Right Pine/Conifer Foliage -->
+      <div class="layer layer-3-foliage" id="layerFoliage">
+        <div class="foliage-left">
+          <img src="./assets/layer3_foliage_left.png" alt="Left Pine Foliage" class="foliage-img" />
+        </div>
+        <div class="foliage-right">
+          <img src="./assets/layer3_foliage_right.png" alt="Right Pine Foliage" class="foliage-img" />
+        </div>
+      </div>
+
+      <!-- LAYER 4: Ornate Rajasthani Marble Mandap / Pavilion -->
+      <div class="layer layer-4-mandap" id="layerMandap">
+        <div class="mandap-structure">
+          <img src="./assets/layer4_mandap.png" alt="Rajasthani Marble Mandap" class="mandap-img" />
+          <!-- Eaves & Dome Roof Blossoms (Gently breathing/rustling) -->
+          <div class="roof-blossoms">
+            <img src="./assets/layer4_roof_blossoms.png" alt="Pink Blossom Clusters" class="blossoms-img" />
+          </div>
+        </div>
+      </div>
+
+      <!-- LAYER 5: Dancing Bride & Groom -->
+      <div class="layer layer-5-couple" id="layerCouple">
+        <div class="couple-portrait">
+          <img src="./assets/layer5_couple.png" alt="Dancing Bride & Groom: Vaishali & Rishabh" class="couple-img" />
+        </div>
+      </div>
+
+      <!-- LAYER 6: Foreground Lotus Pond, Lily Pads & Stone Balustrade -->
+      <div class="layer layer-6-foreground" id="layerForeground">
+        <img src="./assets/layer6_foreground_lotus.png" alt="Lotus Pond & Stone Balustrade" class="foreground-img" />
+      </div>
+
+      <!-- Subtle Vignette & Lighting Filter -->
+      <div class="organic-lighting-glow" aria-hidden="true"></div>
+    </main>
+
+    <!-- Overlay Info Pill & Controls -->
+    <header class="ui-header">
+      <div class="title-pill">
+        <span class="gold-sparkle">✧</span>
+        <span class="names-text">VAISHALI & RISHABH</span>
+        <span class="bullet">·</span>
+        <span class="caption-text">MANDAP CELEBRATION</span>
+        <span class="gold-sparkle">✧</span>
+      </div>
+      <div class="controls-pill">
+        <button id="toggleMotionBtn" class="pill-btn active" title="Toggle Motion">
+          <span class="btn-dot"></span>
+          <span class="btn-label">MOTION ACTIVE</span>
+        </button>
+        <button id="resetViewBtn" class="pill-btn" title="Reset Tilt">
+          <span>CENTER VIEW</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Bottom Aesthetic Tagline -->
+    <footer class="ui-footer">
+      <p class="pahadi-quote">
+        ॥ शुभ विवाह महोत्सव · JIM CORBETT, UTTARAKHAND · 2027 ॥
+      </p>
+    </footer>
+  </div>
+
+  <script src="./animation.js"></script>
+</body>
+</html>

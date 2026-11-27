@@ -1,16 +1,11 @@
 import React from 'react';
 import { ScavengerHuntProvider } from '@/context/ScavengerHuntContext';
 import { AnimatedScenicHero } from '@/components/sections/AnimatedScenicHero';
-import { SectionTwoPaths } from '@/components/sections/SectionTwoPaths';
+import { HeroSection } from '@/components/sections/HeroSection';
 import { SectionSecretDate } from '@/components/sections/SectionSecretDate';
-import { SectionCountdown } from '@/components/sections/SectionCountdown';
-import { MascotCard } from '@/components/sections/MascotCard';
-import { SectionCelebration } from '@/components/sections/SectionCelebration';
-import { SectionExplorer } from '@/components/sections/SectionExplorer';
-import { SectionStats } from '@/components/sections/SectionStats';
+import { SectionLocation } from '@/components/sections/SectionLocation';
+import { SectionItineraryJourney } from '@/components/sections/SectionItineraryJourney';
 import { SectionRsvp } from '@/components/sections/SectionRsvp';
-import { SectionMakeItYours } from '@/components/sections/SectionMakeItYours';
-import { SectionJourneyMap } from '@/components/sections/SectionJourneyMap';
 import { SectionWishes } from '@/components/sections/SectionWishes';
 import { SectionClosingCredits } from '@/components/sections/SectionClosingCredits';
 import { FloatingAudioPill } from '@/components/FloatingAudioPill';
@@ -25,54 +20,39 @@ export const App: React.FC = () => {
         {/* Scroll Progress Indicator */}
         <ScrollProgressBar />
 
-        {/* Floating audio control */}
+        {/* Floating Audio Control Pill */}
         <FloatingAudioPill />
 
-        {/* Floating gentle petal particles across the page */}
+        {/* Floating Gentle Petal Particles Across Page */}
         <FloatingPetals />
 
         {/* Global Scavenger Hunt Modal */}
         <ScavengerHuntModal />
 
-        {/* Main Wedding Invitation Experience */}
+        {/* Main Wedding Invitation Frames Sequence */}
         <main className="relative">
-          {/* Animated Scenic Intro Hero Section (Full Viewport 100vw x 100vh) */}
+          {/* Intro Hero: Video & Typewriter First Names */}
           <AnimatedScenicHero />
 
-          {/* 01 / Two Paths Meet in the Mountains */}
-          <SectionTwoPaths />
+          {/* Frame 1: Editorial Full Names (Vaishali Shukla & Rishabh Agrawal), Jharokha Arch, Rotating Seal & Kumaon Mountains */}
+          <HeroSection />
 
-          {/* 02 / Secret Date Reveal (Scratch Card + Guess) */}
+          {/* Frame 2: Secret Date Reveal (Swift & Smooth Scratchpad) */}
           <SectionSecretDate />
 
-          {/* Countdown & Smart Calendar (.ics + Google Cal) */}
-          <SectionCountdown />
+          {/* Frame 3: Location Description & Clickable Google Maps Button */}
+          <SectionLocation />
 
-          {/* Mascot Easter Egg Card */}
-          <MascotCard />
+          {/* Frame 4: 2-Day Ceremony Itinerary with Traveling Cursor & Watercolor Modals */}
+          <SectionItineraryJourney />
 
-          {/* 03 / Multi-Event Celebration & Live Corbett Weather */}
-          <SectionCelebration />
-
-          {/* 04 / The Corbett & Uttarakhand Explorer (4 Tabs) */}
-          <SectionExplorer />
-
-          {/* Fun Stats Counters */}
-          <SectionStats />
-
-          {/* 05 / RSVP Reservation Form */}
+          {/* Frame 5: Are You Coming? RSVP Frame (Unfolds Details Below Button) */}
           <SectionRsvp />
 
-          {/* 06 / Interactive Studio (Boarding Pass, Photo Frame, Aipan) */}
-          <SectionMakeItYours />
-
-          {/* 07 / Milestone Journey Map */}
-          <SectionJourneyMap />
-
-          {/* 08 / Wishes Wall (Advice & Roasts) */}
+          {/* Frame 6: Blessings & Loving Roasts Wall (Clean & Live Posting) */}
           <SectionWishes />
 
-          {/* Closing Sunset Mandap & End Credits */}
+          {/* Frame 7: Boundless, Unboxed Cinematic Outro */}
           <SectionClosingCredits />
         </main>
       </div>
