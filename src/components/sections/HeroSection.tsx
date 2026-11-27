@@ -3,13 +3,13 @@ import { WEDDING_DATA } from '@/config/weddingConfig';
 import { JharokhaArch } from '@/components/motifs/JharokhaArch';
 import { RotatingSeal } from '@/components/motifs/RotatingSeal';
 import { HimalayanMountains } from '@/components/motifs/HimalayanMountains';
-import { MediaPlaceholder } from '@/components/motifs/MediaPlaceholder';
+import { MandapLiveArtwork } from '@/components/motifs/MandapLiveArtwork';
 import { DiyaMotif } from '@/components/motifs/DiyaMotif';
 import { ChevronDown, Compass, Sparkles } from 'lucide-react';
 import { GlideIn } from '@/components/animations/GlideIn';
 
 export const HeroSection: React.FC = () => {
-  const { couple, venue, mediaPlaceholders } = WEDDING_DATA;
+  const { couple, venue } = WEDDING_DATA;
 
   return (
     <section id="invitation" className="relative min-h-screen flex flex-col justify-between pt-16 md:pt-24 pb-8 overflow-hidden bg-gradient-to-b from-cream-100 via-blush-50/40 to-cream-100">
@@ -119,14 +119,8 @@ export const HeroSection: React.FC = () => {
 
         <GlideIn direction="scale" distance={40} delay={0.35} duration={0.95}>
           <JharokhaArch className="w-full">
-            {/* Hero Mountain Illustration Slot */}
-            <MediaPlaceholder
-              label={mediaPlaceholders.heroMountainIllustrationLabel}
-              sublabel="Dreamy mountain resort centerpiece framed by sal forests, Kumaon ridges, and floating mist"
-              aspectRatio="aspect-[16/10]"
-              imageUrl={mediaPlaceholders.heroMountainIllustration}
-              alt="Vaishali Shukla and Rishabh Agrawal Mountain Wedding"
-            />
+            {/* Live Animated Mandap Watercolor Artwork */}
+            <MandapLiveArtwork />
 
             {/* Aesthetic Tagline beneath arch */}
             <div className="text-center mt-5 px-4">

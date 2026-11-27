@@ -1,6 +1,6 @@
 /* ==========================================================================
    VAISHALI & RISHABH · MANDAP LIVE WATERCOLOR ANIMATION STYLESHEET
-   High-DPI Responsive Layer Architecture (HTML5 + CSS3 + Canvas)
+   100% Authentic Artwork Preservation · Cropped 3:4 Proportions
    ========================================================================== */
 
 :root {
@@ -32,10 +32,7 @@ html, body {
   -webkit-user-select: none;
 }
 
-/* --------------------------------------------------------------------------
-   FULLSCREEN AMBIENT WRAPPER
-   Extends watercolor paper texture naturally on wider desktop displays
-   -------------------------------------------------------------------------- */
+/* Fullscreen Ambient Wrapper */
 .ambient-wrapper {
   position: relative;
   width: 100vw;
@@ -52,26 +49,25 @@ html, body {
   overflow: hidden;
 }
 
-/* --------------------------------------------------------------------------
-   MAIN ARTWORK STAGE (Strict 9:16 Aspect Ratio)
-   Centered on screen, never cropped, perfectly scaled to viewport
-   -------------------------------------------------------------------------- */
+/* Main Artwork Stage (Strict 3:4 Aspect Ratio, Negative Space Cropped) */
 .artwork-stage {
   position: relative;
-  height: 100vh;
-  aspect-ratio: 9 / 16;
-  max-width: 100vw;
+  height: 88vh;
+  aspect-ratio: 3 / 4;
+  max-width: calc(88vh * 3 / 4);
+  margin: 0 auto;
   overflow: hidden;
-  box-shadow: 0 10px 40px -10px rgba(78, 52, 46, 0.12);
+  box-shadow: 0 16px 48px -12px rgba(78, 52, 46, 0.16);
+  border-radius: 16px;
   perspective: 1000px;
   transform-style: preserve-3d;
 }
 
-@media (max-aspect-ratio: 9/16) {
+@media (max-aspect-ratio: 3/4) {
   .artwork-stage {
-    width: 100vw;
-    height: auto;
-    aspect-ratio: 9 / 16;
+    width: 92vw;
+    height: calc(92vw * 4 / 3);
+    max-height: 88vh;
   }
 }
 
@@ -87,29 +83,27 @@ html, body {
 .layer-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: bottom center;
   display: block;
 }
 
-/* --------------------------------------------------------------------------
-   LAYER 0: Textured Cream Paper Background (z-index: 0)
-   -------------------------------------------------------------------------- */
+/* LAYER 0: Textured Cream Paper Background (z-index: 0) */
 .layer-0-bg {
   z-index: 0;
 }
+.layer-0-bg .layer-img {
+  object-fit: cover;
+}
 
-/* --------------------------------------------------------------------------
-   LAYER 1: Drifting White Petals Canvas (z-index: 10)
-   -------------------------------------------------------------------------- */
+/* LAYER 1: Drifting White Petals Canvas (z-index: 10) */
 .layer-1-petals {
   z-index: 10;
   width: 100%;
   height: 100%;
 }
 
-/* --------------------------------------------------------------------------
-   LAYER 2: 4 Pink Watercolor Butterflies (z-index: 20)
-   -------------------------------------------------------------------------- */
+/* LAYER 2: 4 Pink Watercolor Butterflies (z-index: 20) */
 .layer-2-butterflies {
   z-index: 20;
 }
@@ -133,93 +127,93 @@ html, body {
   filter: drop-shadow(0 2px 4px rgba(184, 59, 100, 0.15));
 }
 
-/* 1. Top-center-left small butterfly (top: 4.5%, left: 29.9%) */
+/* Butterfly 1 (top 6.7%, left 33.3%) */
 .butterfly-1 {
-  top: 4.5%;
-  left: 29.9%;
-  width: 5.9%;
+  top: 6.7%;
+  left: 33.3%;
+  width: 6.2%;
   animation: butterflyFloat1 6.5s var(--ease-organic) infinite;
 }
 .butterfly-1 .butterfly-body {
   animation: wingFlapBurst1 1.4s ease-in-out infinite alternate;
 }
 
-/* 2. Upper-left butterfly (top: 13.0%, left: 6.5%) */
+/* Butterfly 2 (top 10.0%, left 70.4%) */
 .butterfly-2 {
-  top: 13.0%;
-  left: 6.5%;
-  width: 8.9%;
+  top: 10.0%;
+  left: 70.4%;
+  width: 9.2%;
   animation: butterflyFloat2 7.2s var(--ease-organic) infinite;
 }
 .butterfly-2 .butterfly-body {
   animation: wingFlapBurst2 1.8s ease-in-out infinite alternate;
 }
 
-/* 3. Mid-upper-left butterfly (top: 31.5%, left: 15.6%) */
+/* Butterfly 3 (top 8.7%, left 15.6%) */
 .butterfly-3 {
-  top: 31.5%;
+  top: 8.7%;
   left: 15.6%;
-  width: 8.9%;
+  width: 9.2%;
   animation: butterflyFloat3 8.0s var(--ease-organic) infinite;
 }
 .butterfly-3 .butterfly-body {
   animation: wingFlapBurst3 1.6s ease-in-out infinite alternate;
 }
 
-/* 4. Lower-mid-left butterfly (top: 39.1%, left: 12.3%) */
+/* Butterfly 4 (top 18.9%, left 12.3%) */
 .butterfly-4 {
-  top: 39.1%;
+  top: 18.9%;
   left: 12.3%;
-  width: 8.9%;
+  width: 9.2%;
   animation: butterflyFloat4 7.6s var(--ease-organic) infinite;
 }
 .butterfly-4 .butterfly-body {
   animation: wingFlapBurst4 2.1s ease-in-out infinite alternate;
 }
 
-/* Butterfly Figure-8 Hover Keyframes */
+/* Butterfly Hover Keyframes */
 @keyframes butterflyFloat1 {
   0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
-  25%  { transform: translate3d(6px, -10px, 0) rotate(4deg); }
-  50%  { transform: translate3d(-5px, -16px, 0) rotate(-3deg); }
-  75%  { transform: translate3d(8px, -5px, 0) rotate(5deg); }
+  25%  { transform: translate3d(5px, -8px, 0) rotate(3deg); }
+  50%  { transform: translate3d(-4px, -12px, 0) rotate(-3deg); }
+  75%  { transform: translate3d(6px, -4px, 0) rotate(4deg); }
   100% { transform: translate3d(0, 0, 0) rotate(0deg); }
 }
 
 @keyframes butterflyFloat2 {
   0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
-  25%  { transform: translate3d(-8px, -12px, 0) rotate(-5deg); }
-  50%  { transform: translate3d(7px, -20px, 0) rotate(4deg); }
-  75%  { transform: translate3d(-4px, -8px, 0) rotate(-2deg); }
+  25%  { transform: translate3d(-6px, -10px, 0) rotate(-4deg); }
+  50%  { transform: translate3d(5px, -14px, 0) rotate(3deg); }
+  75%  { transform: translate3d(-3px, -5px, 0) rotate(-2deg); }
   100% { transform: translate3d(0, 0, 0) rotate(0deg); }
 }
 
 @keyframes butterflyFloat3 {
   0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
-  30%  { transform: translate3d(9px, -14px, 0) rotate(6deg); }
-  60%  { transform: translate3d(-6px, -18px, 0) rotate(-4deg); }
-  85%  { transform: translate3d(4px, -6px, 0) rotate(2deg); }
+  30%  { transform: translate3d(6px, -9px, 0) rotate(4deg); }
+  60%  { transform: translate3d(-5px, -12px, 0) rotate(-3deg); }
+  85%  { transform: translate3d(3px, -4px, 0) rotate(2deg); }
   100% { transform: translate3d(0, 0, 0) rotate(0deg); }
 }
 
 @keyframes butterflyFloat4 {
   0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
-  25%  { transform: translate3d(-6px, -10px, 0) rotate(-4deg); }
-  55%  { transform: translate3d(10px, -16px, 0) rotate(5deg); }
-  80%  { transform: translate3d(-4px, -5px, 0) rotate(-2deg); }
+  25%  { transform: translate3d(-4px, -8px, 0) rotate(-3deg); }
+  55%  { transform: translate3d(7px, -11px, 0) rotate(4deg); }
+  80%  { transform: translate3d(-3px, -4px, 0) rotate(-2deg); }
   100% { transform: translate3d(0, 0, 0) rotate(0deg); }
 }
 
-/* Wing Flap Keyframes with Dynamic Rest Glides */
+/* Wing Flap Keyframes */
 @keyframes wingFlapBurst1 {
   0%, 15%, 85%, 100% { transform: scaleX(1); }
-  30%, 50%, 70%      { transform: scaleX(0.42); }
+  30%, 50%, 70%      { transform: scaleX(0.44); }
   40%, 60%           { transform: scaleX(0.95); }
 }
 
 @keyframes wingFlapBurst2 {
   0%, 20%, 80%, 100% { transform: scaleX(1); }
-  35%, 55%, 75%      { transform: scaleX(0.45); }
+  35%, 55%, 75%      { transform: scaleX(0.46); }
   45%, 65%           { transform: scaleX(0.92); }
 }
 
@@ -231,110 +225,30 @@ html, body {
 
 @keyframes wingFlapBurst4 {
   0%, 18%, 82%, 100% { transform: scaleX(1); }
-  32%, 52%, 68%      { transform: scaleX(0.40); }
+  32%, 52%, 68%      { transform: scaleX(0.42); }
   42%, 60%           { transform: scaleX(0.90); }
 }
 
-/* --------------------------------------------------------------------------
-   LAYER 3: Left & Right Pine Foliage (z-index: 30)
-   -------------------------------------------------------------------------- */
-.layer-3-foliage {
+/* LAYER 3: 100% Continuous Mandap Architecture, Pines & Lotus Pond (z-index: 30) */
+.layer-3-scenery {
   z-index: 30;
 }
 
-.foliage-left {
-  position: absolute;
-  left: -0.5%;
-  bottom: 0;
-  width: 23.7%;
-  height: 33.33%;
-  transform-origin: bottom center;
-  animation: pineSwayLeft 7.5s var(--ease-organic) infinite;
-  will-change: transform;
-}
-
-.foliage-right {
-  position: absolute;
-  right: -0.5%;
-  bottom: 0;
-  width: 23.7%;
-  height: 33.33%;
-  transform-origin: bottom center;
-  animation: pineSwayRight 8.2s var(--ease-organic) infinite;
-  will-change: transform;
-}
-
-.foliage-img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: bottom;
-  display: block;
-}
-
-@keyframes pineSwayLeft {
-  0%, 100% { transform: rotate(-1.2deg); }
-  50%      { transform: rotate(1.4deg); }
-}
-
-@keyframes pineSwayRight {
-  0%, 100% { transform: rotate(1.5deg); }
-  50%      { transform: rotate(-1.1deg); }
-}
-
-/* --------------------------------------------------------------------------
-   LAYER 4: Ornate Rajasthani Marble Mandap / Pavilion (z-index: 40)
-   -------------------------------------------------------------------------- */
-.layer-4-mandap {
+/* LAYER 4: Uncut Roof Blossoms (z-index: 40) */
+.layer-4-blossoms {
   z-index: 40;
-}
-
-.mandap-structure {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 66.67%;
-  height: 40.42%;
-  transform-origin: bottom center;
-}
-
-.mandap-img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: bottom center;
-  display: block;
-}
-
-/* Pink Blossom Clusters on Roof Eaves & Dome */
-.roof-blossoms {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  transform-origin: 30% 20%;
+  transform-origin: 50% 50%;
   animation: blossomRustle 5.6s var(--ease-organic) infinite;
   will-change: transform;
   filter: url(#blossomBreeze);
 }
 
-.blossoms-img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: bottom center;
-  display: block;
-}
-
 @keyframes blossomRustle {
   0%, 100% { transform: scale(1) rotate(0deg); }
-  50%      { transform: scale(1.018) rotate(0.65deg); }
+  50%      { transform: scale(1.012) rotate(0.4deg); }
 }
 
-/* --------------------------------------------------------------------------
-   LAYER 5: Dancing Bride & Groom (z-index: 50)
-   -------------------------------------------------------------------------- */
+/* LAYER 5: Dancing Bride & Groom (z-index: 50) */
 .layer-5-couple {
   z-index: 50;
 }
@@ -342,10 +256,9 @@ html, body {
 .couple-portrait {
   position: absolute;
   bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 34.07%;
-  height: 18.75%;
+  left: 32.6%;
+  width: 34.1%;
+  height: 25.0%;
   transform-origin: center bottom;
   animation: coupleBreathing 4.8s var(--ease-organic) infinite alternate;
   will-change: transform;
@@ -357,49 +270,18 @@ html, body {
   object-fit: contain;
   object-position: bottom center;
   display: block;
-  /* Red translucent dupatta wave ripple */
   filter: url(#fabricRipple) drop-shadow(0 2px 6px rgba(166, 38, 28, 0.12));
 }
 
 @keyframes coupleBreathing {
   0% {
-    transform: translateX(-50%) translateY(0px) rotate(0deg);
+    transform: translateY(0px) rotate(0deg);
   }
   50% {
-    transform: translateX(-50%) translateY(-2.2px) rotate(0.45deg);
+    transform: translateY(-1.8px) rotate(0.35deg);
   }
   100% {
-    transform: translateX(-50%) translateY(0.5px) rotate(-0.25deg);
-  }
-}
-
-/* --------------------------------------------------------------------------
-   LAYER 6: Foreground Lotus Pond, Lily Pads & Stone Balustrade (z-index: 60)
-   -------------------------------------------------------------------------- */
-.layer-6-foreground {
-  z-index: 60;
-  bottom: 0;
-  height: 15.83%;
-  top: auto;
-  transform-origin: bottom center;
-  animation: lotusWaterBob 4.2s var(--ease-organic) infinite alternate;
-  will-change: transform;
-}
-
-.foreground-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: bottom center;
-  display: block;
-}
-
-@keyframes lotusWaterBob {
-  0% {
-    transform: translateY(0px);
-  }
-  100% {
-    transform: translateY(-2.5px);
+    transform: translateY(0.3px) rotate(-0.2deg);
   }
 }
 
@@ -407,26 +289,22 @@ html, body {
 .organic-lighting-glow {
   position: absolute;
   inset: 0;
-  z-index: 70;
+  z-index: 60;
   pointer-events: none;
-  background: radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.25) 0%, transparent 60%);
+  background: radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.22) 0%, transparent 60%);
   mix-blend-mode: soft-light;
 }
 
-/* --------------------------------------------------------------------------
-   OVERLAY UI PILL & CONTROLS
-   -------------------------------------------------------------------------- */
+/* OVERLAY UI HEADER */
 .ui-header {
   position: absolute;
-  top: 18px;
+  top: 14px;
   left: 0;
   right: 0;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
+  justify-content: center;
   z-index: 100;
-  pointer-events: auto;
+  pointer-events: none;
 }
 
 .title-pill {
@@ -474,55 +352,10 @@ html, body {
   color: var(--rani-rose);
 }
 
-.controls-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.pill-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 12px;
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(184, 59, 100, 0.25);
-  border-radius: 9999px;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  color: var(--deep-charcoal);
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.pill-btn:hover {
-  background: rgba(255, 255, 255, 0.95);
-  border-color: var(--rani-rose);
-  transform: translateY(-1px);
-}
-
-.pill-btn.active .btn-dot {
-  background-color: #10B981;
-  box-shadow: 0 0 6px rgba(16, 185, 129, 0.8);
-}
-
-.btn-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: #EF4444;
-  transition: background-color 0.3s;
-}
-
-/* --------------------------------------------------------------------------
-   BOTTOM AESTHETIC FOOTER
-   -------------------------------------------------------------------------- */
+/* BOTTOM AESTHETIC FOOTER */
 .ui-footer {
   position: absolute;
-  bottom: 14px;
+  bottom: 12px;
   left: 0;
   right: 0;
   text-align: center;
@@ -537,9 +370,4 @@ html, body {
   letter-spacing: 0.25em;
   color: rgba(61, 79, 59, 0.85);
   text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
-}
-
-/* Motion Paused State */
-body.motion-paused * {
-  animation-play-state: paused !important;
 }
