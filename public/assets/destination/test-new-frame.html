@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Destination Frame Test</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes subtleSway {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-3px) scale(1.003); }
+    }
+    .pavilion-glow {
+      box-shadow: 0 25px 60px -15px rgba(117, 27, 58, 0.18), 0 0 40px rgba(245, 199, 91, 0.15);
+    }
+  </style>
+</head>
+<body class="bg-[#F8F5EE] min-h-screen py-16 px-4 flex flex-col items-center justify-center">
+
+  <h1 class="text-2xl font-serif font-bold text-gray-800 mb-8">Test: Royal Pavilion Frame (New 16:9 Landscape)</h1>
+
+  <!-- Outer Card Container -->
+  <div class="w-full max-w-5xl mx-auto">
+    <div class="relative w-full rounded-3xl overflow-hidden pavilion-glow border border-[#c4caa8]"
+         style="background-color: #E3E8D8; aspect-ratio: 16 / 9; min-height: 540px;">
+      
+      <!-- Architectural Frame Image (Transparent WebP) -->
+      <img
+        src="/assets/destination/dest-frame-landscape.webp"
+        alt="Royal Destination Pavilion"
+        class="absolute inset-0 w-full h-full object-fill z-20 pointer-events-none select-none"
+      />
+
+      <!-- Content Inside the Courtyard (z-30) -->
+      <div class="absolute inset-0 z-30 flex flex-col items-center justify-center text-center px-12 sm:px-20 md:px-28 py-10 sm:py-14">
+        
+        <!-- Eyebrow Badge -->
+        <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/95 border border-[#b8be9f] shadow-xs text-[10px] sm:text-xs font-sans font-bold text-[#992B50] tracking-[0.2em] uppercase mb-2">
+          <span>✧</span>
+          <span>॥ विवाह स्थल · THE DESTINATION ॥</span>
+          <span>✧</span>
+        </div>
+
+        <!-- Venue Name -->
+        <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-[#2A2421] tracking-tight leading-tight">
+          Virasat Resort
+        </h2>
+
+        <!-- Subheading -->
+        <p class="text-sm sm:text-base md:text-lg font-serif italic text-[#992B50] font-semibold mt-1">
+          Jim Corbett National Park, Uttarakhand
+        </p>
+
+        <!-- Divider -->
+        <div class="my-2 flex items-center justify-center gap-2 text-[#992B50]/70">
+          <span class="w-12 h-px bg-gradient-to-r from-transparent to-[#992B50]/40"></span>
+          <span class="text-xs">❦</span>
+          <span class="w-12 h-px bg-gradient-to-l from-transparent to-[#992B50]/40"></span>
+        </div>
+
+        <!-- Quote -->
+        <p class="text-xs sm:text-sm md:text-base font-serif italic text-[#3A322D] leading-relaxed max-w-lg mb-4">
+          "Misty Kumaon foothills, fragrant sal forests, Himalayan pine breeze & riverstone courtyards. An intimate mountain sanctuary framed by whistling pines where our forever begins."
+        </p>
+
+        <!-- Address Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl bg-white border border-[#b8be9f] text-xs sm:text-sm font-sans font-medium text-[#2A2421] shadow-xs mb-4 max-w-md truncate">
+          <svg class="w-3.5 h-3.5 text-[#992B50] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          <span class="truncate">Kaladungi Road, Gebua Khas, Madanpur, Uttarakhand 244715</span>
+        </div>
+
+        <!-- CTA Button -->
+        <a
+          href="https://maps.google.com"
+          target="_blank"
+          class="group inline-flex items-center justify-center gap-2.5 px-8 py-3 rounded-full bg-gradient-to-r from-[#751B3A] via-[#992B50] to-[#C77A1D] hover:from-[#5C122C] hover:to-[#A36013] text-white font-sans font-bold text-xs sm:text-sm tracking-[0.16em] uppercase shadow-lg shadow-[#751B3A]/25 hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 border border-white/60"
+        >
+          <span>Open in Google Maps</span>
+          <span class="text-sm font-bold transition-transform group-hover:translate-x-1">↗</span>
+        </a>
+
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
