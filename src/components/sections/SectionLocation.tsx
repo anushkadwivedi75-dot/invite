@@ -15,52 +15,27 @@ export const SectionLocation: React.FC = () => {
       ref={containerRef}
       className="py-16 md:py-24 px-3 sm:px-6 md:px-8 bg-cream-100 relative overflow-hidden"
     >
-      {/* Background Floral Ambience Pattern */}
+      {/* Background Floral Ambience Pattern matching the rest of the website */}
       <div className="absolute inset-0 pointer-events-none opacity-30 bg-[radial-gradient(#DF7B9A_1px,transparent_1px)] [background-size:26px_26px]" />
 
       <div className="w-full max-w-5xl lg:max-w-6xl mx-auto relative z-10">
-        
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-          transition={{ duration: 0.8, ease: 'easeOut' }}
-          className="text-center mb-10 md:mb-14"
-        >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 border border-blush-200 shadow-xs text-xs font-sans font-bold text-blush-700 tracking-widest uppercase mb-3.5">
-            <Sparkles className="w-3.5 h-3.5 text-marigold-500 animate-pulse" />
-            <span>॥ विवाह स्थल · THE DESTINATION ॥</span>
-            <Sparkles className="w-3.5 h-3.5 text-marigold-500 animate-pulse" />
-          </div>
-
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-charcoal tracking-tight">
-            The Royal Mountain Sanctuary
-          </h2>
-
-          <p className="text-sm md:text-base font-serif italic text-charcoal-soft mt-2.5 max-w-xl mx-auto">
-            "Where the fragrant sal forests of Corbett meet regal riverstone courtyards under the Himalayan sky."
-          </p>
-        </motion.div>
 
         {/* =========================================================================
-            THE MASTER ARCHITECTURAL PAVILION (Widescreen 16:9 Landscape Composition)
-            Zero seams, zero cropping, pristine transparent cutout frame
+            THE ROYAL ARCHITECTURAL PAVILION (Seamlessly Meshed With Website Background)
+            No separate box, no contrasting color card, completely transparent cutout
             ========================================================================= */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.96, y: 35 }}
-          animate={isInView ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.96, y: 35 }}
-          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-          className="relative w-full rounded-3xl md:rounded-[32px] overflow-hidden shadow-2xl border border-[#c6cca8] transition-all duration-700 pavilion-card-glow"
-          style={{
-            backgroundColor: '#E3E8D8', // Exact soft sage-cream tone requested by the user
-          }}
+          initial={{ opacity: 0, scale: 0.96, y: 30 }}
+          animate={isInView ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.96, y: 30 }}
+          transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
+          className="relative w-full transition-transform duration-700"
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
         >
-          {/* Main 16:9 Aspect Ratio Container */}
-          <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] min-h-[580px] sm:min-h-[540px] md:min-h-[580px] lg:min-h-[640px] flex flex-col justify-center items-center">
+          {/* Main Container - Scaled to 16:9 with comfortable responsive height */}
+          <div className="relative w-full aspect-[16/11] sm:aspect-[16/10] md:aspect-[16/9] min-h-[540px] sm:min-h-[520px] md:min-h-[580px] lg:min-h-[640px] flex flex-col justify-center items-center">
 
-            {/* 1. Master Architectural Frame Overlay (Full Landscape Scalloped Arch, Pillars & Balustrade) */}
+            {/* 1. Master Architectural Frame Overlay (Transparent Cutout Frame) */}
             <picture className="absolute inset-0 w-full h-full z-20 pointer-events-none select-none">
               <source
                 srcSet="/assets/destination/dest-frame-clean-2x.webp 2x, /assets/destination/dest-frame-clean.webp 1x"
@@ -69,7 +44,7 @@ export const SectionLocation: React.FC = () => {
               <img
                 src="/assets/destination/dest-frame-clean.png"
                 alt="Royal Scalloped Pavilion Archway"
-                className="w-full h-full object-fill block"
+                className="w-full h-full object-fill block drop-shadow-md"
               />
             </picture>
 
@@ -84,7 +59,7 @@ export const SectionLocation: React.FC = () => {
               <img
                 src="/assets/destination/dest-bush-left.webp"
                 alt="Blooming Rose Accents Left"
-                className="w-full h-full object-fill opacity-90"
+                className="w-full h-full object-fill opacity-90 drop-shadow-xs"
               />
             </div>
 
@@ -98,16 +73,12 @@ export const SectionLocation: React.FC = () => {
               <img
                 src="/assets/destination/dest-bush-right.webp"
                 alt="Blooming Rose Accents Right"
-                className="w-full h-full object-fill opacity-90"
+                className="w-full h-full object-fill opacity-90 drop-shadow-xs"
               />
             </div>
 
-            {/* 3. Soft Sunbeam Rays & Floating Flower Petals Drifting Through Courtyard */}
+            {/* 3. Soft Floating Flower Petals Drifting Through the Archway */}
             <div className="absolute inset-0 z-25 pointer-events-none overflow-hidden">
-              {/* Subtle Warm Courtyard Sunbeam Glow */}
-              <div className="absolute -top-16 left-1/4 right-1/4 h-64 bg-radial from-amber-200/25 via-amber-100/10 to-transparent blur-2xl" />
-
-              {/* Floating Petals */}
               <span className="dest-petal dest-petal-1" />
               <span className="dest-petal dest-petal-2" />
               <span className="dest-petal dest-petal-3" />
@@ -115,24 +86,24 @@ export const SectionLocation: React.FC = () => {
               <span className="dest-petal dest-petal-5" />
             </div>
 
-            {/* 4. THE MATTER INSIDE THE FRAME (Clean, Spacious, Beautifully Formatted) */}
+            {/* 4. THE MATTER INSIDE THE FRAME (Centered, Clean, Perfectly Proportioned) */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              transition={{ duration: 0.8, ease: 'easeOut', delay: 0.3 }}
-              className="relative z-30 w-full max-w-md sm:max-w-lg md:max-w-xl lg:max-w-2xl mx-auto flex flex-col items-center justify-center text-center px-6 sm:px-12 md:px-16 py-12 sm:py-16 my-auto"
+              initial={{ opacity: 0, y: 18 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+              transition={{ duration: 0.8, ease: 'easeOut', delay: 0.25 }}
+              className="relative z-30 w-full max-w-sm sm:max-w-md md:max-w-lg lg:max-w-2xl mx-auto flex flex-col items-center justify-center text-center px-6 sm:px-12 md:px-16 py-10 sm:py-14 my-auto"
             >
               {/* Eyebrow Badge */}
-              <div className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/95 border border-[#b8be9f] shadow-xs text-[10px] sm:text-xs font-sans font-bold text-blush-700 tracking-[0.2em] uppercase mb-2 sm:mb-3">
+              <div className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/90 border border-blush-200/80 shadow-2xs text-[10px] sm:text-xs font-sans font-bold text-blush-700 tracking-[0.2em] uppercase mb-2 sm:mb-3">
                 <Sparkles className="w-3 h-3 text-marigold-500 animate-pulse" />
                 <span>॥ विवाह स्थल · The Destination ॥</span>
                 <Sparkles className="w-3 h-3 text-marigold-500 animate-pulse" />
               </div>
 
               {/* Venue Name */}
-              <h3 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-charcoal tracking-tight leading-tight">
+              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-charcoal tracking-tight leading-tight">
                 {venue.name}
-              </h3>
+              </h2>
 
               {/* Subheading: Location & Region */}
               <p className="text-sm sm:text-base md:text-xl font-serif italic text-blush-700 font-semibold mt-1">
@@ -151,8 +122,8 @@ export const SectionLocation: React.FC = () => {
                 "{venue.aestheticNotes}. An intimate mountain sanctuary framed by whistling pines and riverstone courtyards where our forever begins."
               </p>
 
-              {/* Address Badge - Crisp White Pill, 100% Unobstructed */}
-              <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-white border border-[#b8be9f] text-[11px] sm:text-xs md:text-sm font-sans font-medium text-charcoal shadow-xs mb-4 sm:mb-5 max-w-full">
+              {/* Address Badge - Crisp White Pill with Map Pin */}
+              <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-white/95 border border-blush-200/80 text-[11px] sm:text-xs md:text-sm font-sans font-medium text-charcoal shadow-2xs mb-4 sm:mb-5 max-w-full">
                 <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blush-600 shrink-0" />
                 <span className="truncate">{venue.address}</span>
               </div>
@@ -163,7 +134,7 @@ export const SectionLocation: React.FC = () => {
                   href={venue.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center justify-center gap-2.5 sm:gap-3 px-7 sm:px-9 py-3 sm:py-3.5 rounded-full bg-gradient-to-r from-[#751B3A] via-[#992B50] to-[#C77A1D] hover:from-[#5C122C] hover:to-[#A36013] text-white font-sans font-bold text-xs sm:text-sm tracking-[0.16em] uppercase shadow-lg shadow-blush-900/25 hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 border border-white/60"
+                  className="group inline-flex items-center justify-center gap-2.5 sm:gap-3 px-7 sm:px-9 py-3 sm:py-3.5 rounded-full bg-gradient-to-r from-[#751B3A] via-[#992B50] to-[#C77A1D] hover:from-[#5C122C] hover:to-[#A36013] text-white font-sans font-bold text-xs sm:text-sm tracking-[0.16em] uppercase shadow-lg shadow-blush-900/20 hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 border border-white/60"
                 >
                   <Navigation className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:rotate-45" />
                   <span>Open in Google Maps</span>
@@ -177,15 +148,15 @@ export const SectionLocation: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* Travel & Sanctuary Highlights Strip Below the Pavilion */}
+        {/* Travel & Sanctuary Highlights Strip - Seamlessly Styled */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.8, ease: 'easeOut', delay: 0.5 }}
-          className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3.5 md:gap-4 max-w-4xl mx-auto"
+          initial={{ opacity: 0, y: 16 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+          transition={{ duration: 0.8, ease: 'easeOut', delay: 0.4 }}
+          className="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3.5 md:gap-4 max-w-4xl mx-auto"
         >
-          <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/90 border border-[#c6cca8]/70 shadow-xs">
-            <div className="w-10 h-10 rounded-xl bg-cream-100 border border-marigold-200 flex items-center justify-center text-marigold-700 shrink-0 shadow-2xs">
+          <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/70 backdrop-blur-xs border border-blush-200/60 shadow-2xs">
+            <div className="w-10 h-10 rounded-xl bg-cream-50 border border-marigold-200 flex items-center justify-center text-marigold-700 shrink-0 shadow-2xs">
               <Trees className="w-5 h-5 text-kumaon-pine" />
             </div>
             <div>
@@ -194,8 +165,8 @@ export const SectionLocation: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/90 border border-[#c6cca8]/70 shadow-xs">
-            <div className="w-10 h-10 rounded-xl bg-cream-100 border border-blush-200 flex items-center justify-center text-blush-700 shrink-0 shadow-2xs">
+          <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/70 backdrop-blur-xs border border-blush-200/60 shadow-2xs">
+            <div className="w-10 h-10 rounded-xl bg-cream-50 border border-blush-200 flex items-center justify-center text-blush-700 shrink-0 shadow-2xs">
               <Mountain className="w-5 h-5 text-blush-600" />
             </div>
             <div>
@@ -204,8 +175,8 @@ export const SectionLocation: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/90 border border-[#c6cca8]/70 shadow-xs">
-            <div className="w-10 h-10 rounded-xl bg-cream-100 border border-amber-200 flex items-center justify-center text-amber-700 shrink-0 shadow-2xs">
+          <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/70 backdrop-blur-xs border border-blush-200/60 shadow-2xs">
+            <div className="w-10 h-10 rounded-xl bg-cream-50 border border-amber-200 flex items-center justify-center text-amber-700 shrink-0 shadow-2xs">
               <Compass className="w-5 h-5 text-amber-600" />
             </div>
             <div>
@@ -219,13 +190,6 @@ export const SectionLocation: React.FC = () => {
 
       {/* --- INLINE COMPONENT KEYFRAME ANIMATIONS --- */}
       <style>{`
-        .pavilion-card-glow {
-          box-shadow:
-            0 25px 60px -15px rgba(117, 27, 58, 0.16),
-            0 12px 30px -10px rgba(42, 60, 36, 0.12),
-            0 0 45px rgba(245, 199, 91, 0.1);
-        }
-
         @keyframes destFloralSwayLeft {
           0% { transform: rotate(0deg) scale(1); }
           50% { transform: rotate(0.8deg) scale(1.01); }
