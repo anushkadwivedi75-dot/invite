@@ -66,7 +66,7 @@ export const SectionSecretDate: React.FC<SectionSecretDateProps> = ({ onDateUnlo
 
     ctx.font = 'italic 12px "Playfair Display", serif';
     ctx.fillStyle = '#736368';
-    ctx.fillText('Scratch just 3-4% to unveil the wedding date & timings', rect.width / 2, rect.height / 2 + 14);
+    ctx.fillText('To unveil the wedding date & timings', rect.width / 2, rect.height / 2 + 14);
   }, [isRevealed]);
 
   const handleScratch = (clientX: number, clientY: number, isStarting = false) => {
@@ -308,13 +308,10 @@ export const SectionSecretDate: React.FC<SectionSecretDateProps> = ({ onDateUnlo
           </div>
         </GlideIn>
 
-        {/* Scratch progress and Quick Reveal Button */}
+        {/* Quick Reveal Option */}
         {!isRevealed && (
           <GlideIn direction="up" distance={20} delay={0.4}>
             <div className="mt-4 flex flex-col items-center gap-2">
-              <span className="text-xs text-charcoal-muted font-sans">
-                Scratched: {scratchProgress}% (Scratch just 3-4% to reveal date)
-              </span>
               <button
                 onClick={triggerFullReveal}
                 className="text-xs font-sans font-semibold text-blush-600 hover:text-blush-700 underline underline-offset-4 decoration-blush-300 hover:decoration-blush-500 transition-colors"
