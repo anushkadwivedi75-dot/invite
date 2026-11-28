@@ -13,6 +13,7 @@ interface SectionSecretDateProps {
 export const SectionSecretDate: React.FC<SectionSecretDateProps> = ({ onDateUnlocked }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [isRevealed, setIsRevealed] = useState<boolean>(false);
+  const [isFadingOut, setIsFadingOut] = useState<boolean>(false);
   const [guessInput, setGuessInput] = useState<string>('');
   const [guessFeedback, setGuessFeedback] = useState<string | null>(null);
   const [scratchProgress, setScratchProgress] = useState<number>(0);
@@ -65,7 +66,7 @@ export const SectionSecretDate: React.FC<SectionSecretDateProps> = ({ onDateUnlo
 
     ctx.font = 'italic 12px "Playfair Display", serif';
     ctx.fillStyle = '#736368';
-    ctx.fillText('Scratch just 5% to unveil the wedding date & timings', rect.width / 2, rect.height / 2 + 14);
+    ctx.fillText('Scratch just 3-4% to unveil the wedding date & timings', rect.width / 2, rect.height / 2 + 14);
   }, [isRevealed]);
 
   const handleScratch = (clientX: number, clientY: number, isStarting = false) => {
@@ -124,15 +125,15 @@ export const SectionSecretDate: React.FC<SectionSecretDateProps> = ({ onDateUnlo
     const percent = Math.min(100, Math.round(ratio * 100));
     setScratchProgress(percent);
 
-    // Swift, effortless reveal threshold at 5% scratching
-    if (percent >= 5) {
+    // Effortless reveal threshold: triggers once user has scratched 3-4%
+    if (percent >= 3 || ratio >= 0.03) {
       triggerFullReveal();
     }
   };
 
   const triggerFullReveal = () => {
-    if (isRevealed) return;
-    setIsRevealed(true);
+    if (isRevealed || isFadingOut) return;
+    setIsFadingOut(true);
     audioEngine.playCelebrationChime();
 
     // Confetti shower
@@ -144,6 +145,11 @@ export const SectionSecretDate: React.FC<SectionSecretDateProps> = ({ onDateUnlo
     });
 
     if (onDateUnlocked) onDateUnlocked();
+
+    // Seamless fade-out of foil surface
+    setTimeout(() => {
+      setIsRevealed(true);
+    }, 280);
   };
 
   const handleGuessSubmit = (e: React.FormEvent) => {
@@ -293,7 +299,9 @@ export const SectionSecretDate: React.FC<SectionSecretDateProps> = ({ onDateUnlo
                       handleScratch(e.clientX, e.clientY);
                     }
                   }}
-                  className="absolute inset-0 w-full h-full cursor-pointer touch-none z-20 rounded-2xl select-none"
+                  className={`absolute inset-0 w-full h-full cursor-pointer touch-none z-20 rounded-2xl select-none transition-opacity duration-300 ${
+                    isFadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
+                  }`}
                 />
               )}
             </div>
@@ -305,7 +313,7 @@ export const SectionSecretDate: React.FC<SectionSecretDateProps> = ({ onDateUnlo
           <GlideIn direction="up" distance={20} delay={0.4}>
             <div className="mt-4 flex flex-col items-center gap-2">
               <span className="text-xs text-charcoal-muted font-sans">
-                Scratched: {scratchProgress}% (Scratch just 5% to reveal date)
+                Scratched: {scratchProgress}% (Scratch just 3-4% to reveal date)
               </span>
               <button
                 onClick={triggerFullReveal}
