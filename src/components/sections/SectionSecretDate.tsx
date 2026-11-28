@@ -1,7 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react';
 import confetti from 'canvas-confetti';
 import { WEDDING_DATA } from '@/config/weddingConfig';
-import { MediaPlaceholder } from '@/components/motifs/MediaPlaceholder';
 import { Calendar, Clock, Lock, CheckCircle2 } from 'lucide-react';
 import { audioEngine } from '@/utils/audioEngine';
 import { GlideIn } from '@/components/animations/GlideIn';
@@ -226,50 +225,60 @@ export const SectionSecretDate: React.FC<SectionSecretDateProps> = ({ onDateUnlo
 
         {/* Step 2: Interactive Scratch Card / Revealed Card */}
         <GlideIn direction="scale" distance={40} delay={0.3} duration={0.95}>
-          <div className="relative mt-10 max-w-xl mx-auto rounded-3xl p-2 bg-gradient-to-tr from-marigold-300 via-blush-200 to-cream-50 shadow-2xl border border-blush-200">
-            <div className="relative rounded-2xl overflow-hidden bg-cream-50 p-6 md:p-8 min-h-[340px] flex flex-col items-center justify-center">
+          <div className="relative mt-8 sm:mt-10 max-w-lg mx-auto rounded-3xl p-2 bg-gradient-to-tr from-marigold-300 via-blush-200 to-cream-50 shadow-2xl border border-blush-200">
+            <div className="relative rounded-2xl overflow-hidden bg-cream-50 p-6 sm:p-8 min-h-[250px] sm:min-h-[270px] flex flex-col items-center justify-center">
 
-              {/* The Hidden Underneath Content */}
-              <div className="w-full text-center">
-                <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-blush-100 border border-blush-300 text-xs font-bold text-blush-700 tracking-wider uppercase mb-3">
+              {/* The Hidden Underneath Content - Centered & Refined */}
+              <div className="w-full text-center py-2">
+                <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-blush-100/90 border border-blush-300 text-xs font-bold text-blush-700 tracking-wider uppercase mb-3 shadow-xs">
                   <CheckCircle2 className="w-3.5 h-3.5 text-kumaon-pine" />
                   <span>OFFICIAL DATES UNLOCKED</span>
                 </div>
 
-                <h3 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-charcoal">
+                {/* Dates in the Middle */}
+                <h3 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-charcoal tracking-tight">
                   {eventDate.displayDates}
                 </h3>
 
-                <p className="text-base md:text-lg font-devanagari text-blush-600 font-semibold mt-1">
+                <p className="text-base sm:text-lg font-devanagari text-blush-600 font-semibold mt-1">
                   {eventDate.hindiDates}
                 </p>
 
-                {/* Ceremony Timings */}
-                <div className="mt-5 p-4 rounded-xl bg-cream-100 border border-blush-200 max-w-md mx-auto text-left flex flex-col gap-2">
-                  <div className="flex items-center gap-2 text-xs md:text-sm font-sans font-medium text-charcoal">
-                    <Calendar className="w-4 h-4 text-marigold-600 shrink-0" />
-                    <span>Day 1 (30 Jan): Mehendi & Sangeet Night</span>
+                {/* Day 1 & Day 2 Elegant Timeline Arrangement */}
+                <div className="mt-6 pt-5 border-t border-blush-200/70 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 text-left">
+                  {/* Day 1 */}
+                  <div className="flex items-center gap-3">
+                    <span className="w-8 h-8 rounded-xl bg-marigold-100 border border-marigold-300 flex items-center justify-center text-xs font-bold font-sans text-marigold-700 shrink-0 shadow-xs">
+                      30
+                    </span>
+                    <div>
+                      <p className="text-[10px] font-sans font-bold tracking-wider text-marigold-700 uppercase">
+                        Day 1 · Saturday
+                      </p>
+                      <p className="text-xs sm:text-sm font-serif font-semibold text-charcoal">
+                        Mehendi & Sangeet Night
+                      </p>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-2 text-xs md:text-sm font-sans font-medium text-charcoal">
-                    <Clock className="w-4 h-4 text-blush-500 shrink-0" />
-                    <span>Day 2 (31 Jan): Haldi, Wedding Ceremony & Pheras</span>
+
+                  {/* Subtle Divider */}
+                  <div className="hidden sm:block w-px h-8 bg-blush-200/80" />
+
+                  {/* Day 2 */}
+                  <div className="flex items-center gap-3">
+                    <span className="w-8 h-8 rounded-xl bg-blush-100 border border-blush-300 flex items-center justify-center text-xs font-bold font-sans text-blush-700 shrink-0 shadow-xs">
+                      31
+                    </span>
+                    <div>
+                      <p className="text-[10px] font-sans font-bold tracking-wider text-blush-600 uppercase">
+                        Day 2 · Sunday
+                      </p>
+                      <p className="text-xs sm:text-sm font-serif font-semibold text-charcoal">
+                        Haldi, Wedding & Pheras
+                      </p>
+                    </div>
                   </div>
                 </div>
-
-                {/* Couple Portrait Slot */}
-                <div className="mt-6 max-w-sm mx-auto">
-                  <MediaPlaceholder
-                    label={mediaPlaceholders.couplePortraitAttireLabel}
-                    sublabel={secretDateReveal.revealCaption}
-                    aspectRatio="aspect-[4/3]"
-                    imageUrl={mediaPlaceholders.couplePortraitAttire}
-                    alt="Vaishali and Rishabh Wedding Attire"
-                  />
-                </div>
-
-                <p className="text-xs font-serif italic text-charcoal-muted mt-4">
-                  "{secretDateReveal.revealCaption}"
-                </p>
               </div>
 
               {/* Canvas Scratch Foil Layer (Ultra-smooth & Effortless Pointer Events) */}
