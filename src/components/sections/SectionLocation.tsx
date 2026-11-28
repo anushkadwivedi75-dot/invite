@@ -21,8 +21,8 @@ export const SectionLocation: React.FC = () => {
       <div className="w-full max-w-5xl lg:max-w-6xl mx-auto relative z-10">
 
         {/* =========================================================================
-            THE ROYAL ARCHITECTURAL PAVILION (Seamlessly Meshed With Website Background)
-            No separate box, no contrasting color card, completely transparent cutout
+            THE ROYAL ARCHITECTURAL PAVILION (Meshed Seamlessly With Website Background)
+            Base stone frame has ZERO hanging plants behind the live swinging elements
             ========================================================================= */}
         <motion.div
           initial={{ opacity: 0, scale: 0.96, y: 30 }}
@@ -35,49 +35,62 @@ export const SectionLocation: React.FC = () => {
           {/* Main Container - Scaled to 16:9 with comfortable responsive height */}
           <div className="relative w-full aspect-[16/11] sm:aspect-[16/10] md:aspect-[16/9] min-h-[540px] sm:min-h-[520px] md:min-h-[580px] lg:min-h-[640px] flex flex-col justify-center items-center">
 
-            {/* 1. Master Architectural Frame Overlay (Transparent Cutout Frame) */}
+            {/* 1. Base Architectural Frame (Archway, Pillars & Balustrade - Plants completely removed from background) */}
             <picture className="absolute inset-0 w-full h-full z-20 pointer-events-none select-none">
               <source
-                srcSet="/assets/destination/dest-frame-clean-2x.webp 2x, /assets/destination/dest-frame-clean.webp 1x"
+                srcSet="/assets/destination/dest-frame-arch-clean-2x.webp 2x, /assets/destination/dest-frame-arch-clean.webp 1x"
                 type="image/webp"
               />
               <img
-                src="/assets/destination/dest-frame-clean.png"
+                src="/assets/destination/dest-frame-arch-clean.png"
                 alt="Royal Scalloped Pavilion Archway"
                 className="w-full h-full object-fill block drop-shadow-md"
               />
             </picture>
 
-            {/* 2. Gentle Continuous Live Breeze: Animated Corner Flower Overlays */}
+            {/* 2. LIVE SEPARATED GREEN PLANTS: Left Hanging Vines Swinging In The Air */}
             <div
               className="absolute inset-0 z-22 pointer-events-none select-none transition-transform duration-700"
               style={{
-                transformOrigin: 'bottom left',
-                animation: `destFloralSwayLeft ${isHovered ? '4s' : '7s'} ease-in-out infinite alternate`,
+                transformOrigin: '28% 12%',
+                animation: `vineBreezeSwingLeft ${isHovered ? '3.6s' : '5.5s'} ease-in-out infinite alternate`,
               }}
             >
-              <img
-                src="/assets/destination/dest-bush-left.webp"
-                alt="Blooming Rose Accents Left"
-                className="w-full h-full object-fill opacity-90 drop-shadow-xs"
-              />
+              <picture className="w-full h-full block">
+                <source
+                  srcSet="/assets/destination/dest-vines-left-2x.webp 2x, /assets/destination/dest-vines-left.webp 1x"
+                  type="image/webp"
+                />
+                <img
+                  src="/assets/destination/dest-vines-left.webp"
+                  alt="Live Hanging Floral Vines Left"
+                  className="w-full h-full object-fill drop-shadow-xs"
+                />
+              </picture>
             </div>
 
+            {/* 3. LIVE SEPARATED GREEN PLANTS: Right Hanging Vines Swinging In The Air */}
             <div
               className="absolute inset-0 z-22 pointer-events-none select-none transition-transform duration-700"
               style={{
-                transformOrigin: 'bottom right',
-                animation: `destFloralSwayRight ${isHovered ? '4.5s' : '7.5s'} ease-in-out infinite alternate`,
+                transformOrigin: '72% 12%',
+                animation: `vineBreezeSwingRight ${isHovered ? '4.2s' : '6.2s'} ease-in-out infinite alternate`,
               }}
             >
-              <img
-                src="/assets/destination/dest-bush-right.webp"
-                alt="Blooming Rose Accents Right"
-                className="w-full h-full object-fill opacity-90 drop-shadow-xs"
-              />
+              <picture className="w-full h-full block">
+                <source
+                  srcSet="/assets/destination/dest-vines-right-2x.webp 2x, /assets/destination/dest-vines-right.webp 1x"
+                  type="image/webp"
+                />
+                <img
+                  src="/assets/destination/dest-vines-right.webp"
+                  alt="Live Hanging Floral Vines Right"
+                  className="w-full h-full object-fill drop-shadow-xs"
+                />
+              </picture>
             </div>
 
-            {/* 3. Soft Floating Flower Petals Drifting Through the Archway */}
+            {/* 4. Soft Floating Flower Petals Drifting Through the Courtyard */}
             <div className="absolute inset-0 z-25 pointer-events-none overflow-hidden">
               <span className="dest-petal dest-petal-1" />
               <span className="dest-petal dest-petal-2" />
@@ -86,7 +99,7 @@ export const SectionLocation: React.FC = () => {
               <span className="dest-petal dest-petal-5" />
             </div>
 
-            {/* 4. THE MATTER INSIDE THE FRAME (Centered, Clean, Perfectly Proportioned) */}
+            {/* 5. THE MATTER INSIDE THE FRAME (Centered, Clean, Perfectly Proportioned) */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
@@ -190,16 +203,35 @@ export const SectionLocation: React.FC = () => {
 
       {/* --- INLINE COMPONENT KEYFRAME ANIMATIONS --- */}
       <style>{`
-        @keyframes destFloralSwayLeft {
-          0% { transform: rotate(0deg) scale(1); }
-          50% { transform: rotate(0.8deg) scale(1.01); }
-          100% { transform: rotate(-0.6deg) scale(0.995); }
+        /* Realistic Pendulum Swing for Hanging Vines (Anchored along the stone arch) */
+        @keyframes vineBreezeSwingLeft {
+          0% {
+            transform: rotate(0deg) skewX(0deg);
+          }
+          40% {
+            transform: rotate(3.2deg) skewX(0.8deg) translateY(-0.5px);
+          }
+          75% {
+            transform: rotate(-2.4deg) skewX(-0.6deg) translateY(0.5px);
+          }
+          100% {
+            transform: rotate(0deg) skewX(0deg);
+          }
         }
 
-        @keyframes destFloralSwayRight {
-          0% { transform: rotate(0deg) scale(1); }
-          50% { transform: rotate(-0.8deg) scale(1.01); }
-          100% { transform: rotate(0.6deg) scale(0.995); }
+        @keyframes vineBreezeSwingRight {
+          0% {
+            transform: rotate(0deg) skewX(0deg);
+          }
+          45% {
+            transform: rotate(-3.5deg) skewX(-0.9deg) translateY(-0.5px);
+          }
+          80% {
+            transform: rotate(2.6deg) skewX(0.7deg) translateY(0.5px);
+          }
+          100% {
+            transform: rotate(0deg) skewX(0deg);
+          }
         }
 
         /* Live Floating Petals Across the Courtyard */

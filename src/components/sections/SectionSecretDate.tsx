@@ -226,56 +226,79 @@ export const SectionSecretDate: React.FC<SectionSecretDateProps> = ({ onDateUnlo
         {/* Step 2: Interactive Scratch Card / Revealed Card */}
         <GlideIn direction="scale" distance={40} delay={0.3} duration={0.95}>
           <div className="relative mt-8 sm:mt-10 max-w-lg mx-auto rounded-3xl p-2 bg-gradient-to-tr from-marigold-300 via-blush-200 to-cream-50 shadow-2xl border border-blush-200">
-            <div className="relative rounded-2xl overflow-hidden bg-cream-50 p-6 sm:p-8 min-h-[250px] sm:min-h-[270px] flex flex-col items-center justify-center">
+            <div className="relative rounded-2xl overflow-hidden bg-cream-50 p-4 sm:p-6 min-h-[300px] sm:min-h-[320px] flex flex-col items-center justify-center">
 
-              {/* The Hidden Underneath Content - Centered & Refined */}
-              <div className="w-full text-center py-2">
-                <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-blush-100/90 border border-blush-300 text-xs font-bold text-blush-700 tracking-wider uppercase mb-3 shadow-xs">
+              {/* The Hidden Underneath Content - Centered & Enclosed in an Elegant Royal Date Box */}
+              <div className="w-full text-center py-1">
+                <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-blush-100/90 border border-blush-300 text-xs font-bold text-blush-700 tracking-wider uppercase mb-3 shadow-2xs">
                   <CheckCircle2 className="w-3.5 h-3.5 text-kumaon-pine" />
                   <span>OFFICIAL DATES UNLOCKED</span>
                 </div>
 
-                {/* Dates in the Middle */}
-                <h3 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-charcoal tracking-tight">
-                  {eventDate.displayDates}
-                </h3>
+                {/* THE DATE BOX: Elegant Elevated Plaque */}
+                <div className="w-full max-w-md mx-auto p-4 sm:p-5 rounded-2xl bg-white border border-marigold-300/80 shadow-md shadow-blush-900/5 relative overflow-hidden">
+                  {/* Ornate corner gold accents */}
+                  <div className="absolute top-2 left-2 w-3.5 h-3.5 border-t-2 border-l-2 border-marigold-400/80 rounded-tl-xs pointer-events-none" />
+                  <div className="absolute top-2 right-2 w-3.5 h-3.5 border-t-2 border-r-2 border-marigold-400/80 rounded-tr-xs pointer-events-none" />
+                  <div className="absolute bottom-2 left-2 w-3.5 h-3.5 border-b-2 border-l-2 border-marigold-400/80 rounded-bl-xs pointer-events-none" />
+                  <div className="absolute bottom-2 right-2 w-3.5 h-3.5 border-b-2 border-r-2 border-marigold-400/80 rounded-br-xs pointer-events-none" />
 
-                <p className="text-base sm:text-lg font-devanagari text-blush-600 font-semibold mt-1">
-                  {eventDate.hindiDates}
-                </p>
-
-                {/* Day 1 & Day 2 Elegant Timeline Arrangement */}
-                <div className="mt-6 pt-5 border-t border-blush-200/70 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 text-left">
-                  {/* Day 1 */}
-                  <div className="flex items-center gap-3">
-                    <span className="w-8 h-8 rounded-xl bg-marigold-100 border border-marigold-300 flex items-center justify-center text-xs font-bold font-sans text-marigold-700 shrink-0 shadow-xs">
-                      30
+                  {/* Calendar / Sacred Date Header */}
+                  <div className="flex items-center justify-center gap-1.5 mb-1.5 text-marigold-700">
+                    <Calendar className="w-3.5 h-3.5 text-marigold-600" />
+                    <span className="text-[10px] sm:text-[11px] font-sans font-bold tracking-[0.16em] uppercase">
+                      Save The Sacred Dates
                     </span>
-                    <div>
-                      <p className="text-[10px] font-sans font-bold tracking-wider text-marigold-700 uppercase">
-                        Day 1 · Saturday
-                      </p>
-                      <p className="text-xs sm:text-sm font-serif font-semibold text-charcoal">
-                        Mehendi & Sangeet Night
-                      </p>
-                    </div>
+                    <Calendar className="w-3.5 h-3.5 text-marigold-600" />
                   </div>
 
-                  {/* Subtle Divider */}
-                  <div className="hidden sm:block w-px h-8 bg-blush-200/80" />
+                  {/* Dates in the Middle */}
+                  <h3 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-charcoal tracking-tight leading-tight">
+                    {eventDate.displayDates}
+                  </h3>
 
-                  {/* Day 2 */}
-                  <div className="flex items-center gap-3">
-                    <span className="w-8 h-8 rounded-xl bg-blush-100 border border-blush-300 flex items-center justify-center text-xs font-bold font-sans text-blush-700 shrink-0 shadow-xs">
-                      31
-                    </span>
-                    <div>
-                      <p className="text-[10px] font-sans font-bold tracking-wider text-blush-600 uppercase">
-                        Day 2 · Sunday
-                      </p>
-                      <p className="text-xs sm:text-sm font-serif font-semibold text-charcoal">
-                        Haldi, Wedding & Pheras
-                      </p>
+                  <p className="text-sm sm:text-base font-devanagari text-blush-600 font-semibold mt-1">
+                    {eventDate.hindiDates}
+                  </p>
+
+                  {/* Subtle Divider */}
+                  <div className="my-3 border-t border-blush-100 flex items-center justify-center">
+                    <span className="px-2 -mt-2 bg-white text-[10px] text-blush-400">✧ ❦ ✧</span>
+                  </div>
+
+                  {/* Day 1 & Day 2 Elegant Timeline Arrangement */}
+                  <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5 text-left">
+                    {/* Day 1 */}
+                    <div className="flex items-center gap-2.5">
+                      <span className="w-8 h-8 rounded-xl bg-marigold-100 border border-marigold-300 flex items-center justify-center text-xs font-bold font-sans text-marigold-700 shrink-0 shadow-2xs">
+                        30
+                      </span>
+                      <div>
+                        <p className="text-[10px] font-sans font-bold tracking-wider text-marigold-700 uppercase">
+                          Day 1 · Saturday
+                        </p>
+                        <p className="text-xs sm:text-sm font-serif font-semibold text-charcoal">
+                          Mehendi & Sangeet Night
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Subtle Divider on Desktop */}
+                    <div className="hidden sm:block w-px h-7 bg-blush-200/80" />
+
+                    {/* Day 2 */}
+                    <div className="flex items-center gap-2.5">
+                      <span className="w-8 h-8 rounded-xl bg-blush-100 border border-blush-300 flex items-center justify-center text-xs font-bold font-sans text-blush-700 shrink-0 shadow-2xs">
+                        31
+                      </span>
+                      <div>
+                        <p className="text-[10px] font-sans font-bold tracking-wider text-blush-600 uppercase">
+                          Day 2 · Sunday
+                        </p>
+                        <p className="text-xs sm:text-sm font-serif font-semibold text-charcoal">
+                          Haldi, Wedding & Pheras
+                        </p>
+                      </div>
                     </div>
                   </div>
                 </div>
