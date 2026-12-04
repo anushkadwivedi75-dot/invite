@@ -79,26 +79,58 @@ export const SectionRsvp: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
 
+  const compressImageDataUrl = (dataUrl: string, mimeType: string): Promise<string> => {
+    return new Promise((resolve) => {
+      if (!mimeType.startsWith('image/')) {
+        resolve(dataUrl);
+        return;
+      }
+      const img = new Image();
+      img.onload = () => {
+        const MAX_DIM = 1400;
+        let { width, height } = img;
+        if (width > MAX_DIM || height > MAX_DIM) {
+          const scale = MAX_DIM / Math.max(width, height);
+          width = Math.round(width * scale);
+          height = Math.round(height * scale);
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          resolve(dataUrl);
+          return;
+        }
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL('image/jpeg', 0.84));
+      };
+      img.onerror = () => resolve(dataUrl);
+      img.src = dataUrl;
+    });
+  };
+
   const handleAadharChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setAadharError(null);
     const file = e.target.files?.[0];
     if (!file) return;
 
-    const maxBytes = 6 * 1024 * 1024; // 6 MB limit
+    const maxBytes = 8 * 1024 * 1024; // 8 MB raw limit before smart compression
     if (file.size > maxBytes) {
-      setAadharError('File is too large (max 6 MB). Please upload a smaller image or PDF.');
+      setAadharError('File is too large (max 8 MB). Please upload a smaller image or PDF.');
       return;
     }
 
     const reader = new FileReader();
-    reader.onload = () => {
-      const result = typeof reader.result === 'string' ? reader.result : '';
+    reader.onload = async () => {
+      const rawResult = typeof reader.result === 'string' ? reader.result : '';
+      const optimizedData = await compressImageDataUrl(rawResult, file.type);
       setFormData((prev) => ({
         ...prev,
         aadharFileName: file.name,
         aadharFileSize: file.size,
-        aadharMimeType: file.type,
-        aadharBase64: result,
+        aadharMimeType: file.type.startsWith('image/') ? 'image/jpeg' : file.type,
+        aadharBase64: optimizedData,
       }));
     };
     reader.onerror = () => {
@@ -174,34 +206,52 @@ export const SectionRsvp: React.FC = () => {
       aadharBase64: formData.aadharBase64,
     };
 
-    try {
-      const resp = await fetch('/api/rsvp', {
+    const tasks: Array<Promise<boolean>> = [
+      fetch('/api/rsvp', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
-      });
-      if (resp.ok) {
-        const json = await resp.json();
-        excelOk = Boolean(json?.ok);
-      }
-    } catch {
-      excelOk = false;
-    }
+      })
+        .then(async (resp) => {
+          if (!resp.ok) return false;
+          const json = await resp.json();
+          return Boolean(json?.ok);
+        })
+        .catch(() => false),
+    ];
 
-    // Optional cloud Google Sheet / Drive webhook sync when hosted live online
+    // Send simultaneously to Google Sheets / Drive Web App when configured
     if (rsvpCloudWebhookUrl) {
-      try {
-        await fetch(rsvpCloudWebhookUrl, {
+      tasks.push(
+        fetch(rsvpCloudWebhookUrl, {
           method: 'POST',
-          mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload),
-        });
-        excelOk = true;
-      } catch {
-        // ignore network error
-      }
+        })
+          .then(async (resp) => {
+            if (!resp.ok) return false;
+            const json = await resp.json().catch(() => ({ ok: true }));
+            return Boolean(json?.ok !== false);
+          })
+          .catch(async () => {
+            // Fallback to no-cors fire-and-forget if browser blocks redirect headers
+            try {
+              await fetch(rsvpCloudWebhookUrl, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload),
+              });
+              return true;
+            } catch {
+              return false;
+            }
+          })
+      );
     }
+
+    const results = await Promise.all(tasks);
+    excelOk = results.some(Boolean);
 
     // Store lightweight copy in localStorage (excluding large base64 blob)
     try {

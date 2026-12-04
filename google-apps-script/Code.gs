@@ -3,12 +3,9 @@
  * =========================================================================
  * Vaishali Shukla & Rishabh Agrawal · Jim Corbett 2027
  *
- * Every RSVP submission (ID, Name, Guest Count, Attendance, Sangeet Song,
- * Gift Choice, and Aadhar Card upload) is stored together in this Google Sheet,
- * with uploaded Aadhar cards saved automatically to one Drive folder and
- * linked + previewed directly in each guest's row.
- *
- * Updates existing rows cleanly if a guest clicks "Modify my RSVP details".
+ * IMPORTANT: After pasting or updating Code.gs in Google Apps Script,
+ * click Deploy -> Manage deployments -> Edit (pencil) -> New version -> Deploy
+ * so your Web App URL runs the latest code.
  */
 
 var SHEET_NAME = 'RSVP Guests';
@@ -27,6 +24,12 @@ var HEADERS = [
   'Aadhar Preview',
 ];
 
+function doGet() {
+  return ContentService.createTextOutput(
+    JSON.stringify({ ok: true, message: 'Wedding RSVP Google Sheet Webhook is active.' })
+  ).setMimeType(ContentService.MimeType.JSON);
+}
+
 function doPost(e) {
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -36,6 +39,12 @@ function doPost(e) {
     var payload = JSON.parse(rawBody);
 
     var ss = SpreadsheetApp.getActiveSpreadsheet();
+    if (!ss) {
+      throw new Error(
+        'No active Google Sheet found. Open your Google Sheet -> Extensions -> Apps Script to bind this script.'
+      );
+    }
+
     var sheet = getOrSetupSheet(ss);
 
     var rsvpId = String(payload.id || ('RSVP-' + Date.now())).trim();
@@ -60,7 +69,6 @@ function doPost(e) {
       var saved = saveAadharToDrive(guestName, rsvpId, aadharFileName, aadharBase64);
       driveUrl = saved.url;
       if (saved.isImage && saved.fileId) {
-        // Inline thumbnail right inside the Google Sheet cell
         previewFormula = '=IMAGE("https://drive.google.com/uc?export=view&id=' + saved.fileId + '", 1)';
       }
     }
@@ -78,7 +86,6 @@ function doPost(e) {
       }
     }
 
-    // Preserve previous Drive link & preview if modifying details without re-uploading Aadhar
     if (existingRowIndex > 0 && !driveUrl) {
       driveUrl = sheet.getRange(existingRowIndex, 9).getValue();
       previewFormula = sheet.getRange(existingRowIndex, 10).getFormula() || '';
@@ -126,10 +133,16 @@ function doPost(e) {
 function getOrSetupSheet(ss) {
   var sheet = ss.getSheetByName(SHEET_NAME);
   if (!sheet) {
-    sheet = ss.insertSheet(SHEET_NAME);
+    // If default Sheet1 is blank, rename it cleanly so rows appear on the first visible tab!
+    var firstSheet = ss.getSheets()[0];
+    if (firstSheet && firstSheet.getLastRow() === 0) {
+      firstSheet.setName(SHEET_NAME);
+      sheet = firstSheet;
+    } else {
+      sheet = ss.insertSheet(SHEET_NAME);
+    }
   }
 
-  // Initialize formatted header row if sheet is blank
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(HEADERS);
     var headerRange = sheet.getRange(1, 1, 1, HEADERS.length);
@@ -174,7 +187,6 @@ function saveAadharToDrive(guestName, rsvpId, origFileName, dataUrlOrBase64) {
   var blob = Utilities.newBlob(bytes, mime, finalName);
   var file = folder.createFile(blob);
 
-  // Anyone with the Google Sheet link can view the uploaded Aadhar document
   file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
 
   return {
