@@ -464,6 +464,56 @@ export const WEDDING_DATA = {
     writtenAndProducedBy: "Vaishali Shukla & Rishabh Agrawal",
     specialThanks: "The Kumaon mountains, endless cups of tea, and everyone who traveled to be with us",
   },
+
+  // Official Wedding Party WhatsApp Group (Shown right after RSVP submission)
+  whatsappPartyGroup: {
+    url: "https://chat.whatsapp.com/CerSXe82r0x1BEVVh2cAqb?s=cl&p=i&iam=2",
+    title: "Join the Wedding Party!",
+    description: "Hop into our official WhatsApp wedding crew for baraat timing alerts, Delhi-to-Corbett carpools, Sangeet dance updates & mountain weather cues!",
+  },
+
+  // =========================================================================
+  // EDIT YOUR QUIRKY GIFT OPTIONS HERE
+  // Add, remove, or customize items in this list to update the Gift Wishlist
+  // shown inside the "I'm Coming!" RSVP card.
+  // =========================================================================
+  giftWishlist: [
+    {
+      id: "chai-stash",
+      label: "A Lifetime Supply of Darjeeling & Adrak Chai",
+      quirkyNote: "Scientifically proven fuel behind 80% of our happiest mornings",
+    },
+    {
+      id: "carvaan-speaker",
+      label: "Bluetooth Speaker / Saregama Carvaan",
+      quirkyNote: "So Rishabh finally retires his solo bathroom acoustics",
+    },
+    {
+      id: "espresso-brew",
+      label: "Fancy Coffee Maker / Pour-Over Kit",
+      quirkyNote: "Strictly for preventing post-trek grumpy moods",
+    },
+    {
+      id: "honeymoon-upgrade",
+      label: "Honeymoon Flight / Mountain Spa Upgrade Fund",
+      quirkyNote: "Comes with 17 blurry celebratory selfies sent directly to you",
+    },
+    {
+      id: "brass-decor",
+      label: "Aesthetic Brass Lamps & Cozy Home Decor",
+      quirkyNote: "Pre-cleared by Vaishali's sacred Pinterest board",
+    },
+    {
+      id: "shagun-envelope",
+      label: "Classic Crisp Shagun (Zero Wrapping Paper)",
+      quirkyNote: "Light on luggage, heavy on love & convenience 💸",
+    },
+    {
+      id: "dance-moves-only",
+      label: "No Boxed Gifts — Just Your Best Sangeet Dance Moves!",
+      quirkyNote: "Mandatory baraat energy & loud hoots required at no extra cost",
+    },
+  ],
 };
 
 export type WeddingConfigType = typeof WEDDING_DATA;

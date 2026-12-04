@@ -1,9 +1,97 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import path from 'path';
+import path from 'node:path';
+import fs from 'node:fs';
+import {
+  initializeExcelWorkbook,
+  upsertRsvpEntry,
+  loadRsvpRows,
+  buildXlsxBuffer,
+  EXCEL_OUTPUT_PATH,
+} from './server/rsvpExcelStore.mjs';
+
+function attachRsvpApiMiddleware(server) {
+  initializeExcelWorkbook();
+
+  server.middlewares.use('/api/rsvp/export', (req, res, next) => {
+    if (req.method !== 'GET') return next();
+    try {
+      const buf = fs.existsSync(EXCEL_OUTPUT_PATH)
+        ? fs.readFileSync(EXCEL_OUTPUT_PATH)
+        : buildXlsxBuffer(loadRsvpRows());
+      res.statusCode = 200;
+      res.setHeader(
+        'Content-Type',
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+      );
+      res.setHeader(
+        'Content-Disposition',
+        'attachment; filename="rsvp-responses.xlsx"'
+      );
+      res.end(buf);
+    } catch (err) {
+      res.statusCode = 500;
+      res.end(JSON.stringify({ ok: false, error: String(err) }));
+    }
+  });
+
+  server.middlewares.use('/api/rsvp', (req, res, next) => {
+    if (req.method === 'GET') {
+      res.statusCode = 200;
+      res.setHeader('Content-Type', 'application/json');
+      res.end(JSON.stringify({ ok: true, count: loadRsvpRows().length }));
+      return;
+    }
+
+    if (req.method !== 'POST') return next();
+
+    const chunks = [];
+    let totalBytes = 0;
+    const MAX_BYTES = 12 * 1024 * 1024; // 12MB cap for Aadhar image/PDF upload
+
+    req.on('data', (chunk) => {
+      totalBytes += chunk.length;
+      if (totalBytes <= MAX_BYTES) {
+        chunks.push(chunk);
+      }
+    });
+
+    req.on('end', () => {
+      if (totalBytes > MAX_BYTES) {
+        res.statusCode = 413;
+        res.setHeader('Content-Type', 'application/json');
+        res.end(JSON.stringify({ ok: false, error: 'Uploaded file is too large (max 8MB).' }));
+        return;
+      }
+
+      try {
+        const body = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+        const result = upsertRsvpEntry(body);
+        res.statusCode = 200;
+        res.setHeader('Content-Type', 'application/json');
+        res.end(JSON.stringify({ ok: true, ...result }));
+      } catch (err) {
+        res.statusCode = 400;
+        res.setHeader('Content-Type', 'application/json');
+        res.end(JSON.stringify({ ok: false, error: String(err) }));
+      }
+    });
+  });
+}
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      name: 'rsvp-excel-persistence',
+      configureServer(server) {
+        attachRsvpApiMiddleware(server);
+      },
+      configurePreviewServer(server) {
+        attachRsvpApiMiddleware(server);
+      },
+    },
+  ],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
