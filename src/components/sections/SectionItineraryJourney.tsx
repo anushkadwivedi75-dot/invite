@@ -12,6 +12,7 @@ import {
   MapPin,
   Sparkles,
   Shirt,
+  Gem,
 } from 'lucide-react';
 import { GlideIn } from '@/components/animations/GlideIn';
 
@@ -19,6 +20,8 @@ const getCeremonyIcon = (iconName: string) => {
   switch (iconName) {
     case 'Flower2':
       return <Flower2 className="w-4 h-4 text-emerald-700" />;
+    case 'Gem':
+      return <Gem className="w-4 h-4 text-blush-600" />;
     case 'Music':
       return <Music className="w-4 h-4 text-purple-700" />;
     case 'Sun':
@@ -72,11 +75,12 @@ const DENSE_VINE_FLOWER_NODES: VineFlowerNode[] = [
 
 // Event reveal milestones along the scroll journey
 const EVENT_THRESHOLDS: Record<string, number> = {
-  'day-1-mehendi': 0.06,
-  'day-1-sangeet': 0.25,
-  'day-2-haldi': 0.46,
-  'day-2-wedding': 0.67,
-  'day-2-pheras': 0.85,
+  'day-1-mehendi': 0.05,
+  'day-1-godsagai': 0.21,
+  'day-1-sangeet': 0.37,
+  'day-2-haldi': 0.54,
+  'day-2-wedding': 0.71,
+  'day-2-pheras': 0.87,
 };
 
 interface PathSample {
@@ -263,8 +267,8 @@ export const SectionItineraryJourney: React.FC = () => {
     };
   }, [smoothProgress, sampleActiveSvgPath, applyCursorFrame]);
 
-  const leftEvents = [itinerary[0], itinerary[2], itinerary[4]].filter(Boolean);
-  const rightEvents = [itinerary[1], itinerary[3]].filter(Boolean);
+  const leftEvents = itinerary.filter((_, idx) => idx % 2 === 0);
+  const rightEvents = itinerary.filter((_, idx) => idx % 2 === 1);
 
   // Stable-height Event Card: zero h-0 height collapse means timelineRef NEVER jumps while scrolling!
   const renderEventCard = (ceremony: typeof itinerary[0]) => {

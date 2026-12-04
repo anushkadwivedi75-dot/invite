@@ -178,7 +178,7 @@ export const WEDDING_DATA = {
     ],
   },
 
-  // Multi-Event Schedule (5 Ceremonies in requested chronological order)
+  // Multi-Event Schedule (6 Ceremonies in requested chronological order)
   itinerary: [
     {
       id: "day-1-mehendi",
@@ -195,6 +195,23 @@ export const WEDDING_DATA = {
       themeColor: "from-emerald-100 via-teal-50 to-amber-100 border-emerald-300",
       icon: "Flower2",
       vibes: ["Organic Henna", "Pahadi Dholak", "Chaat Counter", "Nimbu Shikanji"],
+      watercolorGraphicUrl: null as string | null,
+    },
+    {
+      id: "day-1-godsagai",
+      dayNumber: "Day 01",
+      dayDate: "Saturday, 30th January 2027",
+      name: "Godsagai",
+      subTitle: "Sacred Sagan, Tilak Blessings & Ring Exchange",
+      hindiTitle: "गोद सगाई उत्सव",
+      date: "30 Jan 2027",
+      time: "03:30 PM onwards",
+      venueArea: "Heritage Verandah & Courtyard Pavilion",
+      dressCode: "Festive Traditional Silks, Kurta Sets & Sarees in Warm Pastels",
+      description: "An auspicious afternoon ceremony of sacred tilak, heartfelt family blessings, traditional gifts, and ring exchange as both families formally celebrate our bond before dusk.",
+      themeColor: "from-blush-100 via-cream-50 to-marigold-100 border-blush-300",
+      icon: "Gem",
+      vibes: ["Tilak & Aarti", "Ring Exchange", "Family Blessings", "Kumaoni Sweets"],
       watercolorGraphicUrl: null as string | null,
     },
     {
