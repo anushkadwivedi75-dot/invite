@@ -53,7 +53,7 @@ const getInitialRsvpId = () => {
 };
 
 export const SectionRsvp: React.FC = () => {
-  const { giftWishlist, whatsappPartyGroup } = WEDDING_DATA;
+  const { giftWishlist, whatsappPartyGroup, rsvpCloudWebhookUrl } = WEDDING_DATA;
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
@@ -163,28 +163,44 @@ export const SectionRsvp: React.FC = () => {
       .join(' | ');
 
     let excelOk = false;
+    const payload = {
+      id: formData.id,
+      guestName: formData.guestName,
+      guestCount: formData.guestCount,
+      attendance: formData.attendance,
+      songRequest: formData.songRequest,
+      giftSelection: combinedGiftSelection,
+      aadharFileName: formData.aadharFileName,
+      aadharBase64: formData.aadharBase64,
+    };
+
     try {
       const resp = await fetch('/api/rsvp', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          id: formData.id,
-          guestName: formData.guestName,
-          guestCount: formData.guestCount,
-          attendance: formData.attendance,
-          songRequest: formData.songRequest,
-          giftSelection: combinedGiftSelection,
-          aadharFileName: formData.aadharFileName,
-          aadharBase64: formData.aadharBase64,
-        }),
+        body: JSON.stringify(payload),
       });
       if (resp.ok) {
         const json = await resp.json();
         excelOk = Boolean(json?.ok);
       }
     } catch {
-      // Fallback gracefully when served statically without Vite Node server
       excelOk = false;
+    }
+
+    // Optional cloud Google Sheet / Drive webhook sync when hosted live online
+    if (rsvpCloudWebhookUrl) {
+      try {
+        await fetch(rsvpCloudWebhookUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+        });
+        excelOk = true;
+      } catch {
+        // ignore network error
+      }
     }
 
     // Store lightweight copy in localStorage (excluding large base64 blob)
@@ -266,7 +282,7 @@ export const SectionRsvp: React.FC = () => {
                 {syncedToExcel && (
                   <p className="mt-2 text-[11px] font-sans font-semibold text-emerald-700 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200">
                     <ShieldCheck className="w-3.5 h-3.5" />
-                    <span>Details & Aadhar saved live to our wedding Excel sheet</span>
+                    <span>RSVP &amp; check-in KYC details recorded</span>
                   </p>
                 )}
 

@@ -131,13 +131,13 @@ export const WEDDING_DATA = {
   mediaPlaceholders: {
     heroMountainIllustration: null as string | null, // e.g. "/images/hero-jharokha-mountain.png"
     heroMountainIllustrationLabel: "[PLACEHOLDER: Vaishali & Rishabh Hero Mountain Illustration inside Floral Jharokha]",
-    
+
     couplePortraitAttire: null as string | null, // e.g. "/images/couple-pahadi-attire.png"
     couplePortraitAttireLabel: "[PLACEHOLDER: Vaishali & Rishabh in North Indian Wedding Attire]",
-    
+
     mascotPetIllustration: null as string | null, // e.g. "/images/mountain-mascot-pet.png"
     mascotPetIllustrationLabel: "[PLACEHOLDER: Mountain Mascot / Family Pet (Gaddi Dog / Mountain Cat) Illustration]",
-    
+
     closingSunsetMandap: null as string | null, // e.g. "/images/closing-sunset-mandap.png"
     closingSunsetMandapLabel: "[PLACEHOLDER: Closing Sunset Mandap Illustration in the Kumaon Hills]",
 
@@ -464,6 +464,10 @@ export const WEDDING_DATA = {
     writtenAndProducedBy: "Vaishali Shukla & Rishabh Agrawal",
     specialThanks: "The Kumaon mountains, endless cups of tea, and everyone who traveled to be with us",
   },
+
+  // Optional: Google Apps Script / Cloud Webhook URL for saving RSVPs (with Aadhar) into a live Google Sheet
+  // when hosted online (Vercel/Netlify). Leave blank when running locally with built-in Excel sync.
+  rsvpCloudWebhookUrl: "https://script.google.com/macros/s/AKfycby-u4C1YpD6rBHWacXqlXxo2ewr1SQ_5UHXsvWaMt5qHpDtqH0AS2GNFls7EKlOF61k/exec" as string,
 
   // Official Wedding Party WhatsApp Group (Shown right after RSVP submission)
   whatsappPartyGroup: {

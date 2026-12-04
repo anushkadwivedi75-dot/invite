@@ -16,9 +16,9 @@ function attachRsvpApiMiddleware(server) {
   server.middlewares.use('/api/rsvp/export', (req, res, next) => {
     if (req.method !== 'GET') return next();
     try {
-      const buf = fs.existsSync(EXCEL_OUTPUT_PATH)
-        ? fs.readFileSync(EXCEL_OUTPUT_PATH)
-        : buildXlsxBuffer(loadRsvpRows());
+      // Always generate directly from latest canonical JSON store so exports are 100% up-to-date
+      // even if rsvp-responses.xlsx is currently open & locked in desktop Excel
+      const buf = buildXlsxBuffer(loadRsvpRows());
       res.statusCode = 200;
       res.setHeader(
         'Content-Type',
@@ -56,7 +56,7 @@ function attachRsvpApiMiddleware(server) {
       }
     });
 
-    req.on('end', () => {
+    req.on('end', async () => {
       if (totalBytes > MAX_BYTES) {
         res.statusCode = 413;
         res.setHeader('Content-Type', 'application/json');
@@ -66,7 +66,7 @@ function attachRsvpApiMiddleware(server) {
 
       try {
         const body = JSON.parse(Buffer.concat(chunks).toString('utf8'));
-        const result = upsertRsvpEntry(body);
+        const result = await upsertRsvpEntry(body);
         res.statusCode = 200;
         res.setHeader('Content-Type', 'application/json');
         res.end(JSON.stringify({ ok: true, ...result }));

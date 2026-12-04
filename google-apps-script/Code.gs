@@ -1,0 +1,192 @@
+/**
+ * ALL-IN-ONE WEDDING RSVP + AADHAR STORAGE (Google Sheets + Google Drive)
+ * =========================================================================
+ * Vaishali Shukla & Rishabh Agrawal · Jim Corbett 2027
+ *
+ * Every RSVP submission (ID, Name, Guest Count, Attendance, Sangeet Song,
+ * Gift Choice, and Aadhar Card upload) is stored together in this Google Sheet,
+ * with uploaded Aadhar cards saved automatically to one Drive folder and
+ * linked + previewed directly in each guest's row.
+ *
+ * Updates existing rows cleanly if a guest clicks "Modify my RSVP details".
+ */
+
+var SHEET_NAME = 'RSVP Guests';
+var AADHAR_FOLDER_NAME = 'Vaishali & Rishabh RSVP Aadhar Cards';
+
+var HEADERS = [
+  'RSVP ID',
+  'Submitted / Updated At',
+  'Guest / Family Name',
+  'Guest Count',
+  'Ceremony Attendance',
+  'Sangeet Song Request',
+  'Gift Choice / Wishlist',
+  'Aadhar File Name',
+  'Aadhar Card Link',
+  'Aadhar Preview',
+];
+
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+
+  try {
+    var rawBody = e && e.postData && e.postData.contents ? e.postData.contents : '{}';
+    var payload = JSON.parse(rawBody);
+
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = getOrSetupSheet(ss);
+
+    var rsvpId = String(payload.id || ('RSVP-' + Date.now())).trim();
+    var guestName = String(payload.guestName || 'Guest').trim();
+    var guestCount = Number(payload.guestCount || 1);
+    var attendance = formatAttendance(payload.attendance);
+    var songRequest = String(payload.songRequest || '-').trim() || '-';
+    var giftSelection = String(payload.giftSelection || 'Surprise / Just Blessings').trim();
+    var aadharFileName = String(payload.aadharFileName || '').trim();
+    var aadharBase64 = String(payload.aadharBase64 || '').trim();
+
+    var timestamp = Utilities.formatDate(
+      new Date(),
+      'Asia/Kolkata',
+      'dd MMM yyyy, hh:mm a'
+    );
+
+    // Save uploaded Aadhar Card to Google Drive folder if present
+    var driveUrl = '';
+    var previewFormula = '';
+    if (aadharBase64) {
+      var saved = saveAadharToDrive(guestName, rsvpId, aadharFileName, aadharBase64);
+      driveUrl = saved.url;
+      if (saved.isImage && saved.fileId) {
+        // Inline thumbnail right inside the Google Sheet cell
+        previewFormula = '=IMAGE("https://drive.google.com/uc?export=view&id=' + saved.fileId + '", 1)';
+      }
+    }
+
+    // Check if this RSVP ID already exists (so "Modify RSVP" updates instead of duplicating)
+    var lastRow = sheet.getLastRow();
+    var existingRowIndex = -1;
+    if (lastRow >= 2) {
+      var idValues = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
+      for (var i = 0; i < idValues.length; i++) {
+        if (String(idValues[i][0]).trim() === rsvpId) {
+          existingRowIndex = i + 2;
+          break;
+        }
+      }
+    }
+
+    // Preserve previous Drive link & preview if modifying details without re-uploading Aadhar
+    if (existingRowIndex > 0 && !driveUrl) {
+      driveUrl = sheet.getRange(existingRowIndex, 9).getValue();
+      previewFormula = sheet.getRange(existingRowIndex, 10).getFormula() || '';
+      if (!aadharFileName) {
+        aadharFileName = sheet.getRange(existingRowIndex, 8).getValue();
+      }
+    }
+
+    var rowValues = [
+      rsvpId,
+      timestamp,
+      guestName,
+      guestCount,
+      attendance,
+      songRequest,
+      giftSelection,
+      aadharFileName || 'Not attached',
+      driveUrl || '-',
+      previewFormula || (driveUrl ? 'PDF / Document (Click Link)' : '-'),
+    ];
+
+    var targetRow = existingRowIndex > 0 ? existingRowIndex : lastRow + 1;
+    sheet.getRange(targetRow, 1, 1, HEADERS.length).setValues([rowValues]);
+
+    if (previewFormula) {
+      sheet.setRowHeight(targetRow, 95);
+    } else {
+      sheet.setRowHeight(targetRow, 28);
+    }
+
+    sheet.getRange(targetRow, 1, 1, HEADERS.length).setVerticalAlignment('middle').setWrap(true);
+
+    return ContentService.createTextOutput(
+      JSON.stringify({ ok: true, id: rsvpId, row: targetRow, driveUrl: driveUrl })
+    ).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(
+      JSON.stringify({ ok: false, error: String(err) })
+    ).setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function getOrSetupSheet(ss) {
+  var sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
+  }
+
+  // Initialize formatted header row if sheet is blank
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(HEADERS);
+    var headerRange = sheet.getRange(1, 1, 1, HEADERS.length);
+    headerRange
+      .setBackground('#992B50')
+      .setFontColor('#FFFFFF')
+      .setFontWeight('bold')
+      .setHorizontalAlignment('center')
+      .setVerticalAlignment('middle');
+    sheet.setRowHeight(1, 32);
+    sheet.setFrozenRows(1);
+
+    var widths = [130, 165, 190, 100, 210, 200, 250, 180, 260, 160];
+    for (var c = 0; c < widths.length; c++) {
+      sheet.setColumnWidth(c + 1, widths[c]);
+    }
+  }
+
+  return sheet;
+}
+
+function saveAadharToDrive(guestName, rsvpId, origFileName, dataUrlOrBase64) {
+  var folderIter = DriveApp.getFoldersByName(AADHAR_FOLDER_NAME);
+  var folder = folderIter.hasNext()
+    ? folderIter.next()
+    : DriveApp.createFolder(AADHAR_FOLDER_NAME);
+
+  var mime = 'image/jpeg';
+  var base64Data = dataUrlOrBase64;
+  var match = dataUrlOrBase64.match(/^data:([^;]+);base64,(.+)$/);
+  if (match) {
+    mime = match[1];
+    base64Data = match[2];
+  }
+
+  var safeName = guestName.replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_|_$/g, '') || 'Guest';
+  var extMatch = origFileName.match(/\.[a-zA-Z0-9]+$/);
+  var ext = extMatch ? extMatch[0] : (mime === 'application/pdf' ? '.pdf' : '.jpg');
+  var finalName = safeName + '_' + rsvpId + ext;
+
+  var bytes = Utilities.base64Decode(base64Data);
+  var blob = Utilities.newBlob(bytes, mime, finalName);
+  var file = folder.createFile(blob);
+
+  // Anyone with the Google Sheet link can view the uploaded Aadhar document
+  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+
+  return {
+    fileId: file.getId(),
+    url: file.getUrl(),
+    isImage: mime.indexOf('image/') === 0,
+  };
+}
+
+function formatAttendance(val) {
+  if (val === 'both') return 'Both Days (30th & 31st Jan)';
+  if (val === 'day1') return 'Day 1 Only (Mehendi & Sangeet)';
+  if (val === 'day2') return 'Day 2 Only (Wedding & Pheras)';
+  return String(val || '');
+}
