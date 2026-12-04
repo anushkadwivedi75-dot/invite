@@ -201,7 +201,7 @@ export const WEDDING_DATA = {
       id: "day-1-godsagai",
       dayNumber: "Day 01",
       dayDate: "Saturday, 30th January 2027",
-      name: "Godsagai",
+      name: "God-Sagai Ceremony",
       subTitle: "Sacred Sagan, Tilak Blessings & Ring Exchange",
       hindiTitle: "गोद सगाई उत्सव",
       date: "30 Jan 2027",
