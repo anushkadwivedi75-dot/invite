@@ -9,7 +9,6 @@ import {
   Crown,
   Heart,
   Clock,
-  MapPin,
   Sparkles,
   Shirt,
   Gem,
@@ -303,16 +302,11 @@ export const SectionItineraryJourney: React.FC = () => {
               isRevealed ? 'opacity-100' : 'opacity-40 select-none'
             }`}
           >
-            {/* Top Header: Day, Date & Sacred Milestone Indicator */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-blush-100/80 pb-2.5 mb-3.5">
+            {/* Top Header: Day & Date */}
+            <div className="flex items-center justify-between border-b border-blush-100/80 pb-2.5 mb-3.5">
               <span className="text-[10px] sm:text-xs font-sans font-bold tracking-wider sm:tracking-widest uppercase text-marigold-700 flex items-center gap-1.5">
                 <span className={`w-2 h-2 rounded-full shrink-0 ${isRevealed ? 'bg-marigold-500 animate-pulse' : 'bg-charcoal-muted/40'}`} />
                 <span>{ceremony.dayDate} · {ceremony.dayNumber}</span>
-              </span>
-
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blush-50 border border-blush-200 text-[10px] sm:text-[11px] font-sans font-bold text-blush-700 uppercase">
-                <Sparkles className="w-3 h-3 text-marigold-500 shrink-0" />
-                <span>{ceremony.hindiTitle}</span>
               </span>
             </div>
 
@@ -338,21 +332,13 @@ export const SectionItineraryJourney: React.FC = () => {
               "{ceremony.subTitle}"
             </p>
 
-            {/* Timings & Courtyard */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-2 mb-3.5 text-xs font-sans">
-              <div className="flex items-center gap-2 p-2 rounded-xl bg-cream-50 border border-marigold-200/60 shadow-sm">
+            {/* Timing */}
+            <div className="mb-3.5 text-xs font-sans">
+              <div className="flex items-center gap-2 p-2.5 rounded-xl bg-cream-50 border border-marigold-200/60 shadow-sm">
                 <Clock className="w-3.5 h-3.5 text-marigold-600 shrink-0" />
                 <div className="min-w-0">
                   <span className="font-bold text-charcoal block text-[10px] uppercase tracking-wider">Timing</span>
                   <span className="text-charcoal-muted text-[11px] font-medium block">{ceremony.time}</span>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2 p-2 rounded-xl bg-cream-50 border border-blush-200/60 shadow-sm">
-                <MapPin className="w-3.5 h-3.5 text-blush-500 shrink-0" />
-                <div className="min-w-0">
-                  <span className="font-bold text-charcoal block text-[10px] uppercase tracking-wider">Courtyard</span>
-                  <span className="text-charcoal-muted text-[11px] font-medium leading-snug block">{ceremony.venueArea}</span>
                 </div>
               </div>
             </div>
@@ -371,37 +357,25 @@ export const SectionItineraryJourney: React.FC = () => {
               {ceremony.description}
             </p>
 
-            {/* Watercolor Graphic Slot */}
-            <div className="rounded-2xl overflow-hidden border-2 border-dashed border-marigold-300/80 bg-gradient-to-br from-blush-50/80 via-cream-50 to-amber-50/80 p-3 sm:p-4 text-center relative shadow-inner mb-3">
+            {/* Spacious Watercolor Animation Slot */}
+            <div className="rounded-2xl overflow-hidden border-2 border-dashed border-marigold-300/80 bg-gradient-to-br from-blush-50/80 via-cream-50 to-amber-50/80 p-4 sm:p-6 text-center relative shadow-inner">
               {ceremony.watercolorGraphicUrl ? (
                 <img
                   src={ceremony.watercolorGraphicUrl}
                   alt={`${ceremony.name} Watercolor Graphic`}
-                  className="w-full h-32 sm:h-40 object-cover rounded-xl"
+                  className="w-full h-44 sm:h-52 object-cover rounded-xl"
                 />
               ) : (
-                <div className="flex flex-col items-center justify-center py-2">
-                  <span className="text-2xl mb-1">🌸</span>
+                <div className="flex flex-col items-center justify-center min-h-[140px] sm:min-h-[165px]">
+                  <span className="text-3xl mb-1.5">🌸</span>
                   <p className="text-xs font-sans font-bold text-charcoal tracking-wider uppercase">
                     [Watercolor {ceremony.name} Slot]
                   </p>
-                  <p className="text-[10px] font-serif italic text-charcoal-muted mt-0.5 max-w-xs">
-                    Custom watercolor animation ready
+                  <p className="text-[11px] font-serif italic text-charcoal-muted mt-1 max-w-xs">
+                    Custom watercolor animation space ready
                   </p>
                 </div>
               )}
-            </div>
-
-            {/* Vibes Tags */}
-            <div className="flex flex-wrap gap-1.5 pt-2.5 border-t border-blush-100">
-              {ceremony.vibes.map((vibe, vIdx) => (
-                <span
-                  key={vIdx}
-                  className="px-2.5 py-0.5 rounded-full bg-cream-100 text-[10px] font-sans font-medium text-charcoal-soft border border-marigold-200/50"
-                >
-                  ✨ {vibe}
-                </span>
-              ))}
             </div>
           </div>
         </div>
