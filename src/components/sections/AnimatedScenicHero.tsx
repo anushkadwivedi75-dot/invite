@@ -47,6 +47,19 @@ export const AnimatedScenicHero: React.FC<AnimatedScenicHeroProps> = ({ onExplor
     return () => clearTimeout(startTimer);
   }, [totalTypingSteps]);
 
+  // Ensure smooth video playback on mobile Safari/Chrome where autoplay can stall
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    vid.muted = true;
+    const playPromise = vid.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        // Autoplay restricted (e.g., iOS Low Power Mode); poster frame stays visible cleanly
+      });
+    }
+  }, []);
+
   const handleExploreClick = () => {
     if (!audioEngine.getIsPlaying()) {
       audioEngine.play();
@@ -73,26 +86,32 @@ export const AnimatedScenicHero: React.FC<AnimatedScenicHeroProps> = ({ onExplor
   return (
     <section
       id="scenic-hero"
-      className="relative w-full h-[100dvh] min-h-[580px] overflow-hidden select-none bg-[#FDF8F3] flex flex-col items-center justify-center py-6 sm:py-10 md:py-14"
+      className="relative w-full h-[100dvh] min-h-[580px] overflow-hidden select-none bg-[#FDF8F3] flex flex-col items-center justify-start pt-10 sm:pt-14 lg:justify-center lg:py-10"
     >
       {/* =========================================================================
           BACKGROUND ANIMATED VIDEO (100% Native Sharpness, Zero Cuts/Jumps)
-          Bottom 6% is naturally clipped by the viewport overflow boundary to
-          fully push the Gemini watermark off-screen without any visible patch or blur.
+          - Desktop (lg+): Full-bleed edge-to-edge backdrop with bottom 6% watermark clipped.
+          - Mobile & Portrait Tablet (< lg): Anchored cleanly to the lower scenic horizon with
+            a soft feather blend into #FDF8F3 above, preserving the palace architecture, gardens,
+            and side chhatris without extreme horizontal cropping (while still clipping watermark).
           ========================================================================= */}
-      <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none">
+      <div className="absolute inset-x-0 bottom-0 h-[43dvh] sm:h-[49dvh] lg:inset-0 lg:h-full w-full overflow-hidden pointer-events-none">
+        {/* Soft upper sky feather fade on mobile/tablet so video dissolves seamlessly into #FDF8F3 */}
+        <div className="lg:hidden absolute top-0 inset-x-0 h-20 sm:h-28 bg-gradient-to-b from-[#FDF8F3] via-[#FDF8F3]/80 to-transparent z-10 pointer-events-none" />
         <video
           ref={videoRef}
           src="/videos/hero-intro.mp4"
+          poster="/images/hero-scenic-master.webp"
           autoPlay
           muted
           playsInline
+          preload="auto"
           onEnded={() => {
             if (videoRef.current) {
               videoRef.current.pause();
             }
           }}
-          className="w-full h-[106%] object-cover object-top"
+          className="w-full h-[108%] lg:h-[106%] object-cover object-top"
         />
       </div>
 

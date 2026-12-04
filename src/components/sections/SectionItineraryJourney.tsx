@@ -78,16 +78,17 @@ const EVENT_THRESHOLDS: Record<string, number> = {
 
 export const SectionItineraryJourney: React.FC = () => {
   const { itinerary } = WEDDING_DATA;
-  const containerRef = useRef<HTMLDivElement>(null);
+  const timelineRef = useRef<HTMLDivElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
+  const mobilePathRef = useRef<SVGPathElement>(null);
 
   // Set of unlocked event IDs (starts with Mehendi unlocked for instant warm welcome)
   const [revealedIds, setRevealedIds] = useState<Set<string>>(new Set(['day-1-mehendi']));
 
-  // Paced, extended scroll range across the generous journey
+  // Synchronized scroll range calibrated directly to the timeline tracks (both mobile & desktop)
   const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start 70%', 'end 15%'],
+    target: timelineRef,
+    offset: ['start 65%', 'end 75%'],
   });
 
   // Sophisticated physics spring for slow, fluid, stately lotus gliding
@@ -136,39 +137,53 @@ export const SectionItineraryJourney: React.FC = () => {
     });
   };
 
-  // Monitor scroll progress to update cursor position & reveal upcoming events smoothly
+  // Monitor scroll progress to update cursor position along active SVG path (mobile or desktop)
   useEffect(() => {
-    const unsubscribe = smoothProgress.on('change', (latest) => {
+    const updateAlongPath = (latest: number) => {
       setCurrentProgress(latest);
 
-      // 1. Calculate lotus cursor coordinates along SVG path
-      if (pathRef.current) {
+      const isDesktop = window.innerWidth >= 768;
+      const activePath = isDesktop ? pathRef.current : mobilePathRef.current;
+
+      if (activePath) {
         try {
-          const totalLen = pathRef.current.getTotalLength();
-          const targetLen = Math.min(Math.max(latest, 0.01), 0.99) * totalLen;
-          const pt = pathRef.current.getPointAtLength(targetLen);
+          const totalLen = activePath.getTotalLength();
+          if (totalLen > 0) {
+            const targetLen = Math.min(Math.max(latest, 0.01), 0.99) * totalLen;
+            const pt = activePath.getPointAtLength(targetLen);
 
-          // Stop active vine stroke 36px before cursor center so NO green line touches or pokes past petals
-          setVineDrawLength(Math.max(0, targetLen - 36));
+            // Stop active vine stroke cleanly behind cursor so NO green stem peeks through petals
+            setVineDrawLength(Math.max(0, targetLen - (isDesktop ? 36 : 24)));
 
-          // Convert viewBox (0 0 200 1850) coordinates to percentages
-          setCursorPos({
-            x: (pt.x / 200) * 100,
-            y: (pt.y / 1850) * 100,
-          });
+            // Convert viewBox (0 0 200 1850) coordinates to percentages
+            setCursorPos({
+              x: (pt.x / 200) * 100,
+              y: (pt.y / 1850) * 100,
+            });
+          }
         } catch {}
       }
 
-      // 2. Check event reveal thresholds automatically on scroll
+      // Check event reveal thresholds automatically on scroll
       Object.entries(EVENT_THRESHOLDS).forEach(([eventId, threshold]) => {
-        if (latest >= threshold && !revealedIds.has(eventId)) {
+        if (latest >= threshold) {
           revealEvent(eventId, true);
         }
       });
-    });
+    };
 
-    return () => unsubscribe();
-  }, [smoothProgress, revealedIds]);
+    // Sync initial cursor coordinates immediately on mount & resize
+    updateAlongPath(smoothProgress.get());
+    const handleResize = () => updateAlongPath(smoothProgress.get());
+    window.addEventListener('resize', handleResize);
+
+    const unsubscribe = smoothProgress.on('change', updateAlongPath);
+
+    return () => {
+      unsubscribe();
+      window.removeEventListener('resize', handleResize);
+    };
+  }, [smoothProgress]);
 
   // Separate events for desktop staggered 2-column layout:
   // Left: Event 1 (Mehendi), Event 3 (Haldi), Event 5 (Pheras)
@@ -325,7 +340,6 @@ export const SectionItineraryJourney: React.FC = () => {
   return (
     <section
       id="itinerary"
-      ref={containerRef}
       className="py-20 md:py-32 px-3 sm:px-6 md:px-8 bg-gradient-to-b from-cream-100 via-blush-50/35 to-cream-100 relative overflow-hidden"
     >
       {/* Background floral ambience */}
@@ -350,6 +364,9 @@ export const SectionItineraryJourney: React.FC = () => {
             </p>
           </GlideIn>
         </div>
+
+        {/* Shared Scroll Target Wrapper for Synchronized Mobile & Desktop Vine Progress */}
+        <div ref={timelineRef} className="relative">
 
         {/* =========================================================================
             TABLET & DESKTOP STAGGERED FORMATION (Left Col, Center Serpentine Lotus Vine, Right Col)
@@ -471,66 +488,123 @@ export const SectionItineraryJourney: React.FC = () => {
         </div>
 
         {/* =========================================================================
-            MOBILE LAYOUT (Scroll-tracked Vine, Traveling Lotus Cursor & Guaranteed Reveal)
+            MOBILE LAYOUT (Real Serpentine Lotus Vine Rail + Blooming Flowers + Traveling Lotus Cursor)
             ========================================================================= */}
-        <div className="md:hidden relative space-y-12 pl-1">
-          {/* Background Dashed Gold Guide Line */}
-          <div className="absolute top-6 bottom-6 left-4 -translate-x-1/2 w-[3px] border-l-[3px] border-dotted border-marigold-400/40 pointer-events-none" />
-
-          {/* Active Growing Green Vine along mobile spine */}
-          <div
-            className="absolute top-6 left-4 -translate-x-1/2 w-[3px] bg-kumaon-pine rounded-full pointer-events-none transition-[height] duration-150 ease-out"
-            style={{
-              height: `${Math.min(92, Math.max(0, currentProgress * 92 - 2))}%`,
-            }}
-          />
-
-          {/* Traveling Lotus Cursor gliding down the mobile spine */}
-          <div
-            className="absolute left-4 -translate-x-1/2 -translate-y-1/2 z-30 pointer-events-none transition-[top] duration-150 ease-out"
-            style={{
-              top: `${Math.min(97, Math.max(2.5, currentProgress * 94 + 2.5))}%`,
-            }}
-          >
-            <div className="relative flex items-center justify-center">
-              <div className="absolute w-7 h-7 rounded-full bg-cream-50/95 shadow-sm" />
-              <img
-                src="/assets/itinerary/lotus-cursor.webp"
-                alt="Lotus Cursor"
-                className="w-8 h-8 object-contain select-none drop-shadow-[0_3px_8px_rgba(184,59,100,0.55)] relative z-10"
+        <div className="flex md:hidden items-start gap-2.5 sm:gap-4 relative">
+          {/* Left Rail: Sinuous Serpentine Lotus Pathway & Blooming Flower Trail */}
+          <div className="w-14 sm:w-16 shrink-0 self-stretch relative z-10 pointer-events-none">
+            {/* 1. Sinuous SVG Green Stem Vine */}
+            <svg
+              viewBox="0 0 200 1850"
+              preserveAspectRatio="none"
+              className="absolute inset-0 w-full h-full overflow-visible"
+            >
+              {/* Faint Guide Stem Path */}
+              <path
+                d="M 100 28
+                   C 50 80, 30 120, 40 200
+                   C 50 295, 150 450, 160 555
+                   C 170 665, 50 815, 40 925
+                   C 30 1035, 150 1185, 160 1295
+                   C 170 1400, 50 1550, 40 1660
+                   C 35 1740, 75 1800, 100 1820"
+                fill="none"
+                stroke="rgba(217, 160, 68, 0.28)"
+                strokeWidth="7"
+                strokeDasharray="6 8"
               />
+
+              {/* Active Growing Vine Stem on Mobile */}
+              <path
+                ref={mobilePathRef}
+                d="M 100 28
+                   C 50 80, 30 120, 40 200
+                   C 50 295, 150 450, 160 555
+                   C 170 665, 50 815, 40 925
+                   C 30 1035, 150 1185, 160 1295
+                   C 170 1400, 50 1550, 40 1660
+                   C 35 1740, 75 1800, 100 1820"
+                fill="none"
+                stroke="#475f42"
+                strokeWidth="8"
+                strokeLinecap="round"
+                style={{
+                  strokeDasharray: 2200,
+                  strokeDashoffset: Math.max(0, 2200 - vineDrawLength),
+                }}
+              />
+            </svg>
+
+            {/* 2. DENSE Blooming Watercolor Lotus Trail Nodes along Mobile Curve */}
+            {DENSE_VINE_FLOWER_NODES.map((node) => {
+              const isBloomed = currentProgress >= node.progressThreshold;
+              const sizeClasses =
+                node.size === 'lg'
+                  ? 'w-8 h-8 sm:w-10 sm:h-10'
+                  : node.size === 'md'
+                  ? 'w-6 h-6 sm:w-8 sm:h-8'
+                  : 'w-5 h-5 sm:w-6 sm:h-6';
+
+              return (
+                <div
+                  key={`mob-${node.id}`}
+                  className={`absolute -translate-x-1/2 -translate-y-1/2 transition-all duration-700 ease-out ${
+                    isBloomed
+                      ? 'scale-100 opacity-100 drop-shadow-sm'
+                      : 'scale-0 opacity-0 pointer-events-none'
+                  }`}
+                  style={{
+                    left: `${node.xPercent}%`,
+                    top: `${node.yPercent}%`,
+                    transform: `translate(-50%, -50%) rotate(${node.rotation}deg) scale(${isBloomed ? 1 : 0})`,
+                  }}
+                >
+                  <img
+                    src={node.src}
+                    alt="Blooming Lotus"
+                    className={`${sizeClasses} object-contain select-none`}
+                  />
+                </div>
+              );
+            })}
+
+            {/* 3. Traveling Master Lotus Cursor on Mobile Rail */}
+            <div
+              className="absolute -translate-x-1/2 -translate-y-1/2 z-30 pointer-events-none transition-transform duration-75 ease-out"
+              style={{
+                left: `${cursorPos.x}%`,
+                top: `${cursorPos.y}%`,
+              }}
+            >
+              <div className="relative flex items-center justify-center">
+                <div className="absolute w-8 h-8 rounded-full bg-cream-50/95 shadow-sm" />
+                <div className="absolute w-12 h-12 rounded-full bg-gradient-to-tr from-marigold-300/75 via-blush-400/45 to-transparent blur-md animate-pulse" />
+                <picture>
+                  <source srcSet="/assets/itinerary/lotus-cursor.webp" type="image/webp" />
+                  <img
+                    src="/assets/itinerary/lotus-cursor.png"
+                    alt="Lotus Cursor"
+                    className="w-10 h-10 sm:w-11 sm:h-11 object-contain select-none drop-shadow-[0_3px_10px_rgba(184,59,100,0.65)] relative z-10"
+                  />
+                </picture>
+              </div>
             </div>
           </div>
 
-          {itinerary.map((ceremony) => {
-            const isRevealed = revealedIds.has(ceremony.id);
-            return (
+          {/* Right Column: Stacked Ceremony Cards */}
+          <div className="flex-1 min-w-0 flex flex-col gap-10 pb-4 z-20">
+            {itinerary.map((ceremony) => (
               <motion.div
                 key={ceremony.id}
                 onViewportEnter={() => revealEvent(ceremony.id, true)}
-                viewport={{ once: true, amount: 0.25 }}
-                className="pl-8 sm:pl-10 relative"
+                viewport={{ once: true, amount: 0.2 }}
               >
-                {/* Blooming Lotus Indicator beside each card */}
-                <div
-                  className={`absolute left-3 -translate-x-1/2 top-7 z-20 transition-all duration-500 ${
-                    isRevealed ? 'scale-100 opacity-100' : 'scale-50 opacity-50'
-                  }`}
-                >
-                  {isRevealed ? (
-                    <img
-                      src="/assets/itinerary/lotus-flower-sm.webp"
-                      alt=""
-                      className="w-6 h-6 object-contain drop-shadow-sm"
-                    />
-                  ) : (
-                    <div className="w-3.5 h-3.5 rounded-full bg-cream-50 border-2 border-marigold-300" />
-                  )}
-                </div>
                 {renderEventCard(ceremony)}
               </motion.div>
-            );
-          })}
+            ))}
+          </div>
+        </div>
+
         </div>
       </div>
     </section>
