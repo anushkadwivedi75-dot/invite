@@ -16,7 +16,7 @@ import { ScrollProgressBar } from '@/components/animations/GlideIn';
 export const App: React.FC = () => {
   return (
     <ScavengerHuntProvider>
-      <div className="min-h-screen bg-cream-100 text-charcoal font-sans relative selection:bg-blush-200 selection:text-blush-700">
+      <div className="min-h-screen bg-cream-100 text-charcoal font-sans relative overflow-x-clip selection:bg-blush-200 selection:text-blush-700">
         {/* Scroll Progress Indicator */}
         <ScrollProgressBar />
 
