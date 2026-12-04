@@ -20,7 +20,7 @@ export const GlideIn: React.FC<GlideInProps> = ({
   duration = 0.85,
   className = "",
   once = true,
-  amount = 0.15,
+  amount = 0.08,
 }) => {
   const getInitialPosition = () => {
     switch (direction) {
@@ -58,7 +58,7 @@ export const GlideIn: React.FC<GlideInProps> = ({
     <motion.div
       initial={initial}
       whileInView={whileInView}
-      viewport={{ once, amount, margin: "-30px" }}
+      viewport={{ once, amount, margin: "-20px" }}
       transition={{
         duration,
         delay,

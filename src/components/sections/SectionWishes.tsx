@@ -70,15 +70,15 @@ export const SectionWishes: React.FC = () => {
   };
 
   return (
-    <section id="wishes" className="py-20 md:py-28 px-4 bg-cream-100">
+    <section id="wishes" className="py-14 sm:py-20 md:py-28 px-4 bg-cream-100 overflow-hidden">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-12">
+        <div className="text-center mb-10 sm:mb-12">
           <GlideIn direction="up" distance={30}>
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-blush-200 shadow-xs text-xs font-sans font-semibold text-blush-600 tracking-widest uppercase mb-4">
-              <Sparkles className="w-3.5 h-3.5 text-marigold-500" />
+            <div className="inline-flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-white/80 border border-blush-200 shadow-xs text-[10px] sm:text-xs font-sans font-semibold text-blush-600 tracking-wider sm:tracking-widest uppercase mb-4 max-w-full">
+              <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-marigold-500 shrink-0" />
               <span>॥ शुभकामना एवं हास्य · Blessings & Loving Roasts ॥</span>
-              <Sparkles className="w-3.5 h-3.5 text-marigold-500" />
+              <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-marigold-500 shrink-0" />
             </div>
 
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-charcoal tracking-tight">
@@ -93,7 +93,7 @@ export const SectionWishes: React.FC = () => {
 
         {/* Input Form Box */}
         <GlideIn direction="scale" distance={35} delay={0.15}>
-          <div className="mb-14 p-6 sm:p-8 rounded-3xl bg-white border-2 border-blush-300 shadow-xl max-w-2xl mx-auto">
+          <div className="mb-12 sm:mb-14 p-5 sm:p-8 rounded-3xl bg-white border-2 border-blush-300 shadow-xl max-w-2xl mx-auto">
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -106,7 +106,7 @@ export const SectionWishes: React.FC = () => {
                     placeholder="e.g. Simran or Rohan"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full px-4 py-2.5 text-xs md:text-sm rounded-xl border border-blush-300 bg-cream-50 focus:outline-none focus:ring-2 focus:ring-blush-400"
+                    className="w-full px-4 py-2.5 text-base sm:text-sm rounded-xl border border-blush-300 bg-cream-50 focus:outline-none focus:ring-2 focus:ring-blush-400"
                   />
                 </div>
 
@@ -117,7 +117,7 @@ export const SectionWishes: React.FC = () => {
                   <select
                     value={relation}
                     onChange={(e) => setRelation(e.target.value)}
-                    className="w-full px-4 py-2.5 text-xs md:text-sm rounded-xl border border-blush-300 bg-cream-50 focus:outline-none focus:ring-2 focus:ring-blush-400"
+                    className="w-full px-4 py-2.5 text-base sm:text-sm rounded-xl border border-blush-300 bg-cream-50 focus:outline-none focus:ring-2 focus:ring-blush-400"
                   >
                     <option value="Bride's Gang">Bride's Gang</option>
                     <option value="Groom's Crew">Groom's Crew</option>
@@ -129,11 +129,11 @@ export const SectionWishes: React.FC = () => {
               </div>
 
               <div>
-                <div className="flex justify-between items-center mb-1.5">
+                <div className="flex justify-between items-center gap-2 mb-1.5">
                   <label className="text-xs font-sans font-bold uppercase tracking-wider text-charcoal">
                     {isRoast ? "Your Loving Roast" : "Your Heartfelt Blessing"} *
                   </label>
-                  <span className={`text-[11px] font-sans ${message.length > 260 ? 'text-rose-600 font-bold' : 'text-charcoal-muted'}`}>
+                  <span className={`text-[11px] font-sans shrink-0 ${message.length > 260 ? 'text-rose-600 font-bold' : 'text-charcoal-muted'}`}>
                     {280 - message.length} characters left
                   </span>
                 </div>
@@ -148,7 +148,7 @@ export const SectionWishes: React.FC = () => {
                   }
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  className="w-full px-4 py-2.5 text-xs md:text-sm rounded-xl border border-blush-300 bg-cream-50 focus:outline-none focus:ring-2 focus:ring-blush-400"
+                  className="w-full px-4 py-2.5 text-base sm:text-sm rounded-xl border border-blush-300 bg-cream-50 focus:outline-none focus:ring-2 focus:ring-blush-400"
                 />
               </div>
 
@@ -220,15 +220,15 @@ export const SectionWishes: React.FC = () => {
                       : 'bg-white border-blush-200'
                   }`}
                 >
-                  <div className="flex items-start justify-between mb-2">
-                    <div>
-                      <h4 className="text-sm font-sans font-bold text-charcoal flex items-center gap-1.5">
+                  <div className="flex items-start justify-between gap-2 mb-2">
+                    <div className="min-w-0">
+                      <h4 className="text-sm font-sans font-bold text-charcoal flex items-center gap-1.5 break-words">
                         {w.isRoast ? (
-                          <Flame className="w-3.5 h-3.5 text-amber-500" />
+                          <Flame className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                         ) : (
-                          <Heart className="w-3.5 h-3.5 text-blush-500 fill-blush-200" />
+                          <Heart className="w-3.5 h-3.5 text-blush-500 fill-blush-200 shrink-0" />
                         )}
-                        <span>{w.name}</span>
+                        <span className="break-words">{w.name}</span>
                       </h4>
                       <span className="text-[10px] text-charcoal-muted font-sans font-medium uppercase tracking-wider">
                         {w.relation} · {w.timestamp}
@@ -236,13 +236,13 @@ export const SectionWishes: React.FC = () => {
                     </div>
 
                     {w.isRoast && (
-                      <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-sans font-bold">
+                      <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-sans font-bold shrink-0">
                         LOVING ROAST 🔥
                       </span>
                     )}
                   </div>
 
-                  <p className="text-xs sm:text-sm font-serif italic text-charcoal-soft leading-relaxed mt-2">
+                  <p className="text-xs sm:text-sm font-serif italic text-charcoal-soft leading-relaxed mt-2 break-words">
                     "{w.message}"
                   </p>
                 </div>

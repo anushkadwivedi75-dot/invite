@@ -15,12 +15,12 @@ export const ScavengerHuntModal: React.FC = () => {
       {!isUnlocked && foundItems.length > 0 && (
         <div
           onClick={() => setShowModal(true)}
-          className="fixed bottom-20 left-6 z-40 bg-white/95 border border-marigold-300 shadow-lg rounded-full px-4 py-2 flex items-center gap-2 cursor-pointer transition-transform hover:scale-105 active:scale-95"
+          className="fixed bottom-3 left-3 sm:bottom-6 sm:left-6 z-40 bg-white/95 border border-marigold-300 shadow-lg rounded-full px-3 sm:px-4 py-2 flex items-center gap-1.5 sm:gap-2 cursor-pointer transition-transform hover:scale-105 active:scale-95"
           title="Click to view Scavenger Hunt Clues"
         >
-          <span className="text-base animate-pulse">🪔</span>
-          <span className="text-xs font-sans font-bold text-charcoal">
-            Diyas Found: {foundItems.length}/{totalItems}
+          <span className="text-sm sm:text-base animate-pulse">🪔</span>
+          <span className="text-[11px] sm:text-xs font-sans font-bold text-charcoal">
+            Diyas: {foundItems.length}/{totalItems}
           </span>
         </div>
       )}
@@ -28,7 +28,7 @@ export const ScavengerHuntModal: React.FC = () => {
       {/* Celebration Modal when open or unlocked */}
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal/60 backdrop-blur-sm animate-fadeIn">
-          <div className="relative max-w-md w-full bg-cream-50 rounded-3xl p-6 md:p-8 border-2 border-marigold-300 shadow-2xl text-center">
+          <div className="relative max-w-md w-full max-h-[90dvh] overflow-y-auto bg-cream-50 rounded-3xl p-5 sm:p-6 md:p-8 border-2 border-marigold-300 shadow-2xl text-center">
             
             {/* Close button */}
             <button

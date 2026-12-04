@@ -29,11 +29,49 @@ export const SectionLocation: React.FC = () => {
           transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
           className="relative w-full"
         >
-          {/* Main Container - Scaled to 16:9 with comfortable responsive height */}
-          <div className="relative w-full aspect-[16/11] sm:aspect-[16/10] md:aspect-[16/9] min-h-[540px] sm:min-h-[520px] md:min-h-[580px] lg:min-h-[640px] flex flex-col justify-center items-center">
+          {/* Main Container - Responsive Architectural Pavilion */}
+          <div className="relative w-full lg:aspect-[16/9] lg:min-h-[600px] flex flex-col justify-center items-center">
 
-            {/* 1. Master Architectural Frame Overlay (Intact illustration, no artificial cuts or swinging) */}
-            <picture className="absolute inset-0 w-full h-full z-20 pointer-events-none select-none">
+            {/* 1A. Mobile & Tablet (< lg): Unstretched 3-Slice Vertical Architectural Pavilion (zero warping, zero seams) */}
+            <div className="lg:hidden absolute inset-0 w-full h-full z-20 pointer-events-none select-none flex flex-col">
+              {/* Top Scalloped Arch & Hanging Vines */}
+              <picture className="w-full shrink-0 block">
+                <source
+                  srcSet="/assets/destination/dest-frame-top-2x.webp 2x, /assets/destination/dest-frame-top.webp 1x"
+                  type="image/webp"
+                />
+                <img
+                  src="/assets/destination/dest-frame-top.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="w-full h-auto block"
+                />
+              </picture>
+
+              {/* Stretchable Fluted Side Pillars (100% uniform shaft, zero distortion) */}
+              <img
+                src="/assets/destination/dest-frame-mid.png"
+                alt=""
+                aria-hidden="true"
+                className="w-full flex-1 min-h-0 object-fill block -my-px"
+              />
+
+              {/* Bottom Plinth & Floral Clusters */}
+              <picture className="w-full shrink-0 block">
+                <source
+                  srcSet="/assets/destination/dest-frame-bottom-2x.webp 2x, /assets/destination/dest-frame-bottom.webp 1x"
+                  type="image/webp"
+                />
+                <img
+                  src="/assets/destination/dest-frame-bottom.png"
+                  alt="Royal Scalloped Pavilion Archway"
+                  className="w-full h-auto block drop-shadow-md"
+                />
+              </picture>
+            </div>
+
+            {/* 1B. Desktop (lg+): Master Architectural Frame Overlay (Intact 16:9 illustration) */}
+            <picture className="hidden lg:block absolute inset-0 w-full h-full z-20 pointer-events-none select-none">
               <source
                 srcSet="/assets/destination/dest-frame-clean-2x.webp 2x, /assets/destination/dest-frame-clean.webp 1x"
                 type="image/webp"
@@ -54,22 +92,22 @@ export const SectionLocation: React.FC = () => {
               <span className="dest-petal dest-petal-5" />
             </div>
 
-            {/* 3. THE MATTER INSIDE THE FRAME (Centered, Clean, Perfectly Proportioned) */}
+            {/* 3. THE MATTER INSIDE THE FRAME (Safe margins inside pillars, vines, & lotus clusters at every viewport) */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
               transition={{ duration: 0.8, ease: 'easeOut', delay: 0.2 }}
-              className="relative z-30 w-full max-w-sm sm:max-w-md md:max-w-lg lg:max-w-2xl mx-auto flex flex-col items-center justify-center text-center px-6 sm:px-12 md:px-16 py-10 sm:py-14 my-auto"
+              className="relative z-30 w-full max-w-full sm:max-w-lg md:max-w-xl lg:max-w-2xl mx-auto flex flex-col items-center justify-center text-center px-[13.5%] sm:px-20 md:px-24 lg:px-16 pt-[24%] pb-[22%] sm:pt-[19%] sm:pb-[18%] lg:py-14 my-auto"
             >
               {/* Eyebrow Badge */}
-              <div className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/90 border border-blush-200/80 shadow-2xs text-[10px] sm:text-xs font-sans font-bold text-blush-700 tracking-[0.2em] uppercase mb-2 sm:mb-3">
-                <Sparkles className="w-3 h-3 text-marigold-500 animate-pulse" />
+              <div className="inline-flex flex-wrap items-center justify-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-white/90 border border-blush-200/80 shadow-sm text-[9px] sm:text-xs font-sans font-bold text-blush-700 tracking-[0.14em] sm:tracking-[0.2em] uppercase mb-2 sm:mb-3 max-w-full">
+                <Sparkles className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-marigold-500 animate-pulse shrink-0" />
                 <span>॥ विवाह स्थल · The Destination ॥</span>
-                <Sparkles className="w-3 h-3 text-marigold-500 animate-pulse" />
+                <Sparkles className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-marigold-500 animate-pulse shrink-0" />
               </div>
 
               {/* Venue Name */}
-              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-charcoal tracking-tight leading-tight">
+              <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-charcoal tracking-tight leading-tight">
                 {venue.name}
               </h2>
 
@@ -80,20 +118,20 @@ export const SectionLocation: React.FC = () => {
 
               {/* Royal Floral Motif Divider */}
               <div className="my-2 sm:my-3 flex items-center justify-center gap-2 text-blush-500/80">
-                <span className="w-10 sm:w-16 h-px bg-gradient-to-r from-transparent to-blush-400" />
+                <span className="w-8 sm:w-16 h-px bg-gradient-to-r from-transparent to-blush-400" />
                 <span className="text-xs sm:text-sm">❦</span>
-                <span className="w-10 sm:w-16 h-px bg-gradient-to-l from-transparent to-blush-400" />
+                <span className="w-8 sm:w-16 h-px bg-gradient-to-l from-transparent to-blush-400" />
               </div>
 
               {/* Aesthetic Notes Quote */}
-              <p className="text-xs sm:text-sm md:text-base font-serif italic text-charcoal/90 leading-relaxed max-w-sm sm:max-w-md lg:max-w-lg mb-4 sm:mb-5">
+              <p className="text-xs sm:text-sm md:text-base font-serif italic text-charcoal/90 leading-relaxed max-w-xs sm:max-w-md lg:max-w-lg mb-3.5 sm:mb-5">
                 "{venue.aestheticNotes}. An intimate mountain sanctuary framed by whistling pines and riverstone courtyards where our forever begins."
               </p>
 
-              {/* Address Badge - Crisp White Pill with Map Pin */}
-              <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-white/95 border border-blush-200/80 text-[11px] sm:text-xs md:text-sm font-sans font-medium text-charcoal shadow-2xs mb-4 sm:mb-5 max-w-full">
+              {/* Address Badge - Crisp White Pill with Map Pin (Wraps cleanly on narrow phones) */}
+              <div className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-white/95 border border-blush-200/80 text-[10px] sm:text-xs md:text-sm font-sans font-medium text-charcoal shadow-sm mb-4 sm:mb-5 max-w-full">
                 <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blush-600 shrink-0" />
-                <span className="truncate">{venue.address}</span>
+                <span className="text-center leading-snug">{venue.address}</span>
               </div>
 
               {/* Clickable CTA Button - Rich Maroon-Gold Gradient */}
@@ -102,11 +140,11 @@ export const SectionLocation: React.FC = () => {
                   href={venue.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center justify-center gap-2.5 sm:gap-3 px-7 sm:px-9 py-3 sm:py-3.5 rounded-full bg-gradient-to-r from-[#751B3A] via-[#992B50] to-[#C77A1D] hover:from-[#5C122C] hover:to-[#A36013] text-white font-sans font-bold text-xs sm:text-sm tracking-[0.16em] uppercase shadow-lg shadow-blush-900/20 hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 border border-white/60"
+                  className="group inline-flex items-center justify-center gap-2 sm:gap-3 px-5 sm:px-9 py-2.5 sm:py-3.5 rounded-full bg-gradient-to-r from-[#751B3A] via-[#992B50] to-[#C77A1D] hover:from-[#5C122C] hover:to-[#A36013] text-white font-sans font-bold text-[10px] sm:text-xs md:text-sm tracking-[0.12em] sm:tracking-[0.16em] uppercase shadow-lg shadow-blush-900/20 hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 border border-white/60"
                 >
-                  <Navigation className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:rotate-45" />
+                  <Navigation className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:rotate-45 shrink-0" />
                   <span>Open in Google Maps</span>
-                  <span className="text-sm font-bold transition-transform group-hover:translate-x-1">
+                  <span className="text-xs sm:text-sm font-bold transition-transform group-hover:translate-x-1">
                     ↗
                   </span>
                 </a>
@@ -121,10 +159,10 @@ export const SectionLocation: React.FC = () => {
           initial={{ opacity: 0, y: 16 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
           transition={{ duration: 0.8, ease: 'easeOut', delay: 0.35 }}
-          className="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3.5 md:gap-4 max-w-4xl mx-auto"
+          className="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-4 max-w-4xl mx-auto"
         >
-          <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/70 backdrop-blur-xs border border-blush-200/60 shadow-2xs">
-            <div className="w-10 h-10 rounded-xl bg-cream-50 border border-marigold-200 flex items-center justify-center text-marigold-700 shrink-0 shadow-2xs">
+          <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/75 backdrop-blur-[2px] border border-blush-200/60 shadow-sm text-left">
+            <div className="w-10 h-10 rounded-xl bg-cream-50 border border-marigold-200 flex items-center justify-center text-marigold-700 shrink-0 shadow-sm">
               <Trees className="w-5 h-5 text-kumaon-pine" />
             </div>
             <div>
@@ -133,8 +171,8 @@ export const SectionLocation: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/70 backdrop-blur-xs border border-blush-200/60 shadow-2xs">
-            <div className="w-10 h-10 rounded-xl bg-cream-50 border border-blush-200 flex items-center justify-center text-blush-700 shrink-0 shadow-2xs">
+          <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/75 backdrop-blur-[2px] border border-blush-200/60 shadow-sm text-left">
+            <div className="w-10 h-10 rounded-xl bg-cream-50 border border-blush-200 flex items-center justify-center text-blush-700 shrink-0 shadow-sm">
               <Mountain className="w-5 h-5 text-blush-600" />
             </div>
             <div>
@@ -143,8 +181,8 @@ export const SectionLocation: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/70 backdrop-blur-xs border border-blush-200/60 shadow-2xs">
-            <div className="w-10 h-10 rounded-xl bg-cream-50 border border-amber-200 flex items-center justify-center text-amber-700 shrink-0 shadow-2xs">
+          <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/75 backdrop-blur-[2px] border border-blush-200/60 shadow-sm text-left">
+            <div className="w-10 h-10 rounded-xl bg-cream-50 border border-amber-200 flex items-center justify-center text-amber-700 shrink-0 shadow-sm">
               <Compass className="w-5 h-5 text-amber-600" />
             </div>
             <div>

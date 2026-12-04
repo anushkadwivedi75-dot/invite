@@ -40,14 +40,14 @@ export const SectionClosingCredits: React.FC = () => {
   };
 
   return (
-    <footer className="relative bg-gradient-to-b from-cream-100 via-blush-50 to-[#2A1E22] text-white pt-24 pb-20 px-4 overflow-hidden">
+    <footer className="relative bg-gradient-to-b from-cream-100 via-blush-50 to-[#2A1E22] text-white pt-16 sm:pt-24 pb-24 sm:pb-24 px-4 overflow-hidden">
       {/* Background starlight / particle ambience */}
       <div className="absolute inset-0 pointer-events-none opacity-20 bg-[radial-gradient(#FDE6A8_1px,transparent_1px)] [background-size:28px_28px]" />
 
       <div className="max-w-4xl mx-auto text-center relative z-10">
         {/* Royal Monogram Seal - Prominently Displayed */}
         <GlideIn direction="scale" distance={30}>
-          <div className="w-36 h-36 sm:w-44 sm:h-44 md:w-52 md:h-52 mx-auto mb-6 sm:mb-8 flex items-center justify-center filter drop-shadow-[0_6px_24px_rgba(224,159,62,0.5)] hover:scale-105 transition-transform duration-300">
+          <div className="w-28 h-28 sm:w-40 sm:h-40 md:w-52 md:h-52 mx-auto mb-5 sm:mb-8 flex items-center justify-center filter drop-shadow-[0_6px_24px_rgba(224,159,62,0.5)] hover:scale-105 transition-transform duration-300">
             <img
               src="/images/rv-royal-logo.png"
               alt="Vaishali & Rishabh Royal RV Monogram"
@@ -58,7 +58,7 @@ export const SectionClosingCredits: React.FC = () => {
 
         {/* Devanagari Auspicious Farewell */}
         <GlideIn direction="up" distance={25} delay={0.15}>
-          <p className="text-sm sm:text-base font-devanagari text-marigold-300 tracking-[0.2em] mb-3">
+          <p className="text-xs sm:text-base font-devanagari text-marigold-300 tracking-[0.14em] sm:tracking-[0.2em] mb-3">
             ॥ फिर मिलेंगे · धन्यवाद · Until We Meet In The Mountains ॥
           </p>
         </GlideIn>
@@ -72,32 +72,32 @@ export const SectionClosingCredits: React.FC = () => {
             </span>
           </h2>
 
-          <p className="font-serif italic text-base sm:text-lg md:text-xl text-cream-200/90 mt-4 max-w-xl mx-auto">
+          <p className="font-serif italic text-sm sm:text-lg md:text-xl text-cream-200/90 mt-4 max-w-xl mx-auto px-2">
             "Two hearts. One home. A lifetime of beautiful mountain beginnings."
           </p>
 
-          <p className="font-sans text-xs sm:text-sm font-semibold tracking-widest uppercase text-blush-300 mt-3">
+          <p className="font-sans text-[11px] sm:text-sm font-semibold tracking-wider sm:tracking-widest uppercase text-blush-300 mt-3">
             {eventDate.displayDates} · {venue.name}, {venue.state}
           </p>
         </GlideIn>
 
         {/* Share Button (Borderless floating hero) */}
         <GlideIn direction="up" distance={25} delay={0.35}>
-          <div className="my-10">
+          <div className="my-8 sm:my-10">
             <button
               onClick={handleShare}
-              className="group inline-flex items-center gap-3 px-8 sm:px-11 py-4 rounded-full bg-gradient-to-r from-blush-500 via-blush-600 to-marigold-500 hover:from-blush-600 hover:to-marigold-600 text-white font-sans text-xs sm:text-sm font-bold tracking-[0.18em] uppercase shadow-2xl shadow-blush-500/40 hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer border border-white/60"
+              className="group inline-flex items-center justify-center gap-2 sm:gap-3 px-6 sm:px-11 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-blush-500 via-blush-600 to-marigold-500 hover:from-blush-600 hover:to-marigold-600 text-white font-sans text-[11px] sm:text-sm font-bold tracking-[0.12em] sm:tracking-[0.18em] uppercase shadow-2xl shadow-blush-500/40 hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer border border-white/60 max-w-full"
             >
-              {copied ? <Check className="w-4 h-4 text-white" /> : <Share2 className="w-4 h-4" />}
+              {copied ? <Check className="w-4 h-4 text-white shrink-0" /> : <Share2 className="w-4 h-4 shrink-0" />}
               <span>{copied ? "Invitation Link Copied! 🌸" : "Share the Wedding Invitation"}</span>
-              <Sparkles className="w-3.5 h-3.5 text-marigold-200" />
+              <Sparkles className="w-3.5 h-3.5 text-marigold-200 shrink-0" />
             </button>
           </div>
         </GlideIn>
 
         {/* Multilingual Cultural Blessings Strip (Seamless typography) */}
         <GlideIn direction="up" distance={20} delay={0.45}>
-          <div className="py-3 px-6 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 inline-flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-[11px] sm:text-xs font-devanagari font-medium text-cream-100 tracking-wider mb-14">
+          <div className="py-2.5 sm:py-3 px-4 sm:px-6 rounded-2xl sm:rounded-full bg-white/10 backdrop-blur-sm border border-white/20 inline-flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-[11px] sm:text-xs font-devanagari font-medium text-cream-100 tracking-wider mb-10 sm:mb-14 max-w-full">
             <span>नमस्ते</span>
             <span className="text-marigold-400 font-sans">✦</span>
             <span className="font-sans">Welcome</span>

@@ -17,60 +17,79 @@ export const SectionSecretDate: React.FC<SectionSecretDateProps> = ({ onDateUnlo
   const [guessFeedback, setGuessFeedback] = useState<string | null>(null);
   const [scratchProgress, setScratchProgress] = useState<number>(0);
   const isDrawing = useRef<boolean>(false);
+  const hasScratched = useRef<boolean>(false);
   const lastPoint = useRef<{ x: number; y: number } | null>(null);
 
   const { secretDateReveal, eventDate, mediaPlaceholders } = WEDDING_DATA;
 
-  // Initialize Canvas Scratch Surface
+  // Initialize & respond to resize on Canvas Scratch Surface
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas || isRevealed) return;
 
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    const drawFoilSurface = () => {
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
 
-    // Set high DPI canvas resolution
-    const rect = canvas.getBoundingClientRect();
-    canvas.width = rect.width * 2;
-    canvas.height = rect.height * 2;
-    ctx.scale(2, 2);
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
 
-    // Create glamorous pastel metallic rose-gold & butter-gold foil gradient
-    const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
-    grad.addColorStop(0, '#F7D6E0');
-    grad.addColorStop(0.3, '#FDE6A8');
-    grad.addColorStop(0.5, '#F5C75B');
-    grad.addColorStop(0.8, '#EBA8BE');
-    grad.addColorStop(1, '#E09F3E');
+      canvas.width = rect.width * 2;
+      canvas.height = rect.height * 2;
+      ctx.setTransform(2, 0, 0, 2, 0, 0);
 
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, rect.width, rect.height);
+      // Create glamorous pastel metallic rose-gold & butter-gold foil gradient
+      const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+      grad.addColorStop(0, '#F7D6E0');
+      grad.addColorStop(0.3, '#FDE6A8');
+      grad.addColorStop(0.5, '#F5C75B');
+      grad.addColorStop(0.8, '#EBA8BE');
+      grad.addColorStop(1, '#E09F3E');
 
-    // Delicate decorative crosshatch pattern
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
-    ctx.lineWidth = 1;
-    for (let i = 0; i < rect.width + rect.height; i += 20) {
-      ctx.beginPath();
-      ctx.moveTo(i, 0);
-      ctx.lineTo(0, i);
-      ctx.stroke();
-    }
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, rect.width, rect.height);
 
-    // Text on foil surface
-    ctx.fillStyle = '#2A1E22';
-    ctx.font = 'bold 15px "Plus Jakarta Sans", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('✨ SCRATCH WITH FINGER OR CURSOR ✨', rect.width / 2, rect.height / 2 - 12);
+      // Delicate decorative crosshatch pattern
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < rect.width + rect.height; i += 20) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(0, i);
+        ctx.stroke();
+      }
 
-    ctx.font = 'italic 12px "Playfair Display", serif';
-    ctx.fillStyle = '#736368';
-    ctx.fillText('To unveil the wedding date & timings', rect.width / 2, rect.height / 2 + 14);
+      // Dynamically scaled typography so text never clips on narrow mobile phones
+      const mainFontSize = Math.max(11, Math.min(15, Math.floor(rect.width * 0.036)));
+      const subFontSize = Math.max(10, Math.min(12, Math.floor(rect.width * 0.03)));
+
+      ctx.fillStyle = '#2A1E22';
+      ctx.font = `bold ${mainFontSize}px "Plus Jakarta Sans", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('✨ SCRATCH WITH FINGER OR CURSOR ✨', rect.width / 2, rect.height / 2 - 12);
+
+      ctx.font = `italic ${subFontSize}px "Playfair Display", serif`;
+      ctx.fillStyle = '#736368';
+      ctx.fillText('To unveil the wedding date & timings', rect.width / 2, rect.height / 2 + 12);
+    };
+
+    drawFoilSurface();
+
+    const ro = new ResizeObserver(() => {
+      if (!isDrawing.current && !hasScratched.current) {
+        drawFoilSurface();
+      }
+    });
+    ro.observe(canvas);
+
+    return () => ro.disconnect();
   }, [isRevealed]);
 
   const handleScratch = (clientX: number, clientY: number, isStarting = false) => {
     const canvas = canvasRef.current;
     if (!canvas || isRevealed) return;
+    hasScratched.current = true;
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -198,17 +217,17 @@ export const SectionSecretDate: React.FC<SectionSecretDateProps> = ({ onDateUnlo
                 <span>{secretDateReveal.teaserQuestion}</span>
               </p>
 
-              <form onSubmit={handleGuessSubmit} className="flex gap-2">
+              <form onSubmit={handleGuessSubmit} className="flex flex-col sm:flex-row gap-2">
                 <input
                   type="text"
                   value={guessInput}
                   onChange={(e) => setGuessInput(e.target.value)}
                   placeholder="e.g. 30 Jan or New Year"
-                  className="flex-1 px-4 py-2 text-xs md:text-sm rounded-xl border border-blush-300 focus:outline-none focus:ring-2 focus:ring-blush-400 bg-cream-50"
+                  className="min-w-0 flex-1 px-4 py-2.5 sm:py-2 text-base sm:text-sm rounded-xl border border-blush-300 focus:outline-none focus:ring-2 focus:ring-blush-400 bg-cream-50"
                 />
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl bg-blush-500 hover:bg-blush-600 text-white font-sans text-xs font-semibold tracking-wide transition-colors"
+                  className="px-4 py-2.5 sm:py-2 rounded-xl bg-blush-500 hover:bg-blush-600 text-white font-sans text-xs font-semibold tracking-wide transition-colors shrink-0"
                 >
                   Lock it in
                 </button>
@@ -267,7 +286,7 @@ export const SectionSecretDate: React.FC<SectionSecretDateProps> = ({ onDateUnlo
                   </div>
 
                   {/* Day 1 & Day 2 Elegant Timeline Arrangement */}
-                  <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5 text-left">
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-center gap-3 sm:gap-5 text-left w-fit mx-auto">
                     {/* Day 1 */}
                     <div className="flex items-center gap-2.5">
                       <span className="w-8 h-8 rounded-xl bg-marigold-100 border border-marigold-300 flex items-center justify-center text-xs font-bold font-sans text-marigold-700 shrink-0 shadow-2xs">

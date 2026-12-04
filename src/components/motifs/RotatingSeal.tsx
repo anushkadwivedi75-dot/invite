@@ -8,16 +8,15 @@ interface RotatingSealProps {
 
 export const RotatingSeal: React.FC<RotatingSealProps> = ({
   className = "",
-  size = 150,
+  size,
   text = "HIMALAYAN FOOTHILLS · JIM CORBETT · FOREVER BEGINS · ",
 }) => {
-  // Center logo scales proportionally so all peacock and RV details are bold and visible
-  const logoSize = Math.round(size * 0.74);
-
   return (
     <div
-      className={`relative inline-flex items-center justify-center select-none ${className}`}
-      style={{ width: size, height: size }}
+      className={`relative inline-flex items-center justify-center select-none ${
+        size ? '' : 'w-24 h-24 sm:w-32 sm:h-32 md:w-[155px] md:h-[155px]'
+      } ${className}`}
+      style={size ? { width: size, height: size } : undefined}
     >
       {/* Outer soft glowing halo */}
       <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-marigold-200/50 via-blush-200/30 to-cream-50/20 blur-sm pointer-events-none"></div>
@@ -77,8 +76,7 @@ export const RotatingSeal: React.FC<RotatingSealProps> = ({
         <img
           src="/images/rv-royal-logo.png"
           alt="Royal RV Monogram"
-          style={{ width: `${logoSize}px`, height: `${logoSize}px` }}
-          className="object-contain filter drop-shadow-[0_2px_8px_rgba(224,159,62,0.35)]"
+          className="w-[74%] h-[74%] object-contain filter drop-shadow-[0_2px_8px_rgba(224,159,62,0.35)]"
         />
       </div>
     </div>

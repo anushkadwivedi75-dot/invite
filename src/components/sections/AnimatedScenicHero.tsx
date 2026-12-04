@@ -73,7 +73,7 @@ export const AnimatedScenicHero: React.FC<AnimatedScenicHeroProps> = ({ onExplor
   return (
     <section
       id="scenic-hero"
-      className="relative w-screen h-screen min-h-[660px] max-h-screen overflow-hidden select-none bg-[#FDF8F3] flex flex-col items-center justify-start pt-10 sm:pt-14 md:pt-16 lg:pt-20"
+      className="relative w-full h-[100dvh] min-h-[580px] overflow-hidden select-none bg-[#FDF8F3] flex flex-col items-center justify-center py-6 sm:py-10 md:py-14"
     >
       {/* =========================================================================
           BACKGROUND ANIMATED VIDEO (100% Native Sharpness, Zero Cuts/Jumps)
@@ -156,20 +156,20 @@ export const AnimatedScenicHero: React.FC<AnimatedScenicHeroProps> = ({ onExplor
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
-        className="relative z-30 max-w-3xl w-[92%] sm:w-[86%] md:w-[75%] mx-auto text-center px-4 flex flex-col items-center justify-start pointer-events-auto -translate-y-2 sm:-translate-y-4 md:-translate-y-6"
+        className="relative z-30 max-w-3xl w-[94%] sm:w-[88%] md:w-[78%] mx-auto text-center px-3 sm:px-4 flex flex-col items-center justify-center pointer-events-auto -translate-y-2 sm:-translate-y-4 md:-translate-y-5"
       >
         {/* 1. Radhe Radhe Top Greetings (Refined proportions to give prominent space to royal logo) */}
         <div className="flex flex-col items-center mb-1">
           {/* Devanagari राधे राधे */}
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-devanagari font-bold text-charcoal tracking-[0.22em] drop-shadow-[0_1px_2px_rgba(255,255,255,0.9)]">
+          <h2 className="text-xl sm:text-3xl md:text-4xl font-devanagari font-bold text-charcoal tracking-[0.2em] sm:tracking-[0.22em] drop-shadow-[0_1px_2px_rgba(255,255,255,0.9)]">
             राधे राधे
           </h2>
           {/* English RADHE RADHE */}
-          <p className="text-[9px] sm:text-[10px] font-sans font-bold tracking-[0.32em] text-marigold-800 uppercase drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)] mt-0.5">
+          <p className="text-[9px] sm:text-[10px] font-sans font-bold tracking-[0.28em] sm:tracking-[0.32em] text-marigold-800 uppercase drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)] mt-0.5">
             RADHE RADHE
           </p>
           {/* TOGETHER WITH OUR FAMILIES */}
-          <p className="text-[9px] sm:text-[10px] font-sans font-bold tracking-[0.25em] text-charcoal-soft uppercase drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)] mt-1.5 sm:mt-2">
+          <p className="text-[9px] sm:text-[10px] font-sans font-bold tracking-[0.2em] sm:tracking-[0.25em] text-charcoal-soft uppercase drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)] mt-1 sm:mt-2">
             TOGETHER WITH OUR FAMILIES
           </p>
           {/* The one where we begin forever. */}
@@ -183,7 +183,7 @@ export const AnimatedScenicHero: React.FC<AnimatedScenicHeroProps> = ({ onExplor
           initial={{ scale: 0.85, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 1.0, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="w-36 h-36 sm:w-44 sm:h-44 md:w-48 md:h-48 my-1 sm:my-2 flex items-center justify-center select-none hover:scale-105 transition-transform duration-300"
+          className="w-28 h-28 sm:w-40 sm:h-40 md:w-44 md:h-44 lg:w-48 lg:h-48 my-1 sm:my-2 flex items-center justify-center select-none hover:scale-105 transition-transform duration-300"
         >
           <img
             src="/images/rv-royal-logo.png"
@@ -196,7 +196,7 @@ export const AnimatedScenicHero: React.FC<AnimatedScenicHeroProps> = ({ onExplor
             Rendered in the original deep espresso charcoal (#2A1E22) with rani rose ampersand */}
         <h1
           aria-label={`${couple.bride.firstName} & ${couple.groom.firstName}`}
-          className="relative inline-flex items-center justify-center flex-wrap text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-serif font-bold tracking-tight leading-[1.08] text-charcoal drop-shadow-[0_2px_4px_rgba(255,255,255,0.85)] my-1.5 sm:my-2 select-none"
+          className="relative inline-flex items-center justify-center flex-wrap text-[2.1rem] sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-serif font-bold tracking-tight leading-[1.08] text-charcoal drop-shadow-[0_2px_4px_rgba(255,255,255,0.85)] my-1 sm:my-2 select-none"
         >
           {/* Bride Name: Vaishali (Typed letter by letter) */}
           <span className="inline-flex items-center">
@@ -276,11 +276,11 @@ export const AnimatedScenicHero: React.FC<AnimatedScenicHeroProps> = ({ onExplor
         >
           <button
             onClick={handleExploreClick}
-            className="group relative inline-flex items-center justify-center gap-2.5 px-8 sm:px-11 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-blush-500 via-blush-600 to-marigold-500 hover:from-blush-600 hover:to-marigold-600 text-white font-sans font-bold text-xs sm:text-sm tracking-[0.22em] uppercase shadow-xl shadow-blush-500/30 hover:shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer border border-white/80"
+            className="group relative inline-flex items-center justify-center gap-2 sm:gap-2.5 px-5 sm:px-9 md:px-11 py-3 sm:py-3.5 md:py-4 rounded-full bg-gradient-to-r from-blush-500 via-blush-600 to-marigold-500 hover:from-blush-600 hover:to-marigold-600 text-white font-sans font-bold text-[11px] sm:text-xs md:text-sm tracking-[0.12em] sm:tracking-[0.2em] uppercase shadow-xl shadow-blush-500/30 hover:shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer border border-white/80 max-w-full"
           >
-            <Sparkles className="w-4 h-4 text-marigold-200 animate-spin-slow" />
-            <span className="font-extrabold tracking-[0.2em]">TAP TO UNFOLD YOUR INVITATION</span>
-            <span className="text-base font-bold transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
+            <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-marigold-200 animate-spin-slow shrink-0" />
+            <span className="font-extrabold">TAP TO UNFOLD YOUR INVITATION</span>
+            <span className="text-sm sm:text-base font-bold transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 shrink-0">
               ↗
             </span>
           </button>

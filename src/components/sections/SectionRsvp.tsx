@@ -46,14 +46,14 @@ export const SectionRsvp: React.FC = () => {
   };
 
   return (
-    <section id="rsvp" className="py-20 md:py-28 px-4 bg-cream-100 relative overflow-hidden">
+    <section id="rsvp" className="py-14 sm:py-20 md:py-28 px-4 bg-cream-100 relative overflow-hidden">
       <div className="max-w-2xl mx-auto text-center">
         {/* Header */}
         <GlideIn direction="up" distance={30}>
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-blush-200 shadow-xs text-xs font-sans font-semibold text-blush-600 tracking-widest uppercase mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-marigold-500" />
+          <div className="inline-flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-white/80 border border-blush-200 shadow-xs text-[10px] sm:text-xs font-sans font-semibold text-blush-600 tracking-wider sm:tracking-widest uppercase mb-4 max-w-full">
+            <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-marigold-500 shrink-0" />
             <span>॥ उपस्थिति सूचना · RSVP ॥</span>
-            <Sparkles className="w-3.5 h-3.5 text-marigold-500" />
+            <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-marigold-500 shrink-0" />
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-charcoal tracking-tight">
@@ -104,12 +104,12 @@ export const SectionRsvp: React.FC = () => {
               </button>
             </motion.div>
           ) : (
-            <div className="p-8 sm:p-10 rounded-3xl bg-white/95 border-2 border-blush-300 shadow-xl relative overflow-hidden">
+            <div className="p-5 sm:p-8 md:p-10 rounded-3xl bg-white/95 border-2 border-blush-300 shadow-xl relative overflow-hidden">
               {/* "I'm Coming" Button */}
               <button
                 type="button"
                 onClick={() => setIsExpanded(!isExpanded)}
-                className="group relative inline-flex items-center justify-center gap-3 px-8 sm:px-12 py-4 rounded-full bg-gradient-to-r from-blush-500 via-blush-600 to-marigold-500 hover:from-blush-600 hover:to-marigold-600 text-white font-sans font-bold text-xs sm:text-sm tracking-[0.2em] uppercase shadow-lg shadow-blush-500/30 hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer border border-white/80"
+                className="group relative inline-flex items-center justify-center gap-2.5 sm:gap-3 px-7 sm:px-12 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-blush-500 via-blush-600 to-marigold-500 hover:from-blush-600 hover:to-marigold-600 text-white font-sans font-bold text-xs sm:text-sm tracking-[0.16em] sm:tracking-[0.2em] uppercase shadow-lg shadow-blush-500/30 hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer border border-white/80"
               >
                 <Heart className="w-4 h-4 fill-white" />
                 <span>{isExpanded ? "Hide Details" : "I'm Coming!"}</span>
@@ -159,7 +159,7 @@ export const SectionRsvp: React.FC = () => {
                           placeholder="e.g. Ananya & Kunal Sharma"
                           value={formData.guestName}
                           onChange={(e) => setFormData({ ...formData, guestName: e.target.value })}
-                          className="w-full px-4 py-3 text-sm rounded-xl border border-blush-300 focus:outline-none focus:ring-2 focus:ring-blush-400 bg-cream-50 text-charcoal"
+                          className="w-full px-4 py-3 text-base sm:text-sm rounded-xl border border-blush-300 focus:outline-none focus:ring-2 focus:ring-blush-400 bg-cream-50 text-charcoal"
                         />
                       </div>
 
@@ -173,7 +173,7 @@ export const SectionRsvp: React.FC = () => {
                           <select
                             value={formData.guestCount}
                             onChange={(e) => setFormData({ ...formData, guestCount: e.target.value })}
-                            className="w-full px-4 py-3 text-sm rounded-xl border border-blush-300 focus:outline-none focus:ring-2 focus:ring-blush-400 bg-cream-50 text-charcoal"
+                            className="w-full px-4 py-3 text-base sm:text-sm rounded-xl border border-blush-300 focus:outline-none focus:ring-2 focus:ring-blush-400 bg-cream-50 text-charcoal"
                           >
                             <option value="1">1 Person (Just me)</option>
                             <option value="2">2 People (Couple / +1)</option>
@@ -191,7 +191,7 @@ export const SectionRsvp: React.FC = () => {
                           <select
                             value={formData.attendance}
                             onChange={(e) => setFormData({ ...formData, attendance: e.target.value })}
-                            className="w-full px-4 py-3 text-sm rounded-xl border border-blush-300 focus:outline-none focus:ring-2 focus:ring-blush-400 bg-cream-50 text-charcoal"
+                            className="w-full px-4 py-3 text-base sm:text-sm rounded-xl border border-blush-300 focus:outline-none focus:ring-2 focus:ring-blush-400 bg-cream-50 text-charcoal"
                           >
                             <option value="both">Both Days (30th & 31st Jan)</option>
                             <option value="day1">Day 1 Only (Mehendi & Sangeet)</option>
@@ -211,7 +211,7 @@ export const SectionRsvp: React.FC = () => {
                           placeholder="Which banger will get you dancing by the bonfire?"
                           value={formData.songRequest}
                           onChange={(e) => setFormData({ ...formData, songRequest: e.target.value })}
-                          className="w-full px-4 py-3 text-sm rounded-xl border border-blush-300 focus:outline-none focus:ring-2 focus:ring-blush-400 bg-cream-50 text-charcoal"
+                          className="w-full px-4 py-3 text-base sm:text-sm rounded-xl border border-blush-300 focus:outline-none focus:ring-2 focus:ring-blush-400 bg-cream-50 text-charcoal"
                         />
                       </div>
 
@@ -225,7 +225,7 @@ export const SectionRsvp: React.FC = () => {
                           placeholder="Vegetarian, Jain food, or travel notes..."
                           value={formData.note}
                           onChange={(e) => setFormData({ ...formData, note: e.target.value })}
-                          className="w-full px-4 py-3 text-sm rounded-xl border border-blush-300 focus:outline-none focus:ring-2 focus:ring-blush-400 bg-cream-50 text-charcoal"
+                          className="w-full px-4 py-3 text-base sm:text-sm rounded-xl border border-blush-300 focus:outline-none focus:ring-2 focus:ring-blush-400 bg-cream-50 text-charcoal"
                         />
                       </div>
 

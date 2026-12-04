@@ -15,10 +15,10 @@ export const FloatingAudioPill: React.FC = () => {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-40">
+    <div className="fixed bottom-3 right-3 sm:bottom-6 sm:right-6 z-40">
       <button
         onClick={handleToggle}
-        className={`group flex items-center gap-2.5 px-4 py-2.5 rounded-full shadow-lg border backdrop-blur-md transition-all duration-300 hover:scale-105 active:scale-95 ${
+        className={`group flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 py-2 sm:py-2.5 rounded-full shadow-lg border backdrop-blur-md transition-all duration-300 hover:scale-105 active:scale-95 ${
           isPlaying
             ? 'bg-cream-50/95 border-blush-300 text-blush-600 shadow-blush-300/30'
             : 'bg-white/90 border-charcoal/10 text-charcoal-muted hover:text-charcoal'
@@ -36,7 +36,7 @@ export const FloatingAudioPill: React.FC = () => {
           <VolumeX className="w-4 h-4 text-charcoal-muted" />
         )}
 
-        <span className="text-xs font-semibold tracking-wider uppercase font-sans">
+        <span className="text-[11px] sm:text-xs font-semibold tracking-wider uppercase font-sans">
           {isPlaying ? "Music On" : "Sound Off"}
         </span>
 
