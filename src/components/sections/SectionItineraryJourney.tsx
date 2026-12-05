@@ -17,6 +17,7 @@ import { GlideIn } from '@/components/animations/GlideIn';
 import { MehendiLiveArtwork } from '@/components/motifs/MehendiLiveArtwork';
 import { GodSagaiLiveArtwork } from '@/components/motifs/GodSagaiLiveArtwork';
 import { SangeetLiveArtwork } from '@/components/motifs/SangeetLiveArtwork';
+import { HaldiLiveArtwork } from '@/components/motifs/HaldiLiveArtwork';
 
 const getCeremonyIcon = (iconName: string) => {
   switch (iconName) {
@@ -367,6 +368,8 @@ export const SectionItineraryJourney: React.FC = () => {
               <GodSagaiLiveArtwork />
             ) : ceremony.id === 'day-1-sangeet' ? (
               <SangeetLiveArtwork />
+            ) : ceremony.id === 'day-2-haldi' ? (
+              <HaldiLiveArtwork />
             ) : (
               <div className="rounded-2xl overflow-hidden border-2 border-dashed border-marigold-300/80 bg-gradient-to-br from-blush-50/80 via-cream-50 to-amber-50/80 p-4 sm:p-6 text-center relative shadow-inner">
                 {ceremony.watercolorGraphicUrl ? (
