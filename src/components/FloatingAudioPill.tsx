@@ -1,21 +1,24 @@
 import React, { useState, useEffect } from 'react';
-import { Volume2, VolumeX } from 'lucide-react';
-import { audioEngine } from '@/utils/audioEngine';
+import { Volume2, VolumeX, Music } from 'lucide-react';
+import { audioEngine, AudioStatus } from '@/utils/audioEngine';
 import { WEDDING_DATA } from '@/config/weddingConfig';
 
 export const FloatingAudioPill: React.FC = () => {
-  const [isPlaying, setIsPlaying] = useState<boolean>(false);
+  const [status, setStatus] = useState<AudioStatus>('muted');
 
   useEffect(() => {
     audioEngine.init(WEDDING_DATA.mediaPlaceholders.backgroundMusicUrl, true);
-    setIsPlaying(audioEngine.getIsPlaying());
-    return audioEngine.subscribe(setIsPlaying);
+    setStatus(audioEngine.getStatus());
+    return audioEngine.subscribe(setStatus);
   }, []);
 
-  const handleToggle = () => {
-    const active = audioEngine.toggle();
-    setIsPlaying(active);
+  const handleToggle = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    audioEngine.toggle();
   };
+
+  const isPlaying = status === 'playing';
+  const awaitingGesture = status === 'awaiting-gesture';
 
   return (
     <div className="fixed bottom-3 right-3 sm:bottom-6 sm:right-6 z-40">
@@ -24,6 +27,8 @@ export const FloatingAudioPill: React.FC = () => {
         className={`group flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 py-2 sm:py-2.5 rounded-full shadow-lg border backdrop-blur-md transition-all duration-300 hover:scale-105 active:scale-95 ${
           isPlaying
             ? 'bg-cream-50/95 border-blush-300 text-blush-600 shadow-blush-300/30'
+            : awaitingGesture
+            ? 'bg-marigold-50/95 border-marigold-400 text-blush-700 shadow-marigold-400/30 animate-pulse'
             : 'bg-white/90 border-charcoal/10 text-charcoal-muted hover:text-charcoal'
         }`}
         aria-label="Toggle background music"
@@ -35,12 +40,14 @@ export const FloatingAudioPill: React.FC = () => {
             <span className="w-[3px] bg-marigold-500 rounded-full animate-[pulseSubtle_1.1s_ease-in-out_infinite] h-2"></span>
             <span className="w-[3px] bg-blush-500 rounded-full animate-[pulseSubtle_0.6s_ease-in-out_infinite] h-3.5"></span>
           </div>
+        ) : awaitingGesture ? (
+          <Music className="w-4 h-4 text-blush-600" />
         ) : (
           <VolumeX className="w-4 h-4 text-charcoal-muted" />
         )}
 
         <span className="text-[11px] sm:text-xs font-semibold tracking-wider uppercase font-sans">
-          {isPlaying ? "Music On" : "Sound Off"}
+          {isPlaying ? 'Music On' : awaitingGesture ? 'Tap for Music' : 'Sound Off'}
         </span>
 
         {isPlaying && (
