@@ -141,7 +141,7 @@ export const WEDDING_DATA = {
     closingSunsetMandap: null as string | null, // e.g. "/images/closing-sunset-mandap.png"
     closingSunsetMandapLabel: "[PLACEHOLDER: Closing Sunset Mandap Illustration in the Kumaon Hills]",
 
-    backgroundMusicUrl: "" as string, // Fallback synthesized flute/santoor audio runs automatically if blank!
+    backgroundMusicUrl: "/audio/kabira-encore.mp3" as string, // Kabira (Encore) wedding soundtrack
   },
 
   // Guest Secret Date Reveal & Gamification

@@ -1,12 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 import { audioEngine } from '@/utils/audioEngine';
+import { WEDDING_DATA } from '@/config/weddingConfig';
 
 export const FloatingAudioPill: React.FC = () => {
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
 
   useEffect(() => {
+    audioEngine.init(WEDDING_DATA.mediaPlaceholders.backgroundMusicUrl);
     setIsPlaying(audioEngine.getIsPlaying());
+    return audioEngine.subscribe(setIsPlaying);
   }, []);
 
   const handleToggle = () => {

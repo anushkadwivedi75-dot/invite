@@ -13,6 +13,7 @@ class MountainAudioEngine {
   private gainNode: GainNode | null = null;
   private customAudio: HTMLAudioElement | null = null;
   private customAudioUrl: string = "";
+  private listeners: Set<(playing: boolean) => void> = new Set();
 
   // Pentatonic mountain raga frequencies (Raga Bhupali: Sa, Re, Ga, Pa, Dha)
   private notes = [
@@ -31,12 +32,30 @@ class MountainAudioEngine {
 
   constructor() {}
 
+  public subscribe(listener: (playing: boolean) => void): () => void {
+    this.listeners.add(listener);
+    return () => {
+      this.listeners.delete(listener);
+    };
+  }
+
+  private notifyListeners() {
+    this.listeners.forEach((cb) => cb(this.isPlaying));
+  }
+
   public init(customUrl?: string) {
-    if (customUrl) {
-      this.customAudioUrl = customUrl;
-      this.customAudio = new Audio(customUrl);
-      this.customAudio.loop = true;
-      this.customAudio.volume = 0.5;
+    if (!customUrl || this.customAudioUrl === customUrl) return;
+    const wasPlaying = this.isPlaying;
+    if (this.customAudio) {
+      this.customAudio.pause();
+    }
+    this.customAudioUrl = customUrl;
+    this.customAudio = new Audio(customUrl);
+    this.customAudio.loop = true;
+    this.customAudio.preload = 'auto';
+    this.customAudio.volume = 0.65;
+    if (wasPlaying) {
+      this.customAudio.play().catch(() => {});
     }
   }
 
@@ -144,6 +163,7 @@ class MountainAudioEngine {
   public play() {
     if (this.isPlaying) return;
     this.isPlaying = true;
+    this.notifyListeners();
 
     if (this.customAudio && this.customAudioUrl) {
       this.customAudio.play().catch(() => {
@@ -174,6 +194,7 @@ class MountainAudioEngine {
 
   public pause() {
     this.isPlaying = false;
+    this.notifyListeners();
     if (this.timerId) {
       clearTimeout(this.timerId);
       this.timerId = null;
