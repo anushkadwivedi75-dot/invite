@@ -14,6 +14,7 @@ import {
   Gem,
 } from 'lucide-react';
 import { GlideIn } from '@/components/animations/GlideIn';
+import { MehendiLiveArtwork } from '@/components/motifs/MehendiLiveArtwork';
 
 const getCeremonyIcon = (iconName: string) => {
   switch (iconName) {
@@ -358,25 +359,29 @@ export const SectionItineraryJourney: React.FC = () => {
             </p>
 
             {/* Spacious Watercolor Animation Slot */}
-            <div className="rounded-2xl overflow-hidden border-2 border-dashed border-marigold-300/80 bg-gradient-to-br from-blush-50/80 via-cream-50 to-amber-50/80 p-4 sm:p-6 text-center relative shadow-inner">
-              {ceremony.watercolorGraphicUrl ? (
-                <img
-                  src={ceremony.watercolorGraphicUrl}
-                  alt={`${ceremony.name} Watercolor Graphic`}
-                  className="w-full h-44 sm:h-52 object-cover rounded-xl"
-                />
-              ) : (
-                <div className="flex flex-col items-center justify-center min-h-[140px] sm:min-h-[165px]">
-                  <span className="text-3xl mb-1.5">🌸</span>
-                  <p className="text-xs font-sans font-bold text-charcoal tracking-wider uppercase">
-                    [Watercolor {ceremony.name} Slot]
-                  </p>
-                  <p className="text-[11px] font-serif italic text-charcoal-muted mt-1 max-w-xs">
-                    Custom watercolor animation space ready
-                  </p>
-                </div>
-              )}
-            </div>
+            {ceremony.id === 'day-1-mehendi' ? (
+              <MehendiLiveArtwork />
+            ) : (
+              <div className="rounded-2xl overflow-hidden border-2 border-dashed border-marigold-300/80 bg-gradient-to-br from-blush-50/80 via-cream-50 to-amber-50/80 p-4 sm:p-6 text-center relative shadow-inner">
+                {ceremony.watercolorGraphicUrl ? (
+                  <img
+                    src={ceremony.watercolorGraphicUrl}
+                    alt={`${ceremony.name} Watercolor Graphic`}
+                    className="w-full h-44 sm:h-52 object-cover rounded-xl"
+                  />
+                ) : (
+                  <div className="flex flex-col items-center justify-center min-h-[140px] sm:min-h-[165px]">
+                    <span className="text-3xl mb-1.5">🌸</span>
+                    <p className="text-xs font-sans font-bold text-charcoal tracking-wider uppercase">
+                      [Watercolor {ceremony.name} Slot]
+                    </p>
+                    <p className="text-[11px] font-serif italic text-charcoal-muted mt-1 max-w-xs">
+                      Custom watercolor animation space ready
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </div>
