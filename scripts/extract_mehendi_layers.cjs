@@ -37,6 +37,262 @@ function removeTinyComponents(buf, width, height, minSize) {
   }
 }
 
+/**
+ * Surgically removes the semi-transparent monochrome crown + serif 'G' watermark
+ * from Vaishali's skirt without altering her lehenga embroidery, pink flowers,
+ * or natural pleated fabric folds.
+ */
+function cleanSkirtWatermark(buf, width, height) {
+  const maxRgb = new Uint8Array(width * height);
+  const satArr = new Uint8Array(width * height);
+  for (let y = 530; y < Math.min(height, 764); y++) {
+    for (let x = 580; x < Math.min(width, 775); x++) {
+      const i = (y * width + x) * 4;
+      const r = buf[i];
+      const g = buf[i + 1];
+      const b = buf[i + 2];
+      const mx = Math.max(r, g, b);
+      const mn = Math.min(r, g, b);
+      maxRgb[y * width + x] = mx;
+      satArr[y * width + x] = mx - mn;
+    }
+  }
+
+  const inCrownZone = (x, y) => {
+    if (y < 552 || y >= 618) return false;
+    if (x < 606 || x > 744) return false;
+    if (y < 596 && x > 714 + (y - 552) * 0.58) return false;
+    return true;
+  };
+
+  const inGStrokeCorridor = (x, y) => {
+    if (y < 608 || y > 756 || x < 606 || x > 746) return false;
+    if (y <= 642 && x >= 722) return true;
+    const dx = (x - 672) / 64;
+    const dy = (y - 682) / 72;
+    const d = Math.sqrt(dx * dx + dy * dy);
+    if (d >= 0.66 && d <= 1.07) return true;
+    if (x >= 690 && x <= 731 && y >= 675 && y <= 754) return true;
+    if (x >= 696 && x <= 727 && y >= 615 && y <= 645) return true;
+    return false;
+  };
+
+  const wm = new Uint8Array(width * height);
+  for (let y = 552; y <= 756; y++) {
+    for (let x = 606; x <= 746; x++) {
+      const p = y * width + x;
+      if (buf[p * 4 + 3] < 150) continue;
+      const mx = maxRgb[p];
+      const sat = satArr[p];
+      const r = buf[p * 4];
+      const g = buf[p * 4 + 1];
+      const b = buf[p * 4 + 2];
+      const isVividBlue = b > r + 24 && b > g + 12;
+      const isRedPetal = r > g + 50 && r > b + 36;
+
+      if (inCrownZone(x, y)) {
+        const maxAllow = y < 568 && x >= 624 && x <= 642 ? 188 : 210;
+        if (!isVividBlue && mx <= maxAllow && sat <= 46 && (sat <= 26 || mx <= 198)) {
+          wm[p] = 1;
+        }
+      } else if (inGStrokeCorridor(x, y)) {
+        const dx = (x - 672) / 64;
+        const dy = (y - 682) / 72;
+        const d = Math.sqrt(dx * dx + dy * dy);
+        const isThinTopOrBotArch = d >= 0.84 && d <= 1.07 && (y <= 634 || y >= 734);
+        const inThickLeft = x <= 632 && y >= 628 && y <= 735;
+        const inThickRight = x >= 705 && x <= 730 && y >= 675 && y <= 754;
+        if (inThickLeft || inThickRight) {
+          if (!isVividBlue && !isRedPetal && mx <= 200 && (sat <= 56 || mx <= 178)) {
+            wm[p] = 1;
+          }
+        } else if (isThinTopOrBotArch) {
+          if (!isVividBlue && !isRedPetal && mx <= 214 && sat <= 56) {
+            wm[p] = 1;
+          }
+        } else if (!isVividBlue && !isRedPetal && sat <= 30 && mx <= 204) {
+          wm[p] = 1;
+        }
+      }
+    }
+  }
+
+  // Prune isolated specks (< 12px)
+  const visited = new Uint8Array(width * height);
+  for (let y = 552; y <= 756; y++) {
+    for (let x = 606; x <= 746; x++) {
+      const start = y * width + x;
+      if (!wm[start] || visited[start]) continue;
+      const comp = [start];
+      visited[start] = 1;
+      let hIdx = 0;
+      while (hIdx < comp.length) {
+        const p = comp[hIdx++];
+        const px = p % width;
+        const py = (p - px) / width;
+        for (let dy = -1; dy <= 1; dy++) {
+          for (let dx = -1; dx <= 1; dx++) {
+            const nx = px + dx;
+            const ny = py + dy;
+            if (nx >= 604 && nx <= 748 && ny >= 550 && ny <= 758) {
+              const np = ny * width + nx;
+              if (wm[np] && !visited[np]) {
+                visited[np] = 1;
+                comp.push(np);
+              }
+            }
+          }
+        }
+      }
+      if (comp.length < 12) {
+        for (const p of comp) wm[p] = 0;
+      }
+    }
+  }
+
+  // Bridge narrow 1-3px crossings across floral stems inside watermark strokes
+  const wmFull = Uint8Array.from(wm);
+  for (let y = 553; y <= 755; y++) {
+    for (let x = 607; x <= 745; x++) {
+      const p = y * width + x;
+      if (wm[p] || (!inCrownZone(x, y) && !inGStrokeCorridor(x, y))) continue;
+      let l = false,
+        r = false,
+        u = false,
+        d = false;
+      for (let k = 1; k <= 3; k++) {
+        if (wm[y * width + (x - k)]) l = true;
+        if (wm[y * width + (x + k)]) r = true;
+        if (wm[(y - k) * width + x]) u = true;
+        if (wm[(y + k) * width + x]) d = true;
+      }
+      if ((l && r) || (u && d)) wmFull[p] = 1;
+    }
+  }
+
+  // Exclude 2px edge rim from clean-cream sampling so anti-aliased fringes don't darken local baseline
+  const wmTainted = Uint8Array.from(wmFull);
+  for (let y = 550; y <= 758; y++) {
+    for (let x = 604; x <= 748; x++) {
+      if (wmFull[y * width + x]) {
+        for (let dy = -2; dy <= 2; dy++) {
+          for (let dx = -2; dx <= 2; dx++) {
+            const nx = x + dx;
+            const ny = y + dy;
+            if (nx >= 0 && nx < width && ny >= 0 && ny < height) {
+              wmTainted[ny * width + nx] = 1;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  const sampleCleanCream = (cx, cy, rad) => {
+    let wSum = 0,
+      rSum = 0,
+      gSum = 0,
+      bSum = 0;
+    for (let dy = -rad; dy <= rad; dy++) {
+      const ny = cy + dy;
+      if (ny < 535 || ny >= height) continue;
+      for (let dx = -rad; dx <= rad; dx++) {
+        const nx = cx + dx;
+        if (nx < 585 || nx >= 770) continue;
+        const p = ny * width + nx;
+        if (wmTainted[p] || buf[p * 4 + 3] < 200) continue;
+        if (satArr[p] <= 25 && maxRgb[p] >= 186) {
+          const wt = 1 / (dx * dx * 2.2 + dy * dy * 0.6 + 1.5);
+          rSum += buf[p * 4] * wt;
+          gSum += buf[p * 4 + 1] * wt;
+          bSum += buf[p * 4 + 2] * wt;
+          wSum += wt;
+        }
+      }
+    }
+    return wSum > 0 ? [rSum / wSum, gSum / wSum, bSum / wSum] : null;
+  };
+  const getCream = (cx, cy) =>
+    sampleCleanCream(cx, cy, 7) || sampleCleanCream(cx, cy, 14) || [236, 226, 216];
+
+  const srcCopy = Buffer.from(buf);
+  const ATTEN = 0.295;
+  for (let y = 550; y <= 758; y++) {
+    for (let x = 604; x <= 748; x++) {
+      const p = y * width + x;
+      if (srcCopy[p * 4 + 3] < 150) continue;
+      if (!inCrownZone(x, y) && !inGStrokeCorridor(x, y)) continue;
+
+      let dist = 0;
+      if (wmFull[p]) {
+        dist = 1;
+      } else {
+        let d1 = false,
+          d2 = false;
+        for (let dy = -2; dy <= 2; dy++) {
+          for (let dx = -2; dx <= 2; dx++) {
+            if (wmFull[(y + dy) * width + (x + dx)]) {
+              if (Math.abs(dx) <= 1 && Math.abs(dy) <= 1) d1 = true;
+              else d2 = true;
+            }
+          }
+        }
+        if (d1) dist = 2;
+        else if (d2) dist = 3;
+      }
+      if (dist === 0) continue;
+
+      const idx = p * 4;
+      const r = srcCopy[idx];
+      const g = srcCopy[idx + 1];
+      const b = srcCopy[idx + 2];
+      const sat = satArr[p];
+      const mx = maxRgb[p];
+      const [cr, cg, cb] = getCream(x, y);
+      const cMx = Math.max(cr, cg, cb);
+      const drop = Math.max(0, cMx - mx);
+
+      if (inCrownZone(x, y) && sat <= 26) {
+        const wB =
+          dist === 1 ? 1.0 : dist === 2 ? (drop >= 4 ? 0.94 : 0) : drop >= 6 ? 0.55 : 0;
+        if (wB > 0) {
+          buf[idx] = Math.max(0, Math.min(255, Math.round(r * (1 - wB) + cr * wB)));
+          buf[idx + 1] = Math.max(0, Math.min(255, Math.round(g * (1 - wB) + cg * wB)));
+          buf[idx + 2] = Math.max(0, Math.min(255, Math.round(b * (1 - wB) + cb * wB)));
+        }
+      } else if (dist >= 2 && sat <= 26 && drop >= 4) {
+        const wB = dist === 2 ? 0.85 : 0.45;
+        buf[idx] = Math.max(0, Math.min(255, Math.round(r * (1 - wB) + cr * wB)));
+        buf[idx + 1] = Math.max(0, Math.min(255, Math.round(g * (1 - wB) + cg * wB)));
+        buf[idx + 2] = Math.max(0, Math.min(255, Math.round(b * (1 - wB) + cb * wB)));
+      } else {
+        const m = dist === 1 ? 1.0 : drop >= 8 ? (dist === 2 ? 0.65 : 0.3) : 0;
+        if (m > 0.02) {
+          const rawGain = 1 / (1 - ATTEN * m);
+          const gain = Math.max(1.0, mx > 0 ? Math.min(rawGain, (cMx + 3) / mx) : rawGain);
+          let nr = r * gain;
+          let ng = g * gain;
+          let nb = b * gain;
+          if (sat <= 24 && mx >= 140) {
+            const targetMx = Math.min(cMx, Math.max(nr, ng, nb));
+            const ratio = targetMx / (cMx || 1);
+            const tR = cr * ratio;
+            const tG = cg * ratio;
+            const tB = cb * ratio;
+            const k = m > 0.7 ? 0.75 : 0.5;
+            nr = nr * (1 - k) + tR * k;
+            ng = ng * (1 - k) + tG * k;
+            nb = nb * (1 - k) + tB * k;
+          }
+          buf[idx] = Math.max(0, Math.min(255, Math.round(nr)));
+          buf[idx + 1] = Math.max(0, Math.min(255, Math.round(ng)));
+          buf[idx + 2] = Math.max(0, Math.min(255, Math.round(nb)));
+        }
+      }
+    }
+  }
+}
+
 async function extractMehendiLayers() {
   if (!fs.existsSync(OUT_DIR)) {
     fs.mkdirSync(OUT_DIR, { recursive: true });
@@ -399,6 +655,9 @@ async function extractMehendiLayers() {
   removeTinyComponents(brideArtistsBuf, width, height, 250);
   removeTinyComponents(dholakBuf, width, height, 150);
   removeTinyComponents(cushionsBuf, width, height, 150);
+
+  // Remove the semi-transparent grey 'G' + crown watermark from Vaishali's skirt cleanly
+  cleanSkirtWatermark(brideArtistsBuf, width, height);
 
   // Clean 4px underfill on Groom ONLY behind upper-shoulder overlap (y: 268..435) using sky-blue sleeve pixels
   const groomSnapshot = Buffer.from(groomBuf);

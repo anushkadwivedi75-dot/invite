@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { GlideIn } from '@/components/animations/GlideIn';
 import { MehendiLiveArtwork } from '@/components/motifs/MehendiLiveArtwork';
+import { GodSagaiLiveArtwork } from '@/components/motifs/GodSagaiLiveArtwork';
 
 const getCeremonyIcon = (iconName: string) => {
   switch (iconName) {
@@ -361,6 +362,8 @@ export const SectionItineraryJourney: React.FC = () => {
             {/* Spacious Watercolor Animation Slot */}
             {ceremony.id === 'day-1-mehendi' ? (
               <MehendiLiveArtwork />
+            ) : ceremony.id === 'day-1-godsagai' ? (
+              <GodSagaiLiveArtwork />
             ) : (
               <div className="rounded-2xl overflow-hidden border-2 border-dashed border-marigold-300/80 bg-gradient-to-br from-blush-50/80 via-cream-50 to-amber-50/80 p-4 sm:p-6 text-center relative shadow-inner">
                 {ceremony.watercolorGraphicUrl ? (
