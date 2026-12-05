@@ -19,6 +19,7 @@ import { GodSagaiLiveArtwork } from '@/components/motifs/GodSagaiLiveArtwork';
 import { SangeetLiveArtwork } from '@/components/motifs/SangeetLiveArtwork';
 import { HaldiLiveArtwork } from '@/components/motifs/HaldiLiveArtwork';
 import { PherasLiveArtwork } from '@/components/motifs/PherasLiveArtwork';
+import { ShaadiLiveArtwork } from '@/components/motifs/ShaadiLiveArtwork';
 
 const getCeremonyIcon = (iconName: string) => {
   switch (iconName) {
@@ -371,6 +372,8 @@ export const SectionItineraryJourney: React.FC = () => {
               <SangeetLiveArtwork />
             ) : ceremony.id === 'day-2-haldi' ? (
               <HaldiLiveArtwork />
+            ) : ceremony.id === 'day-2-wedding' ? (
+              <ShaadiLiveArtwork />
             ) : ceremony.id === 'day-2-pheras' ? (
               <PherasLiveArtwork />
             ) : (
