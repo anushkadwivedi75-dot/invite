@@ -1,24 +1,20 @@
 /**
  * AUDIO ENGINE FOR HIMALAYAN WEDDING INVITATION
  * ==============================================
- * Attempts immediate playback on page load (starts automatically in browsers/sessions
- * that allow unmuted autoplay). Whenever a browser enforces gesture-before-audio,
- * keeps unlock listeners active across click/touchend/pointerup/keydown until
- * playback actually succeeds, while letting the user mute anytime via the pill.
+ * Starts the configured soundtrack automatically on page load using a DOM-mounted
+ * <audio autoplay loop> element, falling back to silent gesture-unlock listeners
+ * only if the visitor's browser blocks unmuted autoplay prior to interaction.
  */
-
-export type AudioStatus = 'playing' | 'awaiting-gesture' | 'muted';
 
 class MountainAudioEngine {
   private ctx: AudioContext | null = null;
-  private isPlaying: boolean = false;
-  private awaitingGesture: boolean = false;
+  private isEnabled: boolean = true;
   private userMuted: boolean = false;
   private timerId: number | null = null;
   private gainNode: GainNode | null = null;
   private customAudio: HTMLAudioElement | null = null;
   private customAudioUrl: string = "";
-  private listeners: Set<(status: AudioStatus) => void> = new Set();
+  private listeners: Set<(playing: boolean) => void> = new Set();
   private unlockAttached: boolean = false;
 
   // Pentatonic mountain raga frequencies (Raga Bhupali)
@@ -28,13 +24,7 @@ class MountainAudioEngine {
 
   constructor() {}
 
-  public getStatus(): AudioStatus {
-    if (this.userMuted) return 'muted';
-    if (this.isPlaying) return 'playing';
-    return this.awaitingGesture ? 'awaiting-gesture' : 'muted';
-  }
-
-  public subscribe(listener: (status: AudioStatus) => void): () => void {
+  public subscribe(listener: (playing: boolean) => void): () => void {
     this.listeners.add(listener);
     return () => {
       this.listeners.delete(listener);
@@ -42,8 +32,7 @@ class MountainAudioEngine {
   }
 
   private notifyListeners() {
-    const status = this.getStatus();
-    this.listeners.forEach((cb) => cb(status));
+    this.listeners.forEach((cb) => cb(this.isEnabled && !this.userMuted));
   }
 
   private handleUnlockGesture = () => {
@@ -51,19 +40,17 @@ class MountainAudioEngine {
       this.detachUnlockListeners();
       return;
     }
-    this.attemptCustomAudioPlay();
+    this.tryPlayCustomAudio();
   };
 
   private attachUnlockListeners() {
     if (this.unlockAttached || typeof window === 'undefined') return;
     this.unlockAttached = true;
-    // Listen to click, touchend, pointerup, and keydown so iOS Safari, Android Chrome,
-    // and desktop browsers unlock on the very first valid activation gesture.
-    // Keep listeners attached until .play() actually resolves!
     window.addEventListener('click', this.handleUnlockGesture, { capture: true, passive: true });
     window.addEventListener('touchend', this.handleUnlockGesture, { capture: true, passive: true });
     window.addEventListener('pointerup', this.handleUnlockGesture, { capture: true, passive: true });
     window.addEventListener('keydown', this.handleUnlockGesture, { capture: true, passive: true });
+    window.addEventListener('wheel', this.handleUnlockGesture, { capture: true, passive: true });
   }
 
   private detachUnlockListeners() {
@@ -73,16 +60,13 @@ class MountainAudioEngine {
     window.removeEventListener('touchend', this.handleUnlockGesture, { capture: true });
     window.removeEventListener('pointerup', this.handleUnlockGesture, { capture: true });
     window.removeEventListener('keydown', this.handleUnlockGesture, { capture: true });
+    window.removeEventListener('wheel', this.handleUnlockGesture, { capture: true });
   }
 
-  private attemptCustomAudioPlay() {
-    if (!this.customAudio || !this.customAudioUrl || this.userMuted) return;
-
+  private tryPlayCustomAudio() {
+    if (!this.customAudio || this.userMuted) return;
     if (!this.customAudio.paused) {
-      this.isPlaying = true;
-      this.awaitingGesture = false;
       this.detachUnlockListeners();
-      this.notifyListeners();
       return;
     }
 
@@ -93,37 +77,39 @@ class MountainAudioEngine {
           this.customAudio?.pause();
           return;
         }
-        this.isPlaying = true;
-        this.awaitingGesture = false;
         this.detachUnlockListeners();
-        this.notifyListeners();
       })
       .catch(() => {
+        // Browser enforced autoplay policy before first interaction; stay armed silently
         if (!this.userMuted) {
-          this.isPlaying = false;
-          this.awaitingGesture = true;
           this.attachUnlockListeners();
-          this.notifyListeners();
         }
       });
   }
 
+  public attachAudioElement(audioEl: HTMLAudioElement | null, customUrl?: string) {
+    if (!audioEl || !customUrl) return;
+    this.customAudioUrl = customUrl;
+    this.customAudio = audioEl;
+    this.customAudio.volume = 0.65;
+    this.customAudio.loop = true;
+
+    if (!this.userMuted) {
+      this.isEnabled = true;
+      this.notifyListeners();
+      this.tryPlayCustomAudio();
+    }
+  }
+
   public init(customUrl?: string, autoStart: boolean = true) {
-    if (customUrl && this.customAudioUrl !== customUrl) {
-      if (this.customAudio) {
-        this.customAudio.pause();
-      }
+    if (customUrl && this.customAudioUrl !== customUrl && !this.customAudio) {
       this.customAudioUrl = customUrl;
       const audio = new Audio(customUrl);
       audio.loop = true;
+      audio.autoplay = true;
       audio.preload = 'auto';
       audio.volume = 0.65;
       audio.setAttribute('playsinline', 'true');
-      audio.onerror = () => {
-        if (!this.userMuted) {
-          this.startSynthMelody();
-        }
-      };
       this.customAudio = audio;
     }
 
@@ -230,15 +216,14 @@ class MountainAudioEngine {
 
   public play() {
     this.userMuted = false;
+    this.isEnabled = true;
+    this.notifyListeners();
 
     if (this.customAudio && this.customAudioUrl) {
-      this.attemptCustomAudioPlay();
+      this.tryPlayCustomAudio();
       return;
     }
 
-    this.isPlaying = true;
-    this.awaitingGesture = false;
-    this.notifyListeners();
     if (!this.timerId) {
       this.startSynthMelody();
     }
@@ -249,7 +234,7 @@ class MountainAudioEngine {
     this.step = 0;
 
     const playNext = () => {
-      if (!this.isPlaying) return;
+      if (!this.isEnabled || this.userMuted) return;
       const noteIdx = this.melodySeq[this.step % this.melodySeq.length];
       const freq = this.notes[noteIdx];
       this.playFluteNote(freq, 2.4);
@@ -262,8 +247,7 @@ class MountainAudioEngine {
 
   public pause() {
     this.userMuted = true;
-    this.isPlaying = false;
-    this.awaitingGesture = false;
+    this.isEnabled = false;
     this.detachUnlockListeners();
     if (this.timerId) {
       clearTimeout(this.timerId);
@@ -276,7 +260,7 @@ class MountainAudioEngine {
   }
 
   public toggle(): boolean {
-    if (this.isPlaying) {
+    if (this.getIsPlaying()) {
       this.pause();
       return false;
     } else {
@@ -286,7 +270,7 @@ class MountainAudioEngine {
   }
 
   public getIsPlaying(): boolean {
-    return this.isPlaying;
+    return this.isEnabled && !this.userMuted;
   }
 }
 
