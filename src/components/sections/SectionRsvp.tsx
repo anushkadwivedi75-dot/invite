@@ -39,18 +39,11 @@ interface RsvpFormState {
   honeyPot: string;
 }
 
-const getInitialRsvpId = () => {
-  try {
-    const saved = localStorage.getItem('vr_wedding_rsvp');
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      if (parsed?.id) return parsed.id as string;
-    }
-  } catch {
-    // ignore
-  }
-  return `RSVP-${Date.now().toString(36).toUpperCase()}`;
-};
+const createUniqueRsvpId = () =>
+  `RSVP-${Date.now().toString(36).toUpperCase()}-${Math.random()
+    .toString(36)
+    .slice(2, 6)
+    .toUpperCase()}`;
 
 export const SectionRsvp: React.FC = () => {
   const { giftWishlist, whatsappPartyGroup, rsvpCloudWebhookUrl } = WEDDING_DATA;
@@ -58,7 +51,7 @@ export const SectionRsvp: React.FC = () => {
 
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
   const [formData, setFormData] = useState<RsvpFormState>(() => ({
-    id: getInitialRsvpId(),
+    id: createUniqueRsvpId(),
     guestName: '',
     guestCount: '2',
     attendance: 'both',
@@ -195,8 +188,9 @@ export const SectionRsvp: React.FC = () => {
       .join(' | ');
 
     let excelOk = false;
+    const submissionId = createUniqueRsvpId();
     const payload = {
-      id: formData.id,
+      id: submissionId,
       guestName: formData.guestName,
       guestCount: formData.guestCount,
       attendance: formData.attendance,
@@ -260,6 +254,7 @@ export const SectionRsvp: React.FC = () => {
         'vr_wedding_rsvp',
         JSON.stringify({
           ...lightweightCopy,
+          id: submissionId,
           giftSelection: combinedGiftSelection,
           updatedAt: new Date().toISOString(),
         })
@@ -393,12 +388,29 @@ export const SectionRsvp: React.FC = () => {
 
                 <button
                   onClick={() => {
+                    setFormData({
+                      id: createUniqueRsvpId(),
+                      guestName: '',
+                      guestCount: '2',
+                      attendance: 'both',
+                      songRequest: '',
+                      selectedGifts: [],
+                      customGiftIdea: '',
+                      aadharFileName: '',
+                      aadharFileSize: 0,
+                      aadharMimeType: '',
+                      aadharBase64: '',
+                      honeyPot: '',
+                    });
+                    if (fileInputRef.current) fileInputRef.current.value = '';
+                    setAadharError(null);
+                    setSubmitError(null);
                     setIsSubmitted(false);
                     setIsExpanded(true);
                   }}
                   className="mt-6 text-xs font-semibold text-blush-600 underline underline-offset-4 cursor-pointer"
                 >
-                  Modify my RSVP details
+                  Submit Another RSVP
                 </button>
               </motion.div>
             ) : (
@@ -614,7 +626,7 @@ export const SectionRsvp: React.FC = () => {
                             </div>
                           </div>
 
-                          <div className="grid grid-cols-1 gap-2 mt-3.5">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3.5 max-h-[380px] overflow-y-auto pr-1">
                             {giftWishlist.map((item) => {
                               const isChecked = formData.selectedGifts.includes(item.label);
                               return (

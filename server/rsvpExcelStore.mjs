@@ -466,10 +466,18 @@ export async function upsertRsvpEntry(payload) {
   ensureDirectories();
   const rows = loadRsvpRows();
 
-  const rsvpId =
+  let rsvpId =
     payload.id && typeof payload.id === 'string'
       ? payload.id.trim()
       : `RSVP-${Date.now().toString(36).toUpperCase()}`;
+
+  // Guarantee unique ID per submission so successive entries never overwrite prior rows
+  if (rows.some((r) => r.id === rsvpId)) {
+    rsvpId = `${rsvpId}-${Date.now().toString(36).toUpperCase()}-${Math.random()
+      .toString(36)
+      .slice(2, 5)
+      .toUpperCase()}`;
+  }
 
   const safeGuestSlug =
     String(payload.guestName || 'guest')
@@ -500,13 +508,6 @@ export async function upsertRsvpEntry(payload) {
     if (mime.startsWith('image/')) {
       aadharEmbedBase64 = await normalizeImageForExcel(rawBuf, mime);
     }
-  } else {
-    const existing = rows.find((r) => r.id === rsvpId);
-    if (existing) {
-      if (!savedFileName) savedFileName = existing.aadharFileName || '';
-      savedRelPath = existing.aadharSavedPath || '';
-      aadharEmbedBase64 = existing.aadharEmbedBase64 || '';
-    }
   }
 
   const nowStr = new Date().toLocaleString('en-IN', {
@@ -528,12 +529,8 @@ export async function upsertRsvpEntry(payload) {
     aadharEmbedBase64,
   };
 
-  const existingIdx = rows.findIndex((r) => r.id === rsvpId);
-  if (existingIdx >= 0) {
-    rows[existingIdx] = record;
-  } else {
-    rows.push(record);
-  }
+  // Always append every entry to the next successive row in chronological order
+  rows.push(record);
 
   const { lockedInRoot } = writeRsvpStoreAndExcel(rows);
   return {

@@ -500,6 +500,76 @@ export const WEDDING_DATA = {
   // =========================================================================
   giftWishlist: [
     {
+      id: "air-fryer",
+      label: "Air Fryer",
+      quirkyNote: "Crispy samosas & french fries with 90% less guilt and 100% midnight snacking",
+    },
+    {
+      id: "couple-watches",
+      label: "Couple Watches",
+      quirkyNote: "So at least one of us actually arrives on time for dinner reservations",
+    },
+    {
+      id: "oven",
+      label: "Oven (OTG / Baking Oven)",
+      quirkyNote: "Dedicated to Rishabh's Sunday garlic bread experiments & Vaishali's cake cravings",
+    },
+    {
+      id: "shri-sam-dinner-set",
+      label: "Shri & Sam Dinner Set",
+      quirkyNote: "For hosting fancy newlywed dinners where we pretend we didn't order takeout",
+    },
+    {
+      id: "vacuum-cleaner",
+      label: "Vacuum Cleaner",
+      quirkyNote: "Turns weekend cleaning chores into a high-tech indoor sport",
+    },
+    {
+      id: "dyson-airwrap",
+      label: "Dyson Airwrap",
+      quirkyNote: "Secretly cuts 'getting ready' time in half (Rishabh will thank you silently too!)",
+    },
+    {
+      id: "cookware-knife-set",
+      label: "Cookware & Knife Set",
+      quirkyNote: "Sharp blades & shiny pans for when MasterChef ambition strikes on a Tuesday",
+    },
+    {
+      id: "nykaa-ikea-gift-card",
+      label: "Nykaa / IKEA Gift Card",
+      quirkyNote: "Guaranteed weekend adventure: assembling Swedish furniture or restocking skincare",
+    },
+    {
+      id: "mini-treadmill-walking-pad",
+      label: "Mini Treadmill Walking Pad",
+      quirkyNote: "Getting 10,000 steps in without stepping out in Delhi traffic",
+    },
+    {
+      id: "washing-machine",
+      label: "Washing Machine (Fully Automatic)",
+      quirkyNote: "Official sponsor of fresh linens, happy Sundays & zero laundry debates",
+    },
+    {
+      id: "instax-polaroid-camera",
+      label: "Instax Polaroid Camera",
+      quirkyNote: "Instant fridge-magnet memories from our honeymoon & chaotic house parties",
+    },
+    {
+      id: "duvet-bedding-quilt",
+      label: "Duvet Bedding Set with Quilt",
+      quirkyNote: "Ultra-cozy cocoon essentials for chilly winter mornings & marathon Sunday naps",
+    },
+    {
+      id: "ps5-console",
+      label: "PS5 Gaming Console with Controllers",
+      quirkyNote: "Two controllers strictly required — peaceful co-op FIFA & Mario nights ahead",
+    },
+    {
+      id: "indoor-balcony-swing",
+      label: "Indoor Balcony Swing (with Stand)",
+      quirkyNote: "First-class window seat for evening Adrak chai & golden-hour conversations",
+    },
+    {
       id: "chai-stash",
       label: "A Lifetime Supply of Darjeeling & Adrak Chai",
       quirkyNote: "Scientifically proven fuel behind 80% of our happiest mornings",
