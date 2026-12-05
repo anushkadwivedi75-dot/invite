@@ -61,9 +61,7 @@ export const AnimatedScenicHero: React.FC<AnimatedScenicHeroProps> = ({ onExplor
   }, []);
 
   const handleExploreClick = () => {
-    if (!audioEngine.getIsPlaying()) {
-      audioEngine.play();
-    }
+    audioEngine.play();
     audioEngine.playPluck(523.25);
 
     confetti({

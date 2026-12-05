@@ -1,19 +1,21 @@
 /**
  * AUDIO ENGINE FOR HIMALAYAN WEDDING INVITATION
  * ==============================================
- * Provides a self-contained Web Audio API synthesizer for mountain flute & santoor
- * ambient melodies (so it works 100% offline without external CDN dependencies),
- * plus sound effects for interactive cards, scavenger hunt, and scratch reveals.
+ * Plays the configured wedding soundtrack by default (with seamless first-gesture
+ * unlock when browsers block unmuted autoplay before interaction) and provides
+ * sound effects for interactive cards, scavenger hunt, and reveals.
  */
 
 class MountainAudioEngine {
   private ctx: AudioContext | null = null;
   private isPlaying: boolean = false;
+  private userMuted: boolean = false;
   private timerId: number | null = null;
   private gainNode: GainNode | null = null;
   private customAudio: HTMLAudioElement | null = null;
   private customAudioUrl: string = "";
   private listeners: Set<(playing: boolean) => void> = new Set();
+  private unlockAttached: boolean = false;
 
   // Pentatonic mountain raga frequencies (Raga Bhupali: Sa, Re, Ga, Pa, Dha)
   private notes = [
@@ -43,19 +45,49 @@ class MountainAudioEngine {
     this.listeners.forEach((cb) => cb(this.isPlaying));
   }
 
-  public init(customUrl?: string) {
-    if (!customUrl || this.customAudioUrl === customUrl) return;
-    const wasPlaying = this.isPlaying;
-    if (this.customAudio) {
-      this.customAudio.pause();
-    }
-    this.customAudioUrl = customUrl;
-    this.customAudio = new Audio(customUrl);
-    this.customAudio.loop = true;
-    this.customAudio.preload = 'auto';
-    this.customAudio.volume = 0.65;
-    if (wasPlaying) {
+  private handleFirstGesture = () => {
+    this.detachUnlockListeners();
+    if (!this.userMuted && this.isPlaying && this.customAudio && this.customAudio.paused) {
       this.customAudio.play().catch(() => {});
+    }
+  };
+
+  private attachUnlockListeners() {
+    if (this.unlockAttached || typeof window === 'undefined') return;
+    this.unlockAttached = true;
+    window.addEventListener('pointerdown', this.handleFirstGesture, { passive: true });
+    window.addEventListener('touchstart', this.handleFirstGesture, { passive: true });
+    window.addEventListener('keydown', this.handleFirstGesture, { passive: true });
+  }
+
+  private detachUnlockListeners() {
+    if (!this.unlockAttached || typeof window === 'undefined') return;
+    this.unlockAttached = false;
+    window.removeEventListener('pointerdown', this.handleFirstGesture);
+    window.removeEventListener('touchstart', this.handleFirstGesture);
+    window.removeEventListener('keydown', this.handleFirstGesture);
+  }
+
+  public init(customUrl?: string, autoStart: boolean = true) {
+    if (customUrl && this.customAudioUrl !== customUrl) {
+      if (this.customAudio) {
+        this.customAudio.pause();
+      }
+      this.customAudioUrl = customUrl;
+      this.customAudio = new Audio(customUrl);
+      this.customAudio.loop = true;
+      this.customAudio.preload = 'auto';
+      this.customAudio.volume = 0.65;
+      this.customAudio.onerror = () => {
+        // Only fall back to synth if audio file itself fails to load
+        if (this.isPlaying && !this.userMuted) {
+          this.startSynthMelody();
+        }
+      };
+    }
+
+    if (autoStart && !this.userMuted) {
+      this.play();
     }
   }
 
@@ -81,24 +113,21 @@ class MountainAudioEngine {
     const osc2 = this.ctx.createOscillator();
     const noteGain = this.ctx.createGain();
 
-    // Warm sine wave + soft triangle wave for wooden flute warmth
     osc.type = 'sine';
     osc.frequency.setValueAtTime(freq, now);
 
     osc2.type = 'triangle';
-    osc2.frequency.setValueAtTime(freq * 2, now); // 1st harmonic
+    osc2.frequency.setValueAtTime(freq * 2, now);
 
-    // Subtle breathy vibrato
     const vibrato = this.ctx.createOscillator();
     const vibratoGain = this.ctx.createGain();
-    vibrato.frequency.setValueAtTime(5, now); // 5Hz vibrato
+    vibrato.frequency.setValueAtTime(5, now);
     vibratoGain.gain.setValueAtTime(freq * 0.015, now);
     vibrato.connect(vibratoGain);
     vibratoGain.connect(osc.frequency);
     vibrato.start(now);
     vibrato.stop(now + duration);
 
-    // Envelope
     noteGain.gain.setValueAtTime(0.001, now);
     noteGain.gain.exponentialRampToValueAtTime(0.3, now + 0.4);
     noteGain.gain.exponentialRampToValueAtTime(0.15, now + duration * 0.6);
@@ -140,7 +169,7 @@ class MountainAudioEngine {
   public playDiyaChime() {
     this.ensureContext();
     if (!this.ctx) return;
-    const notes = [523.25, 659.25, 783.99, 1046.5]; // C5, E5, G5, C6
+    const notes = [523.25, 659.25, 783.99, 1046.5];
     notes.forEach((freq, idx) => {
       setTimeout(() => {
         this.playPluck(freq);
@@ -152,7 +181,7 @@ class MountainAudioEngine {
   public playCelebrationChime() {
     this.ensureContext();
     if (!this.ctx) return;
-    const chord = [392.0, 493.88, 587.33, 783.99]; // G chord
+    const chord = [392.0, 493.88, 587.33, 783.99];
     chord.forEach((freq, idx) => {
       setTimeout(() => {
         this.playPluck(freq);
@@ -161,19 +190,29 @@ class MountainAudioEngine {
   }
 
   public play() {
-    if (this.isPlaying) return;
-    this.isPlaying = true;
-    this.notifyListeners();
+    this.userMuted = false;
+
+    if (!this.isPlaying) {
+      this.isPlaying = true;
+      this.notifyListeners();
+    }
 
     if (this.customAudio && this.customAudioUrl) {
-      this.customAudio.play().catch(() => {
-        // Fallback to synth if custom audio fails or blocked
-        this.startSynthMelody();
+      if (!this.customAudio.paused) return;
+      this.customAudio.play().then(() => {
+        this.detachUnlockListeners();
+      }).catch(() => {
+        // Browser blocked pre-interaction autoplay; keep ON state and start on first tap/key
+        if (this.isPlaying && !this.userMuted) {
+          this.attachUnlockListeners();
+        }
       });
       return;
     }
 
-    this.startSynthMelody();
+    if (!this.timerId) {
+      this.startSynthMelody();
+    }
   }
 
   private startSynthMelody() {
@@ -193,7 +232,9 @@ class MountainAudioEngine {
   }
 
   public pause() {
+    this.userMuted = true;
     this.isPlaying = false;
+    this.detachUnlockListeners();
     this.notifyListeners();
     if (this.timerId) {
       clearTimeout(this.timerId);

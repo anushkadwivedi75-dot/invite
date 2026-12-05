@@ -7,7 +7,7 @@ export const FloatingAudioPill: React.FC = () => {
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
 
   useEffect(() => {
-    audioEngine.init(WEDDING_DATA.mediaPlaceholders.backgroundMusicUrl);
+    audioEngine.init(WEDDING_DATA.mediaPlaceholders.backgroundMusicUrl, true);
     setIsPlaying(audioEngine.getIsPlaying());
     return audioEngine.subscribe(setIsPlaying);
   }, []);
