@@ -569,41 +569,6 @@ export const WEDDING_DATA = {
       label: "Indoor Balcony Swing (with Stand)",
       quirkyNote: "First-class window seat for evening Adrak chai & golden-hour conversations",
     },
-    {
-      id: "chai-stash",
-      label: "A Lifetime Supply of Darjeeling & Adrak Chai",
-      quirkyNote: "Scientifically proven fuel behind 80% of our happiest mornings",
-    },
-    {
-      id: "carvaan-speaker",
-      label: "Bluetooth Speaker / Saregama Carvaan",
-      quirkyNote: "So Rishabh finally retires his solo bathroom acoustics",
-    },
-    {
-      id: "espresso-brew",
-      label: "Fancy Coffee Maker / Pour-Over Kit",
-      quirkyNote: "Strictly for preventing post-trek grumpy moods",
-    },
-    {
-      id: "honeymoon-upgrade",
-      label: "Honeymoon Flight / Mountain Spa Upgrade Fund",
-      quirkyNote: "Comes with 17 blurry celebratory selfies sent directly to you",
-    },
-    {
-      id: "brass-decor",
-      label: "Aesthetic Brass Lamps & Cozy Home Decor",
-      quirkyNote: "Pre-cleared by Vaishali's sacred Pinterest board",
-    },
-    {
-      id: "shagun-envelope",
-      label: "Classic Crisp Shagun (Zero Wrapping Paper)",
-      quirkyNote: "Light on luggage, heavy on love & convenience 💸",
-    },
-    {
-      id: "dance-moves-only",
-      label: "No Boxed Gifts — Just Your Best Sangeet Dance Moves!",
-      quirkyNote: "Mandatory baraat energy & loud hoots required at no extra cost",
-    },
   ],
 };
 
