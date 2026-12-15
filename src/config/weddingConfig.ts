@@ -525,11 +525,6 @@ export const WEDDING_DATA = {
       quirkyNote: "Turns weekend cleaning chores into a high-tech indoor sport",
     },
     {
-      id: "dyson-airwrap",
-      label: "Dyson Airwrap",
-      quirkyNote: "Secretly cuts 'getting ready' time in half (Rishabh will thank you silently too!)",
-    },
-    {
       id: "cookware-knife-set",
       label: "Cookware & Knife Set",
       quirkyNote: "Sharp blades & shiny pans for when MasterChef ambition strikes on a Tuesday",
@@ -567,9 +562,9 @@ export const WEDDING_DATA = {
       quirkyNote: "Ultra-cozy cocoon essentials for chilly winter mornings & marathon Sunday naps",
     },
     {
-      id: "ps5-console",
-      label: "PS5 Gaming Console with Controllers",
-      quirkyNote: "Two controllers strictly required — peaceful co-op FIFA & Mario nights ahead",
+      id: "bosch-mixer-grinder",
+      label: "Bosch Mixer / Grinder",
+      quirkyNote: "The official power-player behind Sunday sambhar chutneys, masalas & mango smoothies",
     },
     {
       id: "indoor-balcony-swing",
