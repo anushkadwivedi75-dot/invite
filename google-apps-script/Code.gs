@@ -36,9 +36,9 @@ var WISHES_HEADERS = [
 
 function extractPledgedGiftsFromSheet(sheet) {
   var pledged = {};
-  if (!sheet) return [];
+  if (!sheet) return pledged;
   var lastRow = sheet.getLastRow();
-  if (lastRow < 2) return [];
+  if (lastRow < 2) return pledged;
   var giftCol = sheet.getRange(2, 7, lastRow - 1, 1).getValues();
   var idCol = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
   for (var i = 0; i < giftCol.length; i++) {
@@ -138,6 +138,36 @@ function doPost(e) {
     var giftSelection = String(payload.giftSelection || 'Surprise / Just Blessings').trim();
     var aadharFileName = String(payload.aadharFileName || '').trim();
     var aadharBase64 = String(payload.aadharBase64 || '').trim();
+
+    var existingPledged = extractPledgedGiftsFromSheet(sheet);
+    var requestedGifts = [];
+    if (giftSelection && giftSelection !== 'Surprise / Just Blessings') {
+      var giftParts = giftSelection.split(' | ');
+      for (var gp = 0; gp < giftParts.length; gp++) {
+        var gLabel = String(giftParts[gp] || '').trim();
+        if (gLabel && gLabel.indexOf('Custom:') !== 0) {
+          requestedGifts.push(gLabel);
+        }
+      }
+    }
+    var alreadyPledged = [];
+    for (var rg = 0; rg < requestedGifts.length; rg++) {
+      var gName = requestedGifts[rg];
+      if (existingPledged[gName] && existingPledged[gName] !== rsvpId) {
+        alreadyPledged.push(gName);
+      }
+    }
+    if (alreadyPledged.length > 0) {
+      return ContentService.createTextOutput(
+        JSON.stringify({
+          ok: false,
+          conflict: true,
+          alreadyPledged: alreadyPledged,
+          pledgedGifts: Object.keys(existingPledged),
+          message: 'OH! someone already pledged to get our fav couple this!',
+        })
+      ).setMimeType(ContentService.MimeType.JSON);
+    }
 
     var timestamp = Utilities.formatDate(
       new Date(),
