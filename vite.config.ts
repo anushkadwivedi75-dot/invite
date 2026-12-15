@@ -37,9 +37,27 @@ function attachRsvpApiMiddleware(server) {
 
   server.middlewares.use('/api/rsvp', (req, res, next) => {
     if (req.method === 'GET') {
+      const rows = loadRsvpRows();
+      const pledgedSet = new Set<string>();
+      for (const row of rows) {
+        if (typeof row.giftSelection === 'string' && row.giftSelection.trim()) {
+          for (const part of row.giftSelection.split(' | ')) {
+            const label = part.trim();
+            if (label && !label.startsWith('Custom:')) {
+              pledgedSet.add(label);
+            }
+          }
+        }
+      }
       res.statusCode = 200;
       res.setHeader('Content-Type', 'application/json');
-      res.end(JSON.stringify({ ok: true, count: loadRsvpRows().length }));
+      res.end(
+        JSON.stringify({
+          ok: true,
+          count: rows.length,
+          pledgedGifts: Array.from(pledgedSet),
+        }),
+      );
       return;
     }
 

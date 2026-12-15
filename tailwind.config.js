@@ -51,6 +51,7 @@ export default {
         display: ['"Playfair Display"', '"Cormorant Garamond"', 'serif'],
         sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
         script: ['"Pinyon Script"', '"Great Vibes"', 'cursive'],
+        alex: ['"Alex Brush"', '"Pinyon Script"', 'cursive'],
         cinzel: ['"Cinzel Decorative"', 'serif'],
         devanagari: ['"Tiro Devanagari Hindi"', '"Noto Serif Devanagari"', 'serif'],
         hindi: ['"Tiro Devanagari Hindi"', '"Noto Serif Devanagari"', 'serif'],

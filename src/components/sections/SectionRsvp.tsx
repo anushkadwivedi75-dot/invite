@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import {
@@ -71,6 +71,86 @@ export const SectionRsvp: React.FC = () => {
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
+  const [pledgedGifts, setPledgedGifts] = useState<string[]>(() => {
+    try {
+      const raw = localStorage.getItem('vr_pledged_gifts');
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.filter((item): item is string => typeof item === 'string') : [];
+    } catch {
+      return [];
+    }
+  });
+  const [giftPromptMessage, setGiftPromptMessage] = useState<{ item: string; message: string } | null>(null);
+  const giftPromptTimeoutRef = useRef<number | null>(null);
+
+  const mergePledgedGifts = (incoming: string[]) => {
+    if (!incoming.length) return;
+    setPledgedGifts((prev) => {
+      const next = Array.from(new Set([...prev, ...incoming]));
+      try {
+        localStorage.setItem('vr_pledged_gifts', JSON.stringify(next));
+      } catch {
+        // ignore storage restriction
+      }
+      return next;
+    });
+  };
+
+  useEffect(() => {
+    let isCancelled = false;
+
+    const loadPledgedGifts = async () => {
+      const collected: string[] = [];
+
+      try {
+        const res = await fetch('/api/rsvp');
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data?.pledgedGifts)) {
+            for (const g of data.pledgedGifts) {
+              if (typeof g === 'string' && g.trim()) {
+                collected.push(g.trim());
+              }
+            }
+          }
+        }
+      } catch {
+        // ignore when static build runs without local middleware
+      }
+
+      if (rsvpCloudWebhookUrl) {
+        try {
+          const cloudRes = await fetch(rsvpCloudWebhookUrl);
+          const contentType = cloudRes.headers.get('content-type') || '';
+          if (cloudRes.ok && contentType.includes('application/json')) {
+            const cloudData = await cloudRes.json();
+            if (Array.isArray(cloudData?.pledgedGifts)) {
+              for (const g of cloudData.pledgedGifts) {
+                if (typeof g === 'string' && g.trim()) {
+                  collected.push(g.trim());
+                }
+              }
+            }
+          }
+        } catch {
+          // ignore if webhook does not support CORS GET
+        }
+      }
+
+      if (!isCancelled && collected.length > 0) {
+        mergePledgedGifts(collected);
+      }
+    };
+
+    loadPledgedGifts();
+
+    return () => {
+      isCancelled = true;
+      if (giftPromptTimeoutRef.current !== null) {
+        window.clearTimeout(giftPromptTimeoutRef.current);
+      }
+    };
+  }, [rsvpCloudWebhookUrl]);
 
   const compressImageDataUrl = (dataUrl: string, mimeType: string): Promise<string> => {
     return new Promise((resolve) => {
@@ -147,6 +227,21 @@ export const SectionRsvp: React.FC = () => {
   };
 
   const toggleGiftOption = (label: string) => {
+    if (pledgedGifts.includes(label)) {
+      setGiftPromptMessage({
+        item: label,
+        message: 'OH! someone already pledged to get our fav couple this!',
+      });
+      if (giftPromptTimeoutRef.current !== null) {
+        window.clearTimeout(giftPromptTimeoutRef.current);
+      }
+      giftPromptTimeoutRef.current = window.setTimeout(() => {
+        setGiftPromptMessage(null);
+      }, 5000);
+      return;
+    }
+
+    setGiftPromptMessage(null);
     setFormData((prev) => {
       const exists = prev.selectedGifts.includes(label);
       return {
@@ -259,6 +354,9 @@ export const SectionRsvp: React.FC = () => {
           updatedAt: new Date().toISOString(),
         })
       );
+      if (formData.selectedGifts.length > 0) {
+        mergePledgedGifts(formData.selectedGifts);
+      }
     } catch {
       // ignore
     }
@@ -626,33 +724,80 @@ export const SectionRsvp: React.FC = () => {
                             </div>
                           </div>
 
+                          <AnimatePresence>
+                            {giftPromptMessage && (
+                              <motion.div
+                                initial={{ opacity: 0, y: -6, scale: 0.98 }}
+                                animate={{ opacity: 1, y: 0, scale: 1 }}
+                                exit={{ opacity: 0, y: -6, scale: 0.98 }}
+                                transition={{ duration: 0.2 }}
+                                role="alert"
+                                className="mt-3 p-3 rounded-xl bg-blush-50 border border-blush-300 shadow-sm flex items-start justify-between gap-2.5 text-left"
+                              >
+                                <div className="min-w-0">
+                                  <p className="text-xs sm:text-sm font-sans font-bold text-blush-700 leading-snug">
+                                    {giftPromptMessage.message}
+                                  </p>
+                                  <p className="text-[11px] font-sans text-charcoal-muted mt-0.5">
+                                    &ldquo;{giftPromptMessage.item}&rdquo; is already spoken for — pick another gem from the list!
+                                  </p>
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => setGiftPromptMessage(null)}
+                                  className="text-blush-500 hover:text-blush-700 text-xs font-bold px-1.5 py-0.5 rounded-md shrink-0 cursor-pointer"
+                                  aria-label="Dismiss gift alert"
+                                >
+                                  ✕
+                                </button>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3.5 max-h-[380px] overflow-y-auto pr-1">
                             {giftWishlist.map((item) => {
-                              const isChecked = formData.selectedGifts.includes(item.label);
+                              const isPledged = pledgedGifts.includes(item.label);
+                              const isChecked = !isPledged && formData.selectedGifts.includes(item.label);
                               return (
                                 <button
                                   key={item.id}
                                   type="button"
                                   onClick={() => toggleGiftOption(item.label)}
+                                  aria-pressed={isChecked}
                                   className={`w-full text-left p-3 rounded-xl border transition-all cursor-pointer flex items-start gap-2.5 ${
-                                    isChecked
-                                      ? 'bg-white border-blush-500 ring-2 ring-blush-300/60 shadow-sm'
-                                      : 'bg-white/80 hover:bg-white border-marigold-200/80'
+                                    isPledged
+                                      ? 'bg-cream-100/90 border-marigold-200/80 opacity-85 hover:opacity-100 hover:border-blush-300'
+                                      : isChecked
+                                        ? 'bg-white border-blush-500 ring-2 ring-blush-300/60 shadow-sm'
+                                        : 'bg-white/80 hover:bg-white border-marigold-200/80'
                                   }`}
                                 >
                                   <span
                                     className={`mt-0.5 w-4 h-4 rounded-md border flex items-center justify-center shrink-0 text-[10px] font-bold transition-colors ${
-                                      isChecked
-                                        ? 'bg-blush-500 border-blush-500 text-white'
-                                        : 'border-blush-300 bg-cream-50'
+                                      isPledged
+                                        ? 'bg-marigold-100 border-marigold-300 text-marigold-700'
+                                        : isChecked
+                                          ? 'bg-blush-500 border-blush-500 text-white'
+                                          : 'border-blush-300 bg-cream-50'
                                     }`}
                                   >
-                                    {isChecked ? '✓' : ''}
+                                    {isPledged ? '•' : isChecked ? '✓' : ''}
                                   </span>
-                                  <div className="min-w-0">
-                                    <p className="text-xs sm:text-sm font-sans font-semibold text-charcoal leading-snug">
-                                      {item.label}
-                                    </p>
+                                  <div className="min-w-0 flex-1">
+                                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                                      <p
+                                        className={`text-xs sm:text-sm font-sans font-semibold leading-snug ${
+                                          isPledged ? 'text-charcoal-muted line-through' : 'text-charcoal'
+                                        }`}
+                                      >
+                                        {item.label}
+                                      </p>
+                                      {isPledged && (
+                                        <span className="inline-flex items-center px-1.5 py-0.5 rounded-full bg-blush-100 text-blush-700 text-[10px] font-sans font-semibold">
+                                          Pledged
+                                        </span>
+                                      )}
+                                    </div>
                                     <p className="text-[11px] font-serif italic text-charcoal-muted mt-0.5">
                                       {item.quirkyNote}
                                     </p>

@@ -109,6 +109,17 @@ export const SectionClosingCredits: React.FC = () => {
               <Heart className="w-3.5 h-3.5 text-blush-300 fill-blush-300" />
               <span>for {couple.bride.fullName} &amp; {couple.groom.fullName} · Jim Corbett 2027</span>
             </div>
+
+            <div className="pt-3 text-[11px] font-sans text-cream-200/80 flex items-center justify-center gap-x-2.5 gap-y-1 flex-wrap">
+              <span>Created by: Anushka Dwivedi</span>
+              <span className="text-marigold-300/60">·</span>
+              <a
+                href="mailto:anushkadwivedi75@gmail.com"
+                className="underline decoration-marigold-300/50 underline-offset-2 hover:text-marigold-200 transition-colors"
+              >
+                anushkadwivedi75@gmail.com
+              </a>
+            </div>
           </div>
         </GlideIn>
       </div>

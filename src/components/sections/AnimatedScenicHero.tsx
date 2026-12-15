@@ -194,7 +194,7 @@ export const AnimatedScenicHero: React.FC<AnimatedScenicHeroProps> = ({ onExplor
             Rendered in the original deep espresso charcoal (#2A1E22) with rani rose ampersand */}
                 <h1
                   aria-label={`${couple.bride.firstName} & ${couple.groom.firstName}`}
-                  className="relative inline-flex items-center justify-center flex-wrap text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-serif font-bold tracking-tight leading-[1.08] text-charcoal drop-shadow-[0_2px_4px_rgba(255,255,255,0.85)] my-1.5 sm:my-2 select-none"
+                  className="relative inline-flex items-center justify-center flex-wrap text-5xl sm:text-7xl md:text-8xl lg:text-[6.25rem] font-alex font-normal tracking-normal leading-[1.12] text-charcoal drop-shadow-[0_2px_4px_rgba(255,255,255,0.85)] my-1.5 sm:my-2 select-none"
                 >
                   {/* Bride Name: Vaishali (Typed letter by letter) */}
                   <span className="inline-flex items-center">
@@ -219,7 +219,7 @@ export const AnimatedScenicHero: React.FC<AnimatedScenicHeroProps> = ({ onExplor
                   {/* Ampersand: & (Typed in sequence) */}
                   <span className="relative inline-flex items-center mx-2 sm:mx-3.5">
                     <span
-                      className={`relative font-serif italic font-normal text-blush-500 drop-shadow-[0_1px_3px_rgba(255,255,255,0.9)] transition-opacity duration-100 ${typedIndex > brideChars.length ? 'opacity-100' : 'opacity-0'
+                      className={`relative font-alex not-italic font-normal text-blush-500 drop-shadow-[0_1px_3px_rgba(255,255,255,0.9)] transition-opacity duration-100 ${typedIndex > brideChars.length ? 'opacity-100' : 'opacity-0'
                         }`}
                     >
                       &
