@@ -182,20 +182,46 @@ function doPost(e) {
       'dd MMM yyyy, hh:mm a'
     );
 
-    // Save uploaded Aadhar Card to Google Drive folder if present (non-fatal if Drive upload hits a quirk so guest RSVP row is never lost)
-    var driveUrl = '';
+    // Save all uploaded Aadhar Cards to Google Drive folder (non-fatal if Drive upload hits a quirk so guest RSVP row is never lost)
+    var incomingAadhars = [];
+    if (Array.isArray(payload.aadharFiles) && payload.aadharFiles.length > 0) {
+      for (var af = 0; af < payload.aadharFiles.length; af++) {
+        var fItem = payload.aadharFiles[af];
+        if (fItem && fItem.base64) {
+          incomingAadhars.push({
+            fileName: String(fItem.fileName || ('aadhar-' + (af + 1) + '.jpg')).trim(),
+            base64: String(fItem.base64).trim(),
+          });
+        }
+      }
+    } else if (aadharBase64) {
+      incomingAadhars.push({
+        fileName: aadharFileName || 'aadhar.jpg',
+        base64: aadharBase64,
+      });
+    }
+
+    var driveUrls = [];
+    var uploadedFileNames = [];
     var previewFormula = '';
-    if (aadharBase64) {
+    for (var ai = 0; ai < incomingAadhars.length; ai++) {
+      var item = incomingAadhars[ai];
+      var suffixId = incomingAadhars.length > 1 ? (rsvpId + '_' + (ai + 1)) : rsvpId;
+      uploadedFileNames.push(item.fileName);
       try {
-        var saved = saveAadharToDrive(guestName, rsvpId, aadharFileName, aadharBase64);
-        driveUrl = saved.url;
-        if (saved.isImage && saved.fileId) {
+        var saved = saveAadharToDrive(guestName, suffixId, item.fileName, item.base64);
+        driveUrls.push(saved.url);
+        if (!previewFormula && saved.isImage && saved.fileId) {
           previewFormula = '=IMAGE("https://drive.google.com/uc?export=view&id=' + saved.fileId + '", 1)';
         }
       } catch (driveErr) {
-        driveUrl = 'Upload skipped (' + String(driveErr) + ')';
+        driveUrls.push('Upload skipped for ' + item.fileName + ' (' + String(driveErr) + ')');
       }
     }
+    if (uploadedFileNames.length > 0) {
+      aadharFileName = uploadedFileNames.join(', ');
+    }
+    var driveUrl = driveUrls.join('\n');
 
     // Check if this RSVP ID already exists (so "Modify RSVP" updates instead of duplicating)
     var lastRow = sheet.getLastRow();

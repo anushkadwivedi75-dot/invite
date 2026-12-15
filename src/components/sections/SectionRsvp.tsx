@@ -24,6 +24,14 @@ import { WEDDING_DATA } from '@/config/weddingConfig';
 import { audioEngine } from '@/utils/audioEngine';
 import { GlideIn } from '@/components/animations/GlideIn';
 
+interface UploadedAadharItem {
+  id: string;
+  fileName: string;
+  fileSize: number;
+  mimeType: string;
+  base64: string;
+}
+
 interface RsvpFormState {
   id: string;
   guestName: string;
@@ -36,6 +44,7 @@ interface RsvpFormState {
   aadharFileSize: number;
   aadharMimeType: string;
   aadharBase64: string;
+  aadharFiles: UploadedAadharItem[];
   honeyPot: string;
 }
 
@@ -72,6 +81,7 @@ export const SectionRsvp: React.FC = () => {
     aadharFileSize: 0,
     aadharMimeType: '',
     aadharBase64: '',
+    aadharFiles: [],
     honeyPot: '',
   }));
 
@@ -208,33 +218,84 @@ export const SectionRsvp: React.FC = () => {
     });
   };
 
-  const handleAadharChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setAadharError(null);
-    const file = e.target.files?.[0];
-    if (!file) return;
+  const readFileAsDataUrl = (file: File): Promise<string> =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
+      reader.onerror = () => reject(new Error(`Could not read ${file.name}`));
+      reader.readAsDataURL(file);
+    });
 
-    const maxBytes = 8 * 1024 * 1024; // 8 MB raw limit before smart compression
-    if (file.size > maxBytes) {
-      setAadharError('File is too large (max 8 MB). Please upload a smaller image or PDF.');
+  const handleAadharChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    setAadharError(null);
+    const selectedList = e.target.files ? Array.from(e.target.files) : [];
+    if (!selectedList.length) return;
+
+    const maxBytes = 8 * 1024 * 1024; // 8 MB raw limit per file before smart compression
+    const maxFiles = 10;
+
+    if (formData.aadharFiles.length + selectedList.length > maxFiles) {
+      setAadharError(`You can attach up to ${maxFiles} Aadhar files per RSVP.`);
+      if (fileInputRef.current) fileInputRef.current.value = '';
       return;
     }
 
-    const reader = new FileReader();
-    reader.onload = async () => {
-      const rawResult = typeof reader.result === 'string' ? reader.result : '';
-      const optimizedData = await compressImageDataUrl(rawResult, file.type);
-      setFormData((prev) => ({
+    const tooBig = selectedList.find((f) => f.size > maxBytes);
+    if (tooBig) {
+      setAadharError(`"${tooBig.name}" is too large (max 8 MB per file). Please upload a smaller image or PDF.`);
+      if (fileInputRef.current) fileInputRef.current.value = '';
+      return;
+    }
+
+    try {
+      const processed: UploadedAadharItem[] = [];
+      for (const file of selectedList) {
+        const rawResult = await readFileAsDataUrl(file);
+        const optimizedData = await compressImageDataUrl(rawResult, file.type);
+        processed.push({
+          id: `aadhar-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          fileName: file.name,
+          fileSize: file.size,
+          mimeType: file.type.startsWith('image/') ? 'image/jpeg' : file.type,
+          base64: optimizedData,
+        });
+      }
+
+      setFormData((prev) => {
+        const nextFiles = [...prev.aadharFiles, ...processed];
+        const primary = nextFiles[0];
+        return {
+          ...prev,
+          aadharFiles: nextFiles,
+          aadharFileName: nextFiles.map((f) => f.fileName).join(', '),
+          aadharFileSize: nextFiles.reduce((sum, f) => sum + (f.fileSize || 0), 0),
+          aadharMimeType: primary?.mimeType || '',
+          aadharBase64: primary?.base64 || '',
+        };
+      });
+    } catch {
+      setAadharError('Could not read one of the selected files. Please try another photo or PDF.');
+    } finally {
+      if (fileInputRef.current) {
+        fileInputRef.current.value = '';
+      }
+    }
+  };
+
+  const handleRemoveAadharItem = (targetId: string) => {
+    setAadharError(null);
+    setFormData((prev) => {
+      const nextFiles = prev.aadharFiles.filter((f) => f.id !== targetId);
+      const primary = nextFiles[0];
+      return {
         ...prev,
-        aadharFileName: file.name,
-        aadharFileSize: file.size,
-        aadharMimeType: file.type.startsWith('image/') ? 'image/jpeg' : file.type,
-        aadharBase64: optimizedData,
-      }));
-    };
-    reader.onerror = () => {
-      setAadharError('Could not read the selected file. Please try another photo or PDF.');
-    };
-    reader.readAsDataURL(file);
+        aadharFiles: nextFiles,
+        aadharFileName: nextFiles.map((f) => f.fileName).join(', '),
+        aadharFileSize: nextFiles.reduce((sum, f) => sum + (f.fileSize || 0), 0),
+        aadharMimeType: primary?.mimeType || '',
+        aadharBase64: primary?.base64 || '',
+      };
+    });
   };
 
   const handleClearAadhar = () => {
@@ -244,6 +305,7 @@ export const SectionRsvp: React.FC = () => {
       aadharFileSize: 0,
       aadharMimeType: '',
       aadharBase64: '',
+      aadharFiles: [],
     }));
     setAadharError(null);
     if (fileInputRef.current) {
@@ -297,8 +359,8 @@ export const SectionRsvp: React.FC = () => {
     if (formData.honeyPot) return;
 
     setSubmitError(null);
-    if (!formData.aadharFileName) {
-      setAadharError('Please upload a copy of your Aadhar Card for resort check-in.');
+    if (formData.aadharFiles.length === 0 && !formData.aadharFileName) {
+      setAadharError('Please upload at least one Aadhar Card photo or PDF for resort check-in.');
       return;
     }
 
@@ -338,6 +400,11 @@ export const SectionRsvp: React.FC = () => {
       giftSelection: combinedGiftSelection,
       aadharFileName: formData.aadharFileName,
       aadharBase64: formData.aadharBase64,
+      aadharFiles: formData.aadharFiles.map((f) => ({
+        fileName: f.fileName,
+        mimeType: f.mimeType,
+        base64: f.base64,
+      })),
     };
 
     let apiConflict: { alreadyPledged: string[]; pledgedGifts: string[] } | null = null;
@@ -457,13 +524,14 @@ export const SectionRsvp: React.FC = () => {
       return;
     }
 
-    // Store lightweight copy in localStorage (excluding large base64 blob)
+    // Store lightweight copy in localStorage (excluding large base64 blobs)
     try {
-      const { aadharBase64: _omit, ...lightweightCopy } = formData;
+      const { aadharBase64: _omit, aadharFiles: _omitList, ...lightweightCopy } = formData;
       localStorage.setItem(
         'vr_wedding_rsvp',
         JSON.stringify({
           ...lightweightCopy,
+          aadharCount: formData.aadharFiles.length,
           id: submissionId,
           giftSelection: combinedGiftSelection,
           updatedAt: new Date().toISOString(),
@@ -649,6 +717,7 @@ export const SectionRsvp: React.FC = () => {
                       aadharFileSize: 0,
                       aadharMimeType: '',
                       aadharBase64: '',
+                      aadharFiles: [],
                       honeyPot: '',
                     });
                     if (fileInputRef.current) fileInputRef.current.value = '';
@@ -774,27 +843,35 @@ export const SectionRsvp: React.FC = () => {
                         </div>
 
                         {/* =========================================================
-                            AADHAR CARD UPLOAD SECTION (Resort Check-In KYC)
+                            AADHAR CARD UPLOAD SECTION (Resort Check-In KYC - Supports Multiple)
                             ========================================================= */}
                         <div className="p-4 sm:p-5 rounded-2xl bg-cream-50 border border-blush-200/90">
-                          <label className="block text-xs font-sans font-bold uppercase tracking-wider text-charcoal mb-1 flex items-center gap-1.5">
-                            <ShieldCheck className="w-4 h-4 text-kumaon-pine shrink-0" />
-                            <span>Upload Your Aadhar Card (Resort Check-In KYC) *</span>
-                          </label>
+                          <div className="flex items-center justify-between gap-2 mb-1">
+                            <label className="text-xs font-sans font-bold uppercase tracking-wider text-charcoal flex items-center gap-1.5">
+                              <ShieldCheck className="w-4 h-4 text-kumaon-pine shrink-0" />
+                              <span>Upload Aadhar Card(s) (Resort Check-In KYC) *</span>
+                            </label>
+                            {formData.aadharFiles.length > 0 && (
+                              <span className="text-[10px] font-sans font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 shrink-0">
+                                {formData.aadharFiles.length} {formData.aadharFiles.length === 1 ? 'file' : 'files'} attached
+                              </span>
+                            )}
+                          </div>
                           <p className="text-[11px] font-sans text-charcoal-muted mb-3">
-                            Required by Virasat Resort for speedy express key-card handover (JPG, PNG, or PDF · max 6 MB).
+                            Required by Virasat Resort for speedy express key-card handover. Select one or multiple files if registering for family or a group (JPG, PNG, or PDF · max 8 MB each).
                           </p>
 
                           <input
                             ref={fileInputRef}
                             type="file"
+                            multiple
                             accept="image/*,.pdf,application/pdf"
                             onChange={handleAadharChange}
                             className="hidden"
                             id="aadhar-upload-input"
                           />
 
-                          {!formData.aadharFileName ? (
+                          {formData.aadharFiles.length === 0 ? (
                             <label
                               htmlFor="aadhar-upload-input"
                               className="flex flex-col items-center justify-center gap-2 py-5 px-4 rounded-xl border-2 border-dashed border-blush-300 hover:border-blush-500 bg-white/80 hover:bg-blush-50/40 cursor-pointer transition-colors text-center"
@@ -803,50 +880,68 @@ export const SectionRsvp: React.FC = () => {
                                 <Upload className="w-5 h-5" />
                               </div>
                               <span className="text-xs sm:text-sm font-sans font-semibold text-charcoal">
-                                Tap to upload Aadhar Card photo or PDF
+                                Tap to upload Aadhar Card photo(s) or PDF(s)
                               </span>
                               <span className="text-[11px] font-sans text-charcoal-muted">
-                                Front &amp; back scan or clear phone photo works great
+                                You can choose multiple files at once or add them one by one
                               </span>
                             </label>
                           ) : (
-                            <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-white border border-emerald-300 shadow-sm">
-                              <div className="flex items-center gap-3 min-w-0">
-                                {formData.aadharBase64 && formData.aadharMimeType.startsWith('image/') ? (
-                                  <img
-                                    src={formData.aadharBase64}
-                                    alt="Aadhar Preview"
-                                    className="w-12 h-12 rounded-lg object-cover border border-blush-200 shrink-0"
-                                  />
-                                ) : (
-                                  <div className="w-12 h-12 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                                    <FileCheck2 className="w-6 h-6" />
+                            <div className="space-y-2.5">
+                              {formData.aadharFiles.map((fileItem, idx) => (
+                                <div
+                                  key={fileItem.id}
+                                  className="flex items-center justify-between gap-3 p-2.5 sm:p-3 rounded-xl bg-white border border-emerald-300 shadow-sm"
+                                >
+                                  <div className="flex items-center gap-3 min-w-0">
+                                    {fileItem.base64 && fileItem.mimeType.startsWith('image/') ? (
+                                      <img
+                                        src={fileItem.base64}
+                                        alt={`Aadhar Preview ${idx + 1}`}
+                                        className="w-11 h-11 rounded-lg object-cover border border-blush-200 shrink-0"
+                                      />
+                                    ) : (
+                                      <div className="w-11 h-11 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                                        <FileCheck2 className="w-5 h-5" />
+                                      </div>
+                                    )}
+                                    <div className="min-w-0">
+                                      <p className="text-xs font-sans font-bold text-charcoal truncate">
+                                        {idx + 1}. {fileItem.fileName}
+                                      </p>
+                                      <p className="text-[11px] font-sans text-emerald-700 font-medium">
+                                        Ready to submit {fileItem.fileSize ? `· ${formatBytes(fileItem.fileSize)}` : ''}
+                                      </p>
+                                    </div>
                                   </div>
-                                )}
-                                <div className="min-w-0">
-                                  <p className="text-xs font-sans font-bold text-charcoal truncate">
-                                    {formData.aadharFileName}
-                                  </p>
-                                  <p className="text-[11px] font-sans text-emerald-700 font-medium">
-                                    Ready to submit {formData.aadharFileSize ? `· ${formatBytes(formData.aadharFileSize)}` : ''}
-                                  </p>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleRemoveAadharItem(fileItem.id)}
+                                    className="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer shrink-0"
+                                    aria-label={`Remove ${fileItem.fileName}`}
+                                  >
+                                    <Trash2 className="w-4 h-4" />
+                                  </button>
                                 </div>
-                              </div>
-                              <div className="flex items-center gap-1.5 shrink-0">
+                              ))}
+
+                              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                                 <label
                                   htmlFor="aadhar-upload-input"
-                                  className="px-2.5 py-1.5 rounded-lg bg-cream-100 hover:bg-cream-200 text-[11px] font-sans font-semibold text-charcoal cursor-pointer transition-colors"
+                                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-blush-50 border border-blush-300 text-xs font-sans font-semibold text-blush-700 cursor-pointer transition-colors shadow-sm"
                                 >
-                                  Replace
+                                  <Upload className="w-3.5 h-3.5" />
+                                  <span>+ Add More Aadhar Cards</span>
                                 </label>
-                                <button
-                                  type="button"
-                                  onClick={handleClearAadhar}
-                                  className="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
-                                  aria-label="Remove Aadhar file"
-                                >
-                                  <Trash2 className="w-4 h-4" />
-                                </button>
+                                {formData.aadharFiles.length > 1 && (
+                                  <button
+                                    type="button"
+                                    onClick={handleClearAadhar}
+                                    className="text-[11px] font-sans font-semibold text-rose-600 hover:underline px-2 py-1 cursor-pointer"
+                                  >
+                                    Clear All
+                                  </button>
+                                )}
                               </div>
                             </div>
                           )}

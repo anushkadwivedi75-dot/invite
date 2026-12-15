@@ -486,29 +486,52 @@ export async function upsertRsvpEntry(payload) {
       .replace(/^-|-$/g, '')
       .slice(0, 40) || 'guest';
 
-  let savedFileName = payload.aadharFileName || '';
-  let savedRelPath = '';
+  const incomingAadhars = [];
+  if (Array.isArray(payload.aadharFiles) && payload.aadharFiles.length > 0) {
+    for (let i = 0; i < payload.aadharFiles.length; i++) {
+      const f = payload.aadharFiles[i];
+      if (f && typeof f.base64 === 'string' && f.base64) {
+        incomingAadhars.push({
+          fileName: String(f.fileName || `aadhar-card-${i + 1}.jpg`),
+          base64: f.base64,
+        });
+      }
+    }
+  } else if (payload.aadharBase64 && typeof payload.aadharBase64 === 'string') {
+    incomingAadhars.push({
+      fileName: payload.aadharFileName || 'aadhar-card.jpg',
+      base64: payload.aadharBase64,
+    });
+  }
+
+  const savedNames = [];
+  const savedPaths = [];
   let aadharEmbedBase64 = '';
 
-  if (payload.aadharBase64 && typeof payload.aadharBase64 === 'string') {
-    const match = payload.aadharBase64.match(/^data:([^;]+);base64,(.+)$/);
+  for (let idx = 0; idx < incomingAadhars.length; idx++) {
+    const entry = incomingAadhars[idx];
+    const match = entry.base64.match(/^data:([^;]+);base64,(.+)$/);
     const mime = match ? match[1].toLowerCase() : 'image/jpeg';
-    const base64Data = match ? match[2] : payload.aadharBase64;
+    const base64Data = match ? match[2] : entry.base64;
     const rawBuf = Buffer.from(base64Data, 'base64');
 
-    const origName = path.basename(payload.aadharFileName || 'aadhar-card.jpg');
+    const origName = path.basename(entry.fileName || `aadhar-card-${idx + 1}.jpg`);
     const ext = path.extname(origName) || '.jpg';
-    const diskFileName = `${safeGuestSlug}-${rsvpId}${ext}`;
+    const suffix = incomingAadhars.length > 1 ? `-${idx + 1}` : '';
+    const diskFileName = `${safeGuestSlug}-${rsvpId}${suffix}${ext}`;
     const absDiskPath = path.join(AADHAR_DIR, diskFileName);
 
     fs.writeFileSync(absDiskPath, rawBuf);
-    savedFileName = origName;
-    savedRelPath = `rsvp-data/aadhar-uploads/${diskFileName}`;
+    savedNames.push(origName);
+    savedPaths.push(`rsvp-data/aadhar-uploads/${diskFileName}`);
 
-    if (mime.startsWith('image/')) {
+    if (!aadharEmbedBase64 && mime.startsWith('image/')) {
       aadharEmbedBase64 = await normalizeImageForExcel(rawBuf, mime);
     }
   }
+
+  const savedFileName = savedNames.join(', ') || payload.aadharFileName || '';
+  const savedRelPath = savedPaths.join(', ');
 
   const nowStr = new Date().toLocaleString('en-IN', {
     timeZone: 'Asia/Kolkata',

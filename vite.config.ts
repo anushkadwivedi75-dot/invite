@@ -166,7 +166,7 @@ function attachRsvpApiMiddleware(server) {
 
     const chunks = [];
     let totalBytes = 0;
-    const MAX_BYTES = 12 * 1024 * 1024; // 12MB cap for Aadhar image/PDF upload
+    const MAX_BYTES = 25 * 1024 * 1024; // 25MB cap for multi-Aadhar image/PDF uploads
 
     req.on('data', (chunk) => {
       totalBytes += chunk.length;
