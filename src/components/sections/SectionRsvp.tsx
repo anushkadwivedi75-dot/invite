@@ -48,6 +48,16 @@ const createUniqueRsvpId = () =>
 export const SectionRsvp: React.FC = () => {
   const { giftWishlist, whatsappPartyGroup, rsvpCloudWebhookUrl } = WEDDING_DATA;
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const rsvpCardRef = useRef<HTMLDivElement | null>(null);
+  const unlimitedGiftLabels = React.useMemo(
+    () =>
+      new Set(
+        giftWishlist
+          .filter((item) => Boolean((item as { allowMultiple?: boolean }).allowMultiple))
+          .map((item) => item.label)
+      ),
+    [giftWishlist]
+  );
 
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
   const [formData, setFormData] = useState<RsvpFormState>(() => ({
@@ -75,7 +85,9 @@ export const SectionRsvp: React.FC = () => {
     try {
       const raw = localStorage.getItem('vr_pledged_gifts');
       const parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed.filter((item): item is string => typeof item === 'string') : [];
+      return Array.isArray(parsed)
+        ? parsed.filter((item): item is string => typeof item === 'string' && !unlimitedGiftLabels.has(item))
+        : [];
     } catch {
       return [];
     }
@@ -84,9 +96,10 @@ export const SectionRsvp: React.FC = () => {
   const giftPromptTimeoutRef = useRef<number | null>(null);
 
   const mergePledgedGifts = (incoming: string[]) => {
-    if (!incoming.length) return;
+    const filtered = incoming.filter((g) => g && !unlimitedGiftLabels.has(g));
+    if (!filtered.length) return;
     setPledgedGifts((prev) => {
-      const next = Array.from(new Set([...prev, ...incoming]));
+      const next = Array.from(new Set([...prev.filter((g) => !unlimitedGiftLabels.has(g)), ...filtered]));
       try {
         localStorage.setItem('vr_pledged_gifts', JSON.stringify(next));
       } catch {
@@ -95,6 +108,14 @@ export const SectionRsvp: React.FC = () => {
       return next;
     });
   };
+
+  useEffect(() => {
+    if (!isSubmitted) return;
+    const raf = window.requestAnimationFrame(() => {
+      rsvpCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [isSubmitted]);
 
   useEffect(() => {
     let isCancelled = false;
@@ -244,7 +265,7 @@ const showAlreadyPledgedPrompt = (itemLabel: string) => {
 };
 
 const toggleGiftOption = (label: string) => {
-  if (pledgedGifts.includes(label)) {
+  if (!unlimitedGiftLabels.has(label) && pledgedGifts.includes(label)) {
     showAlreadyPledgedPrompt(label);
     return;
   }
@@ -294,7 +315,9 @@ const handleSubmit = async (e: React.FormEvent) => {
   const submissionId = formData.id || createUniqueRsvpId();
 
   // Prevent submitting any gift that was just pledged locally or by another guest
-  const conflictingLocal = formData.selectedGifts.filter((gift) => pledgedGifts.includes(gift));
+  const conflictingLocal = formData.selectedGifts.filter(
+    (gift) => !unlimitedGiftLabels.has(gift) && pledgedGifts.includes(gift)
+  );
   if (conflictingLocal.length > 0) {
     setFormData((prev) => ({
       ...prev,
@@ -407,8 +430,9 @@ try {
       updatedAt: new Date().toISOString(),
     })
   );
-  if (formData.selectedGifts.length > 0) {
-    mergePledgedGifts(formData.selectedGifts);
+  const exclusiveSelected = formData.selectedGifts.filter((g) => !unlimitedGiftLabels.has(g));
+  if (exclusiveSelected.length > 0) {
+    mergePledgedGifts(exclusiveSelected);
   }
 } catch {
   // ignore
@@ -490,7 +514,7 @@ return (
       </GlideIn>
 
       <GlideIn direction="scale" distance={35} delay={0.15}>
-        <div className="mt-8">
+        <div ref={rsvpCardRef} className="mt-8 scroll-mt-6">
           {isSubmitted ? (
             <motion.div
               initial={{ scale: 0.95, opacity: 0 }}
@@ -843,7 +867,8 @@ return (
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3.5 max-h-[380px] overflow-y-auto pr-1">
                           {giftWishlist.map((item) => {
-                            const isPledged = pledgedGifts.includes(item.label);
+                            const isUnlimited = Boolean((item as { allowMultiple?: boolean }).allowMultiple);
+                            const isPledged = !isUnlimited && pledgedGifts.includes(item.label);
                             const isChecked = !isPledged && formData.selectedGifts.includes(item.label);
                             return (
                               <button

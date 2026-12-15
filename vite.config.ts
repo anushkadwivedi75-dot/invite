@@ -29,13 +29,18 @@ function saveWishesRows(rows) {
   fs.writeFileSync(WISHES_STORE_PATH, JSON.stringify(rows, null, 2), 'utf8');
 }
 
+const UNLIMITED_GIFT_LABELS = new Set([
+  'Nykaa / IKEA Gift Card',
+  'Shagun ka Lifafa (Cold Hard Cash)',
+]);
+
 function extractPledgedGiftsMap(rows) {
   const pledgedByGift = new Map<string, string>();
   for (const row of rows) {
     if (typeof row.giftSelection === 'string' && row.giftSelection.trim()) {
       for (const part of row.giftSelection.split(' | ')) {
         const label = part.trim();
-        if (label && !label.startsWith('Custom:')) {
+        if (label && !label.startsWith('Custom:') && !UNLIMITED_GIFT_LABELS.has(label)) {
           pledgedByGift.set(label, String(row.id || ''));
         }
       }
@@ -48,7 +53,7 @@ function parseIncomingGiftLabels(body) {
   if (Array.isArray(body?.selectedGifts) && body.selectedGifts.length > 0) {
     return body.selectedGifts
       .map((item) => String(item || '').trim())
-      .filter((label) => label && !label.startsWith('Custom:'));
+      .filter((label) => label && !label.startsWith('Custom:') && !UNLIMITED_GIFT_LABELS.has(label));
   }
   if (typeof body?.giftSelection !== 'string' || !body.giftSelection.trim()) {
     return [];
@@ -56,7 +61,7 @@ function parseIncomingGiftLabels(body) {
   return body.giftSelection
     .split(' | ')
     .map((part) => part.trim())
-    .filter((label) => label && !label.startsWith('Custom:'));
+    .filter((label) => label && !label.startsWith('Custom:') && !UNLIMITED_GIFT_LABELS.has(label));
 }
 
 function attachRsvpApiMiddleware(server) {

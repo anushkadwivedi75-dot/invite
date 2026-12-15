@@ -34,6 +34,11 @@ var WISHES_HEADERS = [
   'Message',
 ];
 
+var UNLIMITED_GIFTS = {
+  'Nykaa / IKEA Gift Card': true,
+  'Shagun ka Lifafa (Cold Hard Cash)': true,
+};
+
 function extractPledgedGiftsFromSheet(sheet) {
   var pledged = {};
   if (!sheet) return pledged;
@@ -47,7 +52,7 @@ function extractPledgedGiftsFromSheet(sheet) {
     var parts = raw.split(' | ');
     for (var j = 0; j < parts.length; j++) {
       var label = String(parts[j] || '').trim();
-      if (label && label.indexOf('Custom:') !== 0) {
+      if (label && label.indexOf('Custom:') !== 0 && !UNLIMITED_GIFTS[label]) {
         pledged[label] = String(idCol[i][0] || '').trim();
       }
     }
@@ -145,7 +150,7 @@ function doPost(e) {
       var giftParts = giftSelection.split(' | ');
       for (var gp = 0; gp < giftParts.length; gp++) {
         var gLabel = String(giftParts[gp] || '').trim();
-        if (gLabel && gLabel.indexOf('Custom:') !== 0) {
+        if (gLabel && gLabel.indexOf('Custom:') !== 0 && !UNLIMITED_GIFTS[gLabel]) {
           requestedGifts.push(gLabel);
         }
       }

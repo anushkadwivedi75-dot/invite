@@ -9,11 +9,16 @@ const JSON_HEADERS = {
   'Cache-Control': 'no-store',
 };
 
+const UNLIMITED_GIFT_LABELS = new Set([
+  'Nykaa / IKEA Gift Card',
+  'Shagun ka Lifafa (Cold Hard Cash)',
+]);
+
 function parseGiftLabels(giftSelection, selectedGifts) {
   if (Array.isArray(selectedGifts) && selectedGifts.length > 0) {
     return selectedGifts
       .map((item) => String(item || '').trim())
-      .filter((label) => label && !label.startsWith('Custom:'));
+      .filter((label) => label && !label.startsWith('Custom:') && !UNLIMITED_GIFT_LABELS.has(label));
   }
 
   if (typeof giftSelection !== 'string' || !giftSelection.trim()) {
@@ -23,7 +28,7 @@ function parseGiftLabels(giftSelection, selectedGifts) {
   return giftSelection
     .split(' | ')
     .map((part) => part.trim())
-    .filter((label) => label && !label.startsWith('Custom:'));
+    .filter((label) => label && !label.startsWith('Custom:') && !UNLIMITED_GIFT_LABELS.has(label));
 }
 
 export default async (req) => {
@@ -37,7 +42,7 @@ export default async (req) => {
         JSON.stringify({
           ok: true,
           count: Array.isArray(submissions) ? submissions.length : 0,
-          pledgedGifts: Object.keys(pledgedMap),
+          pledgedGifts: Object.keys(pledgedMap).filter((gift) => !UNLIMITED_GIFT_LABELS.has(gift)),
         }),
         { status: 200, headers: JSON_HEADERS }
       );

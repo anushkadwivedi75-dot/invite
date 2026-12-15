@@ -488,7 +488,7 @@ export const WEDDING_DATA = {
 
   // Official Wedding Party WhatsApp Group (Shown right after RSVP submission)
   whatsappPartyGroup: {
-    url: "https://chat.whatsapp.com/CerSXe82r0x1BEVVh2cAqb?s=cl&p=i&iam=2",
+    url: "https://chat.whatsapp.com/GA1VhUYUSklKVQTjmnwNKZ",
     title: "Join the Wedding Party!",
     description: "Hop into our official WhatsApp wedding crew for baraat timing alerts, Delhi-to-Corbett carpools, Sangeet dance updates & mountain weather cues!",
   },
@@ -538,6 +538,13 @@ export const WEDDING_DATA = {
       id: "nykaa-ikea-gift-card",
       label: "Nykaa / IKEA Gift Card",
       quirkyNote: "Guaranteed weekend adventure: assembling Swedish furniture or restocking skincare",
+      allowMultiple: true,
+    },
+    {
+      id: "shagun-cash-envelope",
+      label: "Shagun ka Lifafa (Cold Hard Cash)",
+      quirkyNote: "Zero shipping weight, fits every pocket, and directly sponsors our chai & honeymoon fund",
+      allowMultiple: true,
     },
     {
       id: "mini-treadmill-walking-pad",
