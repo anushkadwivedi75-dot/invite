@@ -181,14 +181,18 @@ function doPost(e) {
       'dd MMM yyyy, hh:mm a'
     );
 
-    // Save uploaded Aadhar Card to Google Drive folder if present
+    // Save uploaded Aadhar Card to Google Drive folder if present (non-fatal if Drive upload hits a quirk so guest RSVP row is never lost)
     var driveUrl = '';
     var previewFormula = '';
     if (aadharBase64) {
-      var saved = saveAadharToDrive(guestName, rsvpId, aadharFileName, aadharBase64);
-      driveUrl = saved.url;
-      if (saved.isImage && saved.fileId) {
-        previewFormula = '=IMAGE("https://drive.google.com/uc?export=view&id=' + saved.fileId + '", 1)';
+      try {
+        var saved = saveAadharToDrive(guestName, rsvpId, aadharFileName, aadharBase64);
+        driveUrl = saved.url;
+        if (saved.isImage && saved.fileId) {
+          previewFormula = '=IMAGE("https://drive.google.com/uc?export=view&id=' + saved.fileId + '", 1)';
+        }
+      } catch (driveErr) {
+        driveUrl = 'Upload skipped (' + String(driveErr) + ')';
       }
     }
 
@@ -332,11 +336,15 @@ function saveAadharToDrive(guestName, rsvpId, origFileName, dataUrlOrBase64) {
   var ext = extMatch ? extMatch[0] : (mime === 'application/pdf' ? '.pdf' : '.jpg');
   var finalName = safeName + '_' + rsvpId + ext;
 
-  var bytes = Utilities.base64Decode(base64Data);
+  var bytes = Utilities.base64Decode(String(base64Data || '').replace(/\s+/g, ''));
   var blob = Utilities.newBlob(bytes, mime, finalName);
   var file = folder.createFile(blob);
 
-  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  try {
+    file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  } catch (shareErr) {
+    // Keep file URL even if domain policy restricts link sharing
+  }
 
   return {
     fileId: file.getId(),

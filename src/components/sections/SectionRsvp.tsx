@@ -185,7 +185,7 @@ const compressImageDataUrl = (dataUrl: string, mimeType: string): Promise<string
     }
     const img = new Image();
     img.onload = () => {
-      const MAX_DIM = 1400;
+      const MAX_DIM = 1050;
       let { width, height } = img;
       if (width > MAX_DIM || height > MAX_DIM) {
         const scale = MAX_DIM / Math.max(width, height);
@@ -201,7 +201,7 @@ const compressImageDataUrl = (dataUrl: string, mimeType: string): Promise<string
         return;
       }
       ctx.drawImage(img, 0, 0, width, height);
-      resolve(canvas.toDataURL('image/jpeg', 0.84));
+      resolve(canvas.toDataURL('image/jpeg', 0.72));
     };
     img.onerror = () => resolve(dataUrl);
     img.src = dataUrl;
@@ -385,6 +385,9 @@ if (apiConflict) {
 
 const tasks: Array<Promise<boolean>> = [Promise.resolve(apiOk)];
 
+let cloudConflict: { alreadyPledged: string[]; pledgedGifts: string[] } | null = null;
+let cloudErrorMsg: string | null = null;
+
 // Send simultaneously to Google Sheets / Drive Web App when configured
 if (rsvpCloudWebhookUrl) {
   tasks.push(
@@ -396,10 +399,24 @@ if (rsvpCloudWebhookUrl) {
       .then(async (resp) => {
         if (!resp.ok) return false;
         const json = await resp.json().catch(() => ({ ok: true }));
-        return Boolean(json?.ok !== false);
+        if (json?.conflict) {
+          cloudConflict = {
+            alreadyPledged: Array.isArray(json?.alreadyPledged) ? json.alreadyPledged : [],
+            pledgedGifts: Array.isArray(json?.pledgedGifts) ? json.pledgedGifts : [],
+          };
+          return false;
+        }
+        if (json?.ok === false) {
+          cloudErrorMsg = typeof json?.error === 'string' ? json.error : 'Unable to save RSVP to cloud sheet.';
+          return false;
+        }
+        if (Array.isArray(json?.pledgedGifts)) {
+          mergePledgedGifts(json.pledgedGifts);
+        }
+        return true;
       })
       .catch(async () => {
-        // Fallback to no-cors fire-and-forget if browser blocks redirect headers
+        // Fallback to no-cors fire-and-forget if browser blocks redirect response headers
         try {
           await fetch(rsvpCloudWebhookUrl, {
             method: 'POST',
@@ -417,6 +434,28 @@ if (rsvpCloudWebhookUrl) {
 
 const results = await Promise.all(tasks);
 excelOk = results.some(Boolean);
+
+if (cloudConflict) {
+  const conflictData: { alreadyPledged: string[]; pledgedGifts: string[] } = cloudConflict;
+  if (conflictData.pledgedGifts.length > 0) {
+    mergePledgedGifts(conflictData.pledgedGifts);
+  }
+  setFormData((prev) => ({
+    ...prev,
+    selectedGifts: prev.selectedGifts.filter(
+      (g) => !conflictData.alreadyPledged.includes(g) && !conflictData.pledgedGifts.includes(g)
+    ),
+  }));
+  setIsSubmitting(false);
+  showAlreadyPledgedPrompt(conflictData.alreadyPledged[0] || formData.selectedGifts[0] || 'This gift');
+  return;
+}
+
+if (!excelOk && cloudErrorMsg) {
+  setSubmitError(`Could not save RSVP: ${cloudErrorMsg}`);
+  setIsSubmitting(false);
+  return;
+}
 
 // Store lightweight copy in localStorage (excluding large base64 blob)
 try {
