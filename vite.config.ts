@@ -10,8 +10,113 @@ import {
   EXCEL_OUTPUT_PATH,
 } from './server/rsvpExcelStore.mjs';
 
+const WISHES_STORE_PATH = path.join(process.cwd(), 'rsvp-data', 'wishes.json');
+
+function loadWishesRows() {
+  try {
+    if (!fs.existsSync(WISHES_STORE_PATH)) return [];
+    const raw = fs.readFileSync(WISHES_STORE_PATH, 'utf8');
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveWishesRows(rows) {
+  const dir = path.dirname(WISHES_STORE_PATH);
+  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(WISHES_STORE_PATH, JSON.stringify(rows, null, 2), 'utf8');
+}
+
+function extractPledgedGiftsMap(rows) {
+  const pledgedByGift = new Map<string, string>();
+  for (const row of rows) {
+    if (typeof row.giftSelection === 'string' && row.giftSelection.trim()) {
+      for (const part of row.giftSelection.split(' | ')) {
+        const label = part.trim();
+        if (label && !label.startsWith('Custom:')) {
+          pledgedByGift.set(label, String(row.id || ''));
+        }
+      }
+    }
+  }
+  return pledgedByGift;
+}
+
+function parseIncomingGiftLabels(body) {
+  if (Array.isArray(body?.selectedGifts) && body.selectedGifts.length > 0) {
+    return body.selectedGifts
+      .map((item) => String(item || '').trim())
+      .filter((label) => label && !label.startsWith('Custom:'));
+  }
+  if (typeof body?.giftSelection !== 'string' || !body.giftSelection.trim()) {
+    return [];
+  }
+  return body.giftSelection
+    .split(' | ')
+    .map((part) => part.trim())
+    .filter((label) => label && !label.startsWith('Custom:'));
+}
+
 function attachRsvpApiMiddleware(server) {
   initializeExcelWorkbook();
+
+  server.middlewares.use('/api/wishes', (req, res, next) => {
+    if (req.method === 'GET') {
+      res.statusCode = 200;
+      res.setHeader('Content-Type', 'application/json');
+      res.end(JSON.stringify({ ok: true, wishes: loadWishesRows() }));
+      return;
+    }
+
+    if (req.method !== 'POST') return next();
+
+    const chunks = [];
+    req.on('data', (chunk) => chunks.push(chunk));
+    req.on('end', () => {
+      try {
+        const body = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+        const name = String(body?.name || '').trim();
+        const message = String(body?.message || '').trim();
+        if (!name || !message) {
+          res.statusCode = 400;
+          res.setHeader('Content-Type', 'application/json');
+          res.end(JSON.stringify({ ok: false, error: 'Name and message are required.' }));
+          return;
+        }
+
+        const formattedNow = new Date().toLocaleDateString('en-IN', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+          timeZone: 'Asia/Kolkata',
+        });
+
+        const newWish = {
+          id: String(body?.id || `wish-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`),
+          name: name.slice(0, 80),
+          relation: String(body?.relation || 'Well-Wisher').trim().slice(0, 60),
+          message: message.slice(0, 280),
+          timestamp: formattedNow,
+          createdAt: new Date().toISOString(),
+          isRoast: Boolean(body?.isRoast),
+        };
+
+        const existing = loadWishesRows().filter((item) => item && item.id !== newWish.id);
+        const updated = [newWish, ...existing].slice(0, 500);
+        saveWishesRows(updated);
+
+        res.statusCode = 200;
+        res.setHeader('Content-Type', 'application/json');
+        res.end(JSON.stringify({ ok: true, wish: newWish, wishes: updated }));
+      } catch (err) {
+        res.statusCode = 400;
+        res.setHeader('Content-Type', 'application/json');
+        res.end(JSON.stringify({ ok: false, error: String(err) }));
+      }
+    });
+  });
 
   server.middlewares.use('/api/rsvp/export', (req, res, next) => {
     if (req.method !== 'GET') return next();
@@ -38,24 +143,14 @@ function attachRsvpApiMiddleware(server) {
   server.middlewares.use('/api/rsvp', (req, res, next) => {
     if (req.method === 'GET') {
       const rows = loadRsvpRows();
-      const pledgedSet = new Set<string>();
-      for (const row of rows) {
-        if (typeof row.giftSelection === 'string' && row.giftSelection.trim()) {
-          for (const part of row.giftSelection.split(' | ')) {
-            const label = part.trim();
-            if (label && !label.startsWith('Custom:')) {
-              pledgedSet.add(label);
-            }
-          }
-        }
-      }
+      const pledgedByGift = extractPledgedGiftsMap(rows);
       res.statusCode = 200;
       res.setHeader('Content-Type', 'application/json');
       res.end(
         JSON.stringify({
           ok: true,
           count: rows.length,
-          pledgedGifts: Array.from(pledgedSet),
+          pledgedGifts: Array.from(pledgedByGift.keys()),
         }),
       );
       return;
@@ -84,10 +179,42 @@ function attachRsvpApiMiddleware(server) {
 
       try {
         const body = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+        const submissionId = String(body?.id || '').trim();
+        const requestedGifts = parseIncomingGiftLabels(body);
+        const existingRows = loadRsvpRows();
+        const pledgedByGift = extractPledgedGiftsMap(existingRows);
+
+        const alreadyPledged = requestedGifts.filter((gift) => {
+          const holderId = pledgedByGift.get(gift);
+          return holderId !== undefined && holderId !== submissionId;
+        });
+
+        if (alreadyPledged.length > 0) {
+          res.statusCode = 409;
+          res.setHeader('Content-Type', 'application/json');
+          res.end(
+            JSON.stringify({
+              ok: false,
+              conflict: true,
+              alreadyPledged,
+              pledgedGifts: Array.from(pledgedByGift.keys()),
+              message: 'OH! someone already pledged to get our fav couple this!',
+            }),
+          );
+          return;
+        }
+
         const result = await upsertRsvpEntry(body);
+        const updatedPledged = extractPledgedGiftsMap(loadRsvpRows());
         res.statusCode = 200;
         res.setHeader('Content-Type', 'application/json');
-        res.end(JSON.stringify({ ok: true, ...result }));
+        res.end(
+          JSON.stringify({
+            ok: true,
+            ...result,
+            pledgedGifts: Array.from(updatedPledged.keys()),
+          }),
+        );
       } catch (err) {
         res.statusCode = 400;
         res.setHeader('Content-Type', 'application/json');

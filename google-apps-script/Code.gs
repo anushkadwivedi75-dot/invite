@@ -9,6 +9,7 @@
  */
 
 var SHEET_NAME = 'RSVP Guests';
+var WISHES_SHEET_NAME = 'Wishes & Roasts';
 var AADHAR_FOLDER_NAME = 'Vaishali & Rishabh RSVP Aadhar Cards';
 
 var HEADERS = [
@@ -24,10 +25,75 @@ var HEADERS = [
   'Aadhar Preview',
 ];
 
+var WISHES_HEADERS = [
+  'Wish ID',
+  'Posted At',
+  'Name',
+  'Gang / Relation',
+  'Type',
+  'Message',
+];
+
+function extractPledgedGiftsFromSheet(sheet) {
+  var pledged = {};
+  if (!sheet) return [];
+  var lastRow = sheet.getLastRow();
+  if (lastRow < 2) return [];
+  var giftCol = sheet.getRange(2, 7, lastRow - 1, 1).getValues();
+  var idCol = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
+  for (var i = 0; i < giftCol.length; i++) {
+    var raw = String(giftCol[i][0] || '').trim();
+    if (!raw || raw === 'Surprise / Just Blessings') continue;
+    var parts = raw.split(' | ');
+    for (var j = 0; j < parts.length; j++) {
+      var label = String(parts[j] || '').trim();
+      if (label && label.indexOf('Custom:') !== 0) {
+        pledged[label] = String(idCol[i][0] || '').trim();
+      }
+    }
+  }
+  return pledged;
+}
+
+function getWishesFromSheet(ss) {
+  var sheet = ss.getSheetByName(WISHES_SHEET_NAME);
+  if (!sheet || sheet.getLastRow() < 2) return [];
+  var values = sheet.getRange(2, 1, sheet.getLastRow() - 1, WISHES_HEADERS.length).getValues();
+  var wishes = [];
+  for (var i = values.length - 1; i >= 0; i--) {
+    var row = values[i];
+    if (!String(row[2] || '').trim() || !String(row[5] || '').trim()) continue;
+    wishes.push({
+      id: String(row[0] || ('wish-' + i)),
+      timestamp: String(row[1] || ''),
+      name: String(row[2] || ''),
+      relation: String(row[3] || 'Well-Wisher'),
+      isRoast: String(row[4] || '').toUpperCase() === 'ROAST',
+      message: String(row[5] || ''),
+    });
+  }
+  return wishes;
+}
+
 function doGet() {
-  return ContentService.createTextOutput(
-    JSON.stringify({ ok: true, message: 'Wedding RSVP Google Sheet Webhook is active.' })
-  ).setMimeType(ContentService.MimeType.JSON);
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var rsvpSheet = ss ? ss.getSheetByName(SHEET_NAME) : null;
+    var pledgedMap = extractPledgedGiftsFromSheet(rsvpSheet);
+    var wishes = ss ? getWishesFromSheet(ss) : [];
+    return ContentService.createTextOutput(
+      JSON.stringify({
+        ok: true,
+        message: 'Wedding RSVP & Wishes Google Sheet Webhook is active.',
+        pledgedGifts: Object.keys(pledgedMap),
+        wishes: wishes,
+      })
+    ).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(
+      JSON.stringify({ ok: false, error: String(err), pledgedGifts: [], wishes: [] })
+    ).setMimeType(ContentService.MimeType.JSON);
+  }
 }
 
 function doPost(e) {
@@ -43,6 +109,23 @@ function doPost(e) {
       throw new Error(
         'No active Google Sheet found. Open your Google Sheet -> Extensions -> Apps Script to bind this script.'
       );
+    }
+
+    if (payload && (payload.action === 'wish' || payload.type === 'wish')) {
+      var wishSheet = getOrSetupWishesSheet(ss);
+      var wishId = String(payload.id || ('wish-' + Date.now())).trim();
+      var wishTime = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'dd MMM yyyy, hh:mm a');
+      wishSheet.appendRow([
+        wishId,
+        wishTime,
+        String(payload.name || 'Guest').trim(),
+        String(payload.relation || 'Well-Wisher').trim(),
+        payload.isRoast ? 'ROAST' : 'BLESSING',
+        String(payload.message || '').trim(),
+      ]);
+      return ContentService.createTextOutput(
+        JSON.stringify({ ok: true, id: wishId, wishes: getWishesFromSheet(ss) })
+      ).setMimeType(ContentService.MimeType.JSON);
     }
 
     var sheet = getOrSetupSheet(ss);
@@ -119,7 +202,13 @@ function doPost(e) {
     sheet.getRange(targetRow, 1, 1, HEADERS.length).setVerticalAlignment('middle').setWrap(true);
 
     return ContentService.createTextOutput(
-      JSON.stringify({ ok: true, id: rsvpId, row: targetRow, driveUrl: driveUrl })
+      JSON.stringify({
+        ok: true,
+        id: rsvpId,
+        row: targetRow,
+        driveUrl: driveUrl,
+        pledgedGifts: Object.keys(extractPledgedGiftsFromSheet(sheet)),
+      })
     ).setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService.createTextOutput(
@@ -161,6 +250,30 @@ function getOrSetupSheet(ss) {
     }
   }
 
+  return sheet;
+}
+
+function getOrSetupWishesSheet(ss) {
+  var sheet = ss.getSheetByName(WISHES_SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(WISHES_SHEET_NAME);
+  }
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(WISHES_HEADERS);
+    var headerRange = sheet.getRange(1, 1, 1, WISHES_HEADERS.length);
+    headerRange
+      .setBackground('#992B50')
+      .setFontColor('#FFFFFF')
+      .setFontWeight('bold')
+      .setHorizontalAlignment('center')
+      .setVerticalAlignment('middle');
+    sheet.setRowHeight(1, 32);
+    sheet.setFrozenRows(1);
+    var widths = [140, 175, 160, 160, 110, 420];
+    for (var c = 0; c < widths.length; c++) {
+      sheet.setColumnWidth(c + 1, widths[c]);
+    }
+  }
   return sheet;
 }
 

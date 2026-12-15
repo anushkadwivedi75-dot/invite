@@ -197,7 +197,7 @@ export const SectionItineraryJourney: React.FC = () => {
       if (mobilePathRef.current) {
         mobilePathRef.current.style.strokeDasharray = `${totalLen}`;
       }
-    } catch {}
+    } catch { }
   }, []);
 
   // Direct 60fps/120fps DOM update without React re-renders
@@ -286,11 +286,10 @@ export const SectionItineraryJourney: React.FC = () => {
         className="relative"
       >
         <div
-          className={`rounded-3xl p-4 sm:p-5 lg:p-7 border-2 transition-all duration-700 ease-out relative overflow-hidden ${
-            isRevealed
+          className={`rounded-3xl p-4 sm:p-5 lg:p-7 border-2 transition-all duration-700 ease-out relative overflow-hidden ${isRevealed
               ? 'bg-white border-blush-200/90 shadow-xl scale-100'
               : 'bg-[#FFFDF9] border-marigold-200/70 shadow-sm scale-[0.985]'
-          }`}
+            }`}
         >
           {/* Soft translucent veil overlay before arrival (disappears smoothly with zero layout jump) */}
           {!isRevealed && (
@@ -304,9 +303,8 @@ export const SectionItineraryJourney: React.FC = () => {
           )}
 
           <div
-            className={`transition-all duration-700 ${
-              isRevealed ? 'opacity-100' : 'opacity-40 select-none'
-            }`}
+            className={`transition-all duration-700 ${isRevealed ? 'opacity-100' : 'opacity-40 select-none'
+              }`}
           >
             {/* Top Header: Day & Date */}
             <div className="flex items-center justify-between border-b border-blush-100/80 pb-2.5 mb-3.5">
@@ -477,17 +475,16 @@ export const SectionItineraryJourney: React.FC = () => {
                   node.size === 'lg'
                     ? 'w-10 h-10 md:w-12 md:h-12 lg:w-[56px] lg:h-[56px]'
                     : node.size === 'md'
-                    ? 'w-8 h-8 md:w-10 md:h-10 lg:w-12 lg:h-12'
-                    : 'w-6 h-6 md:w-7 md:h-7 lg:w-8 lg:h-8';
+                      ? 'w-8 h-8 md:w-10 md:h-10 lg:w-12 lg:h-12'
+                      : 'w-6 h-6 md:w-7 md:h-7 lg:w-8 lg:h-8';
 
                 return (
                   <div
                     key={node.id}
-                    className={`absolute transition-all duration-700 ease-out ${
-                      isBloomed
+                    className={`absolute transition-all duration-700 ease-out ${isBloomed
                         ? 'opacity-100 drop-shadow-md'
                         : 'opacity-0 pointer-events-none'
-                    }`}
+                      }`}
                     style={{
                       left: `${node.xPercent}%`,
                       top: `${node.yPercent}%`,
@@ -537,50 +534,49 @@ export const SectionItineraryJourney: React.FC = () => {
           {/* =========================================================================
               MOBILE LAYOUT (60fps Serpentine Vine Rail + Blooming Flowers + Traveling Lotus Cursor)
               ========================================================================= */}
-          <div className="flex md:hidden items-start gap-2.5 sm:gap-4 relative">
-            {/* Left Rail: Sinuous Serpentine Lotus Pathway */}
-            <div className="w-14 sm:w-16 shrink-0 self-stretch relative z-10 pointer-events-none">
-              <svg
-                viewBox="0 0 200 1850"
-                preserveAspectRatio="none"
-                className="absolute inset-0 w-full h-full overflow-visible"
-              >
-                <path
-                  d={SERPENTINE_PATH_D}
-                  fill="none"
-                  stroke="rgba(217, 160, 68, 0.28)"
-                  strokeWidth="7"
-                  strokeDasharray="6 8"
-                />
+            <div className="flex md:hidden items-start gap-2 sm:gap-4 relative">
+              {/* Left Rail: Sinuous Serpentine Lotus Pathway */}
+                <div className="w-[74px] sm:w-20 shrink-0 self-stretch relative z-30 pointer-events-none overflow-visible">
+                  <svg
+                    viewBox="0 0 200 1850"
+                    preserveAspectRatio="none"
+                    className="absolute inset-0 w-full h-full overflow-visible"
+                  >
+                    <path
+                      d={SERPENTINE_PATH_D}
+                      fill="none"
+                      stroke="rgba(217, 160, 68, 0.32)"
+                      strokeWidth="8"
+                      strokeDasharray="6 8"
+                    />
 
-                <path
-                  ref={mobilePathRef}
-                  d={SERPENTINE_PATH_D}
-                  fill="none"
-                  stroke="#475f42"
-                  strokeWidth="8"
-                  strokeLinecap="round"
-                  style={{ strokeDasharray: 2200, strokeDashoffset: 2200 }}
-                />
-              </svg>
+                    <path
+                      ref={mobilePathRef}
+                      d={SERPENTINE_PATH_D}
+                      fill="none"
+                      stroke="#475f42"
+                      strokeWidth="9"
+                      strokeLinecap="round"
+                      style={{ strokeDasharray: 2200, strokeDashoffset: 2200 }}
+                    />
+                  </svg>
 
-              {/* Blooming Lotus Nodes */}
-              {DENSE_VINE_FLOWER_NODES.map((node) => {
-                const isBloomed = bloomedProgress >= node.progressThreshold;
-                const sizeClasses =
-                  node.size === 'lg'
-                    ? 'w-8 h-8 sm:w-10 sm:h-10'
-                    : node.size === 'md'
-                    ? 'w-6 h-6 sm:w-8 sm:h-8'
-                    : 'w-5 h-5 sm:w-6 sm:h-6';
+                  {/* Blooming Lotus Nodes (Sized generously for crisp mobile legibility) */}
+                  {DENSE_VINE_FLOWER_NODES.map((node) => {
+                    const isBloomed = bloomedProgress >= node.progressThreshold;
+                    const sizeClasses =
+                      node.size === 'lg'
+                          ? 'w-14 h-14 sm:w-16 sm:h-16 max-w-none'
+                          : node.size === 'md'
+                    ? 'w-11 h-11 sm:w-14 sm:h-14 max-w-none'
+                    : 'w-9 h-9 sm:w-11 sm:h-11 max-w-none';
 
-                return (
+                  return (
                   <div
                     key={`mob-${node.id}`}
-                    className={`absolute transition-all duration-700 ease-out ${
-                      isBloomed
-                        ? 'opacity-100 drop-shadow-sm'
-                        : 'opacity-0 pointer-events-none'
+                    className={`absolute transition-all duration-700 ease-out ${isBloomed
+                          ? 'opacity-100 drop-shadow-[0_3px_8px_rgba(184,59,100,0.35)]'
+                          : 'opacity-0 pointer-events-none'
                     }`}
                     style={{
                       left: `${node.xPercent}%`,
@@ -594,49 +590,49 @@ export const SectionItineraryJourney: React.FC = () => {
                       className={`${sizeClasses} object-contain select-none`}
                     />
                   </div>
-                );
+                  );
               })}
 
-              {/* Traveling Master Lotus Cursor on Mobile Rail (Updated directly via ref — buttery smooth!) */}
-              <div
-                ref={mobileCursorRef}
-                className="absolute z-30 pointer-events-none will-change-[left,top]"
-                style={{
-                  left: '50%',
-                  top: '1.5%',
-                  transform: 'translate(-50%, -50%)',
-                }}
-              >
-                <div className="relative flex items-center justify-center">
-                  <div className="absolute w-8 h-8 rounded-full bg-cream-50/95 shadow-sm" />
-                  <div className="absolute w-12 h-12 rounded-full bg-gradient-to-tr from-marigold-300/75 via-blush-400/45 to-transparent blur-md animate-pulse" />
-                  <picture>
-                    <source srcSet="/assets/itinerary/lotus-cursor.webp" type="image/webp" />
-                    <img
-                      src="/assets/itinerary/lotus-cursor.png"
-                      alt="Lotus Cursor"
-                      className="w-10 h-10 sm:w-11 sm:h-11 object-contain select-none drop-shadow-[0_3px_10px_rgba(184,59,100,0.65)] relative z-10"
-                    />
-                  </picture>
+                  {/* Traveling Master Lotus Cursor on Mobile Rail (Updated directly via ref — buttery smooth!) */}
+                  <div
+                    ref={mobileCursorRef}
+                    className="absolute z-40 pointer-events-none will-change-[left,top]"
+                    style={{
+                      left: '50%',
+                      top: '1.5%',
+                      transform: 'translate(-50%, -50%)',
+                    }}
+                  >
+                    <div className="relative flex items-center justify-center">
+                      <div className="absolute w-12 h-12 rounded-full bg-cream-50/95 shadow-sm" />
+                      <div className="absolute w-16 h-16 rounded-full bg-gradient-to-tr from-marigold-300/80 via-blush-400/50 to-transparent blur-md animate-pulse" />
+                      <picture>
+                        <source srcSet="/assets/itinerary/lotus-cursor.webp" type="image/webp" />
+                        <img
+                          src="/assets/itinerary/lotus-cursor.png"
+                          alt="Lotus Cursor"
+                          className="w-14 h-14 sm:w-16 sm:h-16 max-w-none object-contain select-none drop-shadow-[0_4px_12px_rgba(184,59,100,0.7)] relative z-10"
+                        />
+                      </picture>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right Column: Stacked Ceremony Cards */}
+                <div className="flex-1 min-w-0 flex flex-col gap-10 pb-4 z-20">
+                  {itinerary.map((ceremony) => (
+                    <motion.div
+                      key={ceremony.id}
+                      onViewportEnter={() => revealEvent(ceremony.id, true)}
+                      viewport={{ once: true, amount: 0.2 }}
+                    >
+                      {renderEventCard(ceremony)}
+                    </motion.div>
+                  ))}
                 </div>
               </div>
             </div>
-
-            {/* Right Column: Stacked Ceremony Cards */}
-            <div className="flex-1 min-w-0 flex flex-col gap-10 pb-4 z-20">
-              {itinerary.map((ceremony) => (
-                <motion.div
-                  key={ceremony.id}
-                  onViewportEnter={() => revealEvent(ceremony.id, true)}
-                  viewport={{ once: true, amount: 0.2 }}
-                >
-                  {renderEventCard(ceremony)}
-                </motion.div>
-              ))}
-            </div>
           </div>
-        </div>
-      </div>
-    </section>
-  );
+        </section>
+        );
 };
