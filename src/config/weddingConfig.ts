@@ -525,9 +525,14 @@ export const WEDDING_DATA = {
       quirkyNote: "Turns weekend cleaning chores into a high-tech indoor sport",
     },
     {
-      id: "cookware-knife-set",
-      label: "Cookware & Knife Set",
-      quirkyNote: "Sharp blades & shiny pans for when MasterChef ambition strikes on a Tuesday",
+      id: "dyson-airwrap",
+      label: "Dyson Airwrap",
+      quirkyNote: "Secretly cuts 'getting ready' time in half (Rishabh will thank you silently too!)",
+    },
+    {
+      id: "cookware-set",
+      label: "Cookware Set",
+      quirkyNote: "Shiny pots & pans for when MasterChef ambition strikes on a Tuesday",
     },
     {
       id: "nykaa-ikea-gift-card",
