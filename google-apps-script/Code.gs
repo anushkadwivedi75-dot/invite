@@ -10,6 +10,7 @@
 
 var SHEET_NAME = 'RSVP Guests';
 var WISHES_SHEET_NAME = 'Wishes & Roasts';
+var AADHAR_FOLDER_ID = '1be7S17G76H7EeYBhGqV1qfzo4V_qthsw';
 var AADHAR_FOLDER_NAME = 'Vaishali & Rishabh RSVP Aadhar Cards';
 
 var HEADERS = [
@@ -318,10 +319,20 @@ function getOrSetupWishesSheet(ss) {
 }
 
 function saveAadharToDrive(guestName, rsvpId, origFileName, dataUrlOrBase64) {
-  var folderIter = DriveApp.getFoldersByName(AADHAR_FOLDER_NAME);
-  var folder = folderIter.hasNext()
-    ? folderIter.next()
-    : DriveApp.createFolder(AADHAR_FOLDER_NAME);
+  var folder = null;
+  if (AADHAR_FOLDER_ID) {
+    try {
+      folder = DriveApp.getFolderById(AADHAR_FOLDER_ID);
+    } catch (folderErr) {
+      folder = null;
+    }
+  }
+  if (!folder) {
+    var folderIter = DriveApp.getFoldersByName(AADHAR_FOLDER_NAME);
+    folder = folderIter.hasNext()
+      ? folderIter.next()
+      : DriveApp.createFolder(AADHAR_FOLDER_NAME);
+  }
 
   var mime = 'image/jpeg';
   var base64Data = dataUrlOrBase64;
