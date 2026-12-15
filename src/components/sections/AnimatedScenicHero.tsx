@@ -29,6 +29,53 @@ export const AnimatedScenicHero: React.FC<AnimatedScenicHeroProps> = ({ onExplor
     return () => mq.removeListener(syncViewport);
   }, []);
 
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (!vid) return;
+
+    vid.muted = true;
+    vid.defaultMuted = true;
+    vid.playsInline = true;
+
+    let hasStarted = false;
+    const startFromBeginning = () => {
+      if (hasStarted) return;
+      hasStarted = true;
+      try {
+        if (vid.currentTime > 0.25 && !vid.ended) {
+          vid.currentTime = 0;
+        }
+      } catch {
+        // ignore seek errors before metadata
+      }
+      vid.play().catch(() => {
+        // Fallback: start on first interaction if browser deferred autoplay (e.g., Low Power Mode)
+        hasStarted = false;
+      });
+    };
+
+    if (vid.readyState >= 2) {
+      startFromBeginning();
+    } else {
+      vid.addEventListener('canplay', startFromBeginning, { once: true });
+    }
+
+    const onFirstTouch = () => {
+      if (vid.paused && !vid.ended) {
+        vid.muted = true;
+        vid.play().catch(() => {});
+      }
+    };
+    window.addEventListener('touchstart', onFirstTouch, { once: true, passive: true });
+    window.addEventListener('pointerdown', onFirstTouch, { once: true, passive: true });
+
+    return () => {
+      vid.removeEventListener('canplay', startFromBeginning);
+      window.removeEventListener('touchstart', onFirstTouch);
+      window.removeEventListener('pointerdown', onFirstTouch);
+    };
+  }, [isMobileViewport]);
+
   // Typewriter effect state: reveals characters from left to right with a pulsing cursor
   const [typedIndex, setTypedIndex] = useState(0);
   const [cursorVisible, setCursorVisible] = useState(true);
@@ -87,10 +134,11 @@ export const AnimatedScenicHero: React.FC<AnimatedScenicHeroProps> = ({ onExplor
   return (
     <section
       id="scenic-hero"
-      className="relative w-full h-[86svh] min-h-[500px] max-h-[670px] md:h-screen md:min-h-[660px] md:max-h-screen overflow-hidden select-none bg-[#FDF8F3] flex flex-col items-center justify-center md:justify-start pt-6 pb-6 sm:pt-10 md:pt-16 lg:pt-20 md:pb-0"
+      className="relative w-full aspect-[9/16] min-h-[600px] sm:aspect-auto sm:h-[92svh] md:h-screen md:min-h-[660px] md:max-h-screen overflow-hidden select-none bg-[#FDF8F3] flex flex-col items-center justify-start pt-6 pb-8 sm:pt-10 md:pt-16 lg:pt-20 md:pb-0"
     >
       {/* =========================================================================
-          BACKGROUND ANIMATED VIDEO (Mobile-specific video below 768px, desktop video 768px+)
+          BACKGROUND ANIMATED VIDEO (Mobile-specific 9:16 video below 768px, desktop video 768px+)
+          Plays cleanly from 0:00 once and pauses on its ending frame without looping.
           ========================================================================= */}
       <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none">
         <video
@@ -100,16 +148,15 @@ export const AnimatedScenicHero: React.FC<AnimatedScenicHeroProps> = ({ onExplor
           autoPlay
           muted
           playsInline
-          loop={isMobileViewport}
+          preload="auto"
           onEnded={() => {
-              if (!isMobileViewport && videoRef.current) {
-                videoRef.current.pause();
-              }
+            if (videoRef.current) {
+              videoRef.current.pause();
             }
-          }
+          }}
           className={
             isMobileViewport
-              ? 'w-full h-full object-cover object-center'
+              ? 'w-full h-full object-contain object-center'
               : 'w-full h-[106%] object-cover object-top'
           }
         />
@@ -119,7 +166,7 @@ export const AnimatedScenicHero: React.FC<AnimatedScenicHeroProps> = ({ onExplor
           SEAMLESS FLYING BIRDS IN THE SKY (Continuous Natural Flight, Zero Cuts)
           Delicate bird silhouettes glide continuously across the upper mountain sky
           ========================================================================= */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden z-15">
+      <div className="absolute inset-0 pointer-events-none overflow-hidden z-[15]">
         {/* Lead soaring bird */}
         <motion.div
           initial={{ x: '-10vw', y: '11vh', opacity: 0 }}
