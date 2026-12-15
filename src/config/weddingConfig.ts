@@ -536,6 +536,12 @@ export const WEDDING_DATA = {
       allowMultiple: true,
     },
     {
+      id: "amazon-gift-card",
+      label: "Amazon Gift Card",
+      quirkyNote: "For next-day home upgrades, random midnight cart checkouts & zero wrapping hassle",
+      allowMultiple: true,
+    },
+    {
       id: "shagun-cash-envelope",
       label: "Shagun ka Lifafa (Cold Hard Cash)",
       quirkyNote: "Zero shipping weight, fits every pocket, and directly sponsors our chai & honeymoon fund",
@@ -545,11 +551,6 @@ export const WEDDING_DATA = {
       id: "mini-treadmill-walking-pad",
       label: "Mini Treadmill Walking Pad",
       quirkyNote: "Getting 10,000 steps in without stepping out in Delhi traffic",
-    },
-    {
-      id: "washing-machine",
-      label: "Washing Machine (Fully Automatic)",
-      quirkyNote: "Official sponsor of fresh linens, happy Sundays & zero laundry debates",
     },
     {
       id: "instax-polaroid-camera",

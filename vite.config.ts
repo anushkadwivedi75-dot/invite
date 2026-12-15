@@ -31,6 +31,7 @@ function saveWishesRows(rows) {
 
 const UNLIMITED_GIFT_LABELS = new Set([
   'Nykaa / IKEA Gift Card',
+  'Amazon Gift Card',
   'Shagun ka Lifafa (Cold Hard Cash)',
 ]);
 

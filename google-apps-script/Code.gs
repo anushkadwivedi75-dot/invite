@@ -36,6 +36,7 @@ var WISHES_HEADERS = [
 
 var UNLIMITED_GIFTS = {
   'Nykaa / IKEA Gift Card': true,
+  'Amazon Gift Card': true,
   'Shagun ka Lifafa (Cold Hard Cash)': true,
 };
 
