@@ -36,33 +36,53 @@ export const AnimatedScenicHero: React.FC<AnimatedScenicHeroProps> = ({ onExplor
     vid.muted = true;
     vid.defaultMuted = true;
     vid.playsInline = true;
+    vid.setAttribute('muted', '');
+    vid.setAttribute('playsinline', '');
+    vid.setAttribute('webkit-playsinline', '');
 
-    let hasStarted = false;
+    let started = false;
     const startFromBeginning = () => {
-      if (hasStarted) return;
-      hasStarted = true;
+      if (started) return;
+      started = true;
+
+      // If browser autoplay already started cleanly near 0s, let it keep playing smoothly
+      if (!vid.paused && vid.currentTime > 0 && vid.currentTime < 0.35) {
+        return;
+      }
+
       try {
-        if (vid.currentTime > 0.25 && !vid.ended) {
-          vid.currentTime = 0;
-        }
+        vid.currentTime = 0;
       } catch {
         // ignore seek errors before metadata
       }
-      vid.play().catch(() => {
-        // Fallback: start on first interaction if browser deferred autoplay (e.g., Low Power Mode)
-        hasStarted = false;
-      });
+
+      const playPromise = vid.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          // Fallback: start on first interaction if browser deferred autoplay (e.g., Low Power Mode)
+          started = false;
+        });
+      }
     };
 
-    if (vid.readyState >= 2) {
+    if (vid.readyState >= 3) {
       startFromBeginning();
     } else {
       vid.addEventListener('canplay', startFromBeginning, { once: true });
+      vid.addEventListener('loadeddata', startFromBeginning, { once: true });
     }
 
     const onFirstTouch = () => {
       if (vid.paused && !vid.ended) {
         vid.muted = true;
+        vid.defaultMuted = true;
+        if (vid.currentTime < 0.2) {
+          try {
+            vid.currentTime = 0;
+          } catch {
+            // ignore
+          }
+        }
         vid.play().catch(() => {});
       }
     };
@@ -71,6 +91,7 @@ export const AnimatedScenicHero: React.FC<AnimatedScenicHeroProps> = ({ onExplor
 
     return () => {
       vid.removeEventListener('canplay', startFromBeginning);
+      vid.removeEventListener('loadeddata', startFromBeginning);
       window.removeEventListener('touchstart', onFirstTouch);
       window.removeEventListener('pointerdown', onFirstTouch);
     };
@@ -134,7 +155,7 @@ export const AnimatedScenicHero: React.FC<AnimatedScenicHeroProps> = ({ onExplor
   return (
     <section
       id="scenic-hero"
-      className="relative w-full aspect-[9/16] min-h-[600px] sm:aspect-auto sm:h-[92svh] md:h-screen md:min-h-[660px] md:max-h-screen overflow-hidden select-none bg-[#FDF8F3] flex flex-col items-center justify-start pt-6 pb-8 sm:pt-10 md:pt-16 lg:pt-20 md:pb-0"
+      className="relative w-full aspect-[9/16] min-h-[620px] sm:aspect-auto sm:h-[92svh] md:h-screen md:min-h-[660px] md:max-h-screen overflow-hidden select-none bg-[#FDF8F3] flex flex-col items-center justify-end pb-12 pt-44 sm:pb-14 sm:pt-48 md:justify-start md:pt-16 lg:pt-20 md:pb-0"
     >
       {/* =========================================================================
           BACKGROUND ANIMATED VIDEO (Mobile-specific 9:16 video below 768px, desktop video 768px+)
@@ -244,13 +265,13 @@ export const AnimatedScenicHero: React.FC<AnimatedScenicHeroProps> = ({ onExplor
                 </p>
               </div>
 
-              {/* 2. Royal RV Peacock Pavilion Crest - Prominent & Highly Visible */}
-              <motion.div
-                initial={{ scale: 0.85, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 1.0, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                className="w-24 h-24 sm:w-40 sm:h-40 md:w-48 md:h-48 my-0.5 sm:my-1.5 md:my-2 flex items-center justify-center select-none hover:scale-105 transition-transform duration-300"
-              >
+                {/* 2. Royal RV Peacock Pavilion Crest - Prominent & Highly Visible */}
+                <motion.div
+                  initial={{ scale: 0.85, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ duration: 1.0, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                  className="w-20 h-20 sm:w-32 sm:h-32 md:w-48 md:h-48 my-0.5 sm:my-1.5 md:my-2 flex items-center justify-center select-none hover:scale-105 transition-transform duration-300"
+                >
                 <img
                   src="/images/rv-royal-logo.png"
                   alt="Vaishali & Rishabh Royal RV Monogram"
