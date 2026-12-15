@@ -550,7 +550,7 @@ export const WEDDING_DATA = {
     {
       id: "mini-treadmill-walking-pad",
       label: "Mini Treadmill Walking Pad",
-      quirkyNote: "Getting 10,000 steps in without stepping out in Delhi traffic",
+      quirkyNote: "Getting 10,000 steps in without stepping out in Mumbai traffic",
     },
     {
       id: "instax-polaroid-camera",
